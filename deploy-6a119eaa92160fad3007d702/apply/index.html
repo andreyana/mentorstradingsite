@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-R5TC7K5L4T"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag("js", new Date());
+    gtag("config", "G-R5TC7K5L4T");
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>mentors · Анкета на менторшип</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    @font-face { font-family:'BebasKyr'; src:url('../fonts/bebasneuecyrillic.ttf') format('truetype'); font-display:block; }
+    @font-face { font-family:'Morana'; src:url('../fonts/morana.otf') format('opentype'); font-display:block; }
+
+    *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+    html, body { background:#08090A; color:#F3EFEA; font-family:'Inter Tight',sans-serif; min-height:100vh; overflow-x:hidden; }
+
+    body::before {
+      content:''; position:fixed; inset:0; pointer-events:none; z-index:0;
+      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      background-repeat:repeat; background-size:200px; opacity:.03;
+    }
+
+    nav {
+      position:fixed; top:0; left:0; right:0; z-index:100;
+      display:flex; align-items:center; justify-content:space-between;
+      padding:20px 52px;
+      background:rgba(8,9,10,0.85); backdrop-filter:blur(20px);
+      border-bottom:1px solid rgba(255,255,255,0.05);
+    }
+    .logo { font-family:'Morana',sans-serif; font-size:24px; color:#F3EFEA; text-decoration:none; }
+    .nav-chip {
+      font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.14em;
+      padding:5px 14px; border-radius:100px; display:inline-flex; align-items:center; gap:7px;
+      background:rgba(194,88,28,0.12); border:1px solid rgba(194,88,28,0.35); color:#E07A3A;
+    }
+    .nav-dot-orange { width:5px; height:5px; border-radius:50%; background:#C25A1C; box-shadow:0 0 6px rgba(194,88,28,0.9); animation:pulse 2.4s ease-in-out infinite; flex-shrink:0; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.35} }
+    main { position:relative; z-index:1; padding:80px 52px 80px; max-width:1000px; margin:0 auto; }
+
+    /* ── КАРТОЧКА ── */
+    .mentor-case-card {
+      background: url('../case-bg.png') center/cover no-repeat #08090A;
+      border-radius:24px;
+      border:1px solid rgba(255,255,255,0.08);
+      border-top-color:rgba(255,255,255,0.14);
+      overflow:hidden; position:relative; isolation:isolate;
+      box-shadow: 0 0 60px rgba(194,88,28,0.22), 0 0 120px rgba(194,88,28,0.10), 0 24px 80px rgba(0,0,0,0.6);
+    }
+    .mentor-case-card::before {
+      content:''; position:absolute; inset:0; pointer-events:none; z-index:0;
+      background:rgba(8,9,10,0.84);
+    }
+    .mentor-case-card > * { position:relative; z-index:1; }
+
+    /* HEADER */
+    .mentor-case-header {
+      display:flex; align-items:baseline; justify-content:space-between; gap:20px;
+      max-width:760px; margin:0 auto; padding:52px 52px 20px;
+      border-bottom:1px solid rgba(255,255,255,0.07);
+    }
+    .mentor-case-eyebrow {
+      font-family:'IBM Plex Mono',monospace; font-size:9px; letter-spacing:.22em;
+      color:rgba(194,88,28,0.85); display:flex; align-items:center; gap:8px;
+    }
+    .mentor-case-eyebrow::before { content:''; width:16px; height:1px; background:rgba(194,88,28,0.6); }
+    .mcard-badge {
+      font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.14em;
+      padding:6px 14px; border-radius:100px;
+      background:rgba(194,88,28,0.12); border:1px solid rgba(194,88,28,0.3);
+      color:#E07A3A; white-space:nowrap; display:inline-flex; align-items:center; gap:7px;
+    }
+    .mcard-badge-dot { width:5px; height:5px; border-radius:50%; background:#C25A1C; box-shadow:0 0 6px rgba(194,88,28,0.9); animation:pulse 2.4s ease-in-out infinite; flex-shrink:0; }
+
+    /* INTRO */
+    .mc-intro { max-width:760px; margin:0 auto; padding:36px 52px 28px; border-bottom:1px solid rgba(255,255,255,0.06); }
+    .mc-intro h1 {
+      font-family:'BebasKyr','Bebas Neue',sans-serif;
+      font-size:clamp(52px,6vw,80px); line-height:.92; letter-spacing:.01em;
+      color:#F3EFEA; margin-bottom:20px;
+    }
+    .mc-intro p { font-size:15px; color:#C8CDD4; line-height:1.75; margin-bottom:14px; font-weight:300; }
+    .mc-intro p:last-child { margin-bottom:0; }
+
+    /* FORM SECTION */
+    .mc-form-wrap { max-width:760px; margin:0 auto; padding:32px 52px 36px; border-bottom:1px solid rgba(255,255,255,0.06); }
+    .mc-form-label {
+      font-family:'IBM Plex Mono',monospace; font-size:9px; letter-spacing:.22em;
+      color:#96A0AB; margin-bottom:20px; display:flex; align-items:center; gap:10px;
+    }
+    .mc-form-label::before { content:''; width:20px; height:1px; background:#545556; flex-shrink:0; }
+
+    form { display:flex; flex-direction:column; gap:28px; }
+
+    .field { display:flex; flex-direction:column; gap:8px; }
+    .field-label {
+      font-family:'IBM Plex Mono',monospace; font-size:9px; letter-spacing:.18em;
+      color:#545556; text-transform:uppercase;
+    }
+    .field-required { color:rgba(194,88,28,0.8); margin-left:2px; }
+
+    input[type="text"], input[type="tel"], input[type="email"], textarea {
+      background:rgba(255,255,255,0.04);
+      border:1px solid rgba(255,255,255,0.09);
+      border-radius:10px; padding:13px 16px;
+      font-family:'Inter Tight',sans-serif; font-size:14px; font-weight:300;
+      color:#F3EFEA; outline:none; width:100%;
+      transition:border-color .2s, background .2s, box-shadow .2s;
+    }
+    input::placeholder, textarea::placeholder { color:#545556; }
+    input:focus, textarea:focus {
+      border-color:rgba(29,72,229,0.4);
+      background:rgba(29,72,229,0.05);
+      box-shadow:0 0 0 3px rgba(29,72,229,0.08);
+    }
+    textarea { resize:none; height:100px; line-height:1.6; }
+
+    .fields-row { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+
+    .form-divider { height:1px; background:rgba(255,255,255,0.05); margin:4px 0; }
+
+    /* radio */
+    .radio-group { display:flex; flex-direction:column; gap:8px; }
+    .radio-item {
+      display:flex; align-items:center; gap:12px;
+      padding:11px 14px;
+      background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.07);
+      border-radius:8px; cursor:pointer;
+      transition:border-color .2s, background .2s; user-select:none;
+    }
+    .radio-item:hover { border-color:rgba(255,255,255,0.14); background:rgba(255,255,255,0.05); }
+    .radio-item input { display:none; }
+    .radio-dot {
+      width:16px; height:16px; border-radius:50%;
+      border:1px solid rgba(255,255,255,0.2); flex-shrink:0;
+      display:flex; align-items:center; justify-content:center;
+      transition:border-color .2s;
+    }
+    .radio-dot::after { content:''; width:6px; height:6px; border-radius:50%; background:#1D48E5; opacity:0; transition:opacity .2s; }
+    .radio-item.selected { border-color:rgba(29,72,229,0.35); background:rgba(29,72,229,0.06); }
+    .radio-item.selected .radio-dot { border-color:#1D48E5; }
+    .radio-item.selected .radio-dot::after { opacity:1; }
+    .radio-label { font-size:13px; color:#C8CDD4; font-weight:300; }
+
+    /* submit */
+    .cta-btn-orange-ghost {
+      display:inline-flex; align-items:center; justify-content:center; gap:10px;
+      background:rgba(194,88,28,0.10); color:#E07A3A;
+      font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.18em;
+      padding:14px 28px; border-radius:10px;
+      border:1px solid rgba(194,88,28,0.35); cursor:pointer;
+      transition:background .2s, box-shadow .2s, transform .15s;
+      margin-top:8px; width:100%;
+    }
+    .cta-btn-orange-ghost:hover { background:rgba(194,88,28,0.20); box-shadow:0 0 24px rgba(194,88,28,0.18); transform:translateY(-1px); }
+    .cta-btn-orange-ghost:active { transform:translateY(0); }
+    .cta-btn-orange-ghost:disabled { opacity:.5; cursor:not-allowed; transform:none; }
+    .cta-btn-arrow { transition:transform .2s; }
+    .cta-btn-orange-ghost:hover .cta-btn-arrow { transform:translateX(3px); }
+
+    /* NOTION BONUS */
+    .mc-footer { max-width:760px; margin:0 auto; padding:28px 52px 36px; }
+    .s-label {
+      font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.22em;
+      color:#96A0AB; text-transform:uppercase; margin-bottom:20px;
+      display:flex; align-items:center; gap:10px;
+    }
+    .s-label::before { content:''; width:20px; height:1px; background:#1D48E5; flex-shrink:0; }
+    .s-heading {
+      font-family:'BebasKyr','Bebas Neue',sans-serif;
+      font-size:clamp(36px,5vw,60px); line-height:.93; letter-spacing:.01em;
+      color:#F3EFEA; margin-bottom:20px;
+    }
+    .body-text { font-size:14px; color:#C8CDD4; line-height:1.75; font-weight:300; margin-bottom:16px; }
+    .s-ict { background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.07); border-radius:12px; overflow:hidden; margin:20px 0; }
+    .s-ict-label { font-family:'IBM Plex Mono',monospace; font-size:9px; letter-spacing:.18em; color:#96A0AB; padding:12px 14px 8px; border-bottom:1px solid rgba(255,255,255,0.05); }
+    .s-ict-img img { width:100%; display:block; }
+    .bonus-card { background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.07); border-top-color:rgba(255,255,255,0.12); border-radius:14px; padding:22px 24px; margin:16px 0; display:flex; gap:18px; align-items:flex-start; }
+    .bonus-icon { font-size:28px; flex-shrink:0; }
+    .bonus-title { font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.12em; color:#F3EFEA; margin-bottom:8px; }
+    .bonus-text { font-size:13px; color:#96A0AB; line-height:1.65; }
+
+    /* SUCCESS */
+    .success-state {
+      display:none; flex-direction:column; align-items:center; text-align:center;
+      padding:60px 36px 72px; position:relative; z-index:1;
+    }
+    .success-icon {
+      width:56px; height:56px; border-radius:50%;
+      background:rgba(29,72,229,0.12); border:1px solid rgba(29,72,229,0.3);
+      display:flex; align-items:center; justify-content:center;
+      font-size:22px; color:#7aa3f5; margin-bottom:24px;
+    }
+    .success-title { font-family:'BebasKyr','Bebas Neue',sans-serif; font-size:48px; color:#F3EFEA; line-height:1; margin-bottom:12px; }
+    .success-desc { font-size:14px; color:#96A0AB; line-height:1.65; font-weight:300; }
+
+    .page-note {
+      font-family:'IBM Plex Mono',monospace; font-size:9px; letter-spacing:.1em;
+      color:#545556; text-align:center; margin-top:24px; line-height:1.6;
+    }
+    .success-full {
+      display:none; flex-direction:column; align-items:center; justify-content:center;
+      text-align:center; min-height:60vh; padding:40px 24px;
+      position:relative; z-index:1;
+    }
+    .success-icon {
+      width:64px; height:64px; border-radius:50%; margin:0 auto 24px;
+      background:rgba(29,72,229,0.12); border:1px solid rgba(29,72,229,0.3);
+      display:flex; align-items:center; justify-content:center;
+      font-size:26px; color:#7aa3f5;
+    }
+    .success-title { font-family:'BebasKyr','Bebas Neue',sans-serif; font-size:clamp(44px,8vw,64px); color:#F3EFEA; line-height:.92; margin-bottom:16px; }
+    .success-desc { font-size:15px; color:#96A0AB; line-height:1.65; font-weight:300; margin-bottom:32px; }
+    .success-back {
+      font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.14em;
+      color:#545556; text-decoration:none; border:1px solid rgba(255,255,255,0.08);
+      padding:10px 20px; border-radius:8px; transition:color .2s, border-color .2s;
+    }
+    .success-back:hover { color:#C8CDD4; border-color:rgba(255,255,255,0.16); }
+
+    @media (max-width:1024px) { main { padding:80px 32px 60px; } .mentor-case-header, .mc-intro, .mc-form-wrap, .mc-footer { padding-left:32px; padding-right:32px; } }
+    @media (max-width:600px) {
+      nav { padding:16px 24px; }
+      .nav-chip { display:none; }
+      main { padding:80px 0 40px; }
+      .mentor-case-card { border-radius:0; border:none; box-shadow:none; }
+      .mentor-case-card::before { background:rgba(8,9,10,0.55); }
+      .mentor-case-header { padding:28px 24px 18px; flex-direction:column; gap:12px; }
+      .mc-intro { padding:24px 24px 20px; }
+      .mc-form-wrap { padding:24px 24px 28px; }
+      .mc-footer { padding:20px 24px 28px; }
+      .fields-row { grid-template-columns:1fr; }
+      .page-note { padding:0 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="logo">mentors</a>
+  <span class="nav-chip"><span class="nav-dot-orange"></span>MENTORSHIP · АНКЕТА</span>
+</nav>
+
+<main>
+
+<div id="cardWrap">
+<div class="mentor-case-card">
+
+  <div class="mentor-case-header">
+    <div class="mentor-case-eyebrow">MENTORSHIP · СОПРОВОЖДЕНИЕ</div>
+    <div class="mcard-badge"><span class="mcard-badge-dot"></span>ОТБОР ОТКРЫТ · СТАРТ В ИЮЛЕ</div>
+  </div>
+
+  <div class="mc-intro">
+    <h1>ВЫСТРОИТЬ СИСТЕМУ.<br>ВЫЙТИ НА РЕЗУЛЬТАТ.</h1>
+    <p>Я лично свяжусь с теми, кто пройдёт отбор, и помогу сформировать стратегию и план работы. Мы разберём вашу текущую ситуацию и прошлый опыт: где теряется стабильность, какие ограничения мешают расти и какой путь в вашей точке будет реалистичным. Также подробнее расскажу о программе mentorship и стоимости.</p>
+    <p>Подать заявку может каждый: от новичка до опытного трейдера, которому не хватает стабильности. Решающее значение имеет не уровень, а мотивация, адекватные ожидания и готовность работать на результат.</p>
+  </div>
+
+  <div class="mc-form-wrap" id="formWrap">
+    <div class="mc-form-label">АНКЕТА УЧАСТНИКА</div>
+
+    <form id="mentorshipForm">
+      <input type="hidden" name="access_key" value="a70e1cc2-eb82-46c7-aca8-b22de21e04ac">
+      <input type="hidden" name="subject" value="💸 Новая заявка на mentorship">
+      <input type="hidden" name="from_name" value="mentors trading">
+      <input type="checkbox" name="botcheck" style="display:none">
+
+      <div class="fields-row">
+        <div class="field">
+          <label class="field-label">Имя <span class="field-required">*</span></label>
+          <input type="text" name="Имя" placeholder="Как вас зовут" required>
+        </div>
+        <div class="field">
+          <label class="field-label">Telegram <span class="field-required">*</span></label>
+          <input type="text" name="Telegram" placeholder="@username" required>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field-label">Номер телефона <span class="field-required">*</span></label>
+        <input type="tel" name="Телефон" placeholder="+7 000 000 00 00" required>
+      </div>
+
+      <div class="form-divider"></div>
+
+      <div class="field">
+        <label class="field-label">Как бы вы описали себя в трейдинге <span class="field-required">*</span></label>
+        <div class="radio-group">
+          <label class="radio-item"><input type="radio" name="Где сейчас" value="Ещё не было опыта в торговле — изучаю, хочу выстроить систему с нуля" required><div class="radio-dot"></div><span class="radio-label">Ещё не было опыта в торговле — изучаю, хочу выстроить систему с нуля</span></label>
+          <label class="radio-item"><input type="radio" name="Где сейчас" value="Пробовал торговать, но без системы и серьёзного подхода"><div class="radio-dot"></div><span class="radio-label">Пробовал торговать (крипта, случайные сделки), но без системы и серьёзного подхода</span></label>
+          <label class="radio-item"><input type="radio" name="Где сейчас" value="Торгую, но нет стабильного результата"><div class="radio-dot"></div><span class="radio-label">Торгую, но нет стабильного результата — убытки или случайная прибыль</span></label>
+          <label class="radio-item"><input type="radio" name="Где сейчас" value="Есть понимание рынка, но результат непоследовательный"><div class="radio-dot"></div><span class="radio-label">Есть понимание рынка, но результат непоследовательный — система не выстроена</span></label>
+          <label class="radio-item"><input type="radio" name="Где сейчас" value="Есть стабильный результат, хочу масштабировать"><div class="radio-dot"></div><span class="radio-label">Есть стабильный результат, хочу масштабировать капитал и убрать ограничения</span></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field-label">Расскажите о своём опыте <span class="field-required">*</span></label>
+        <textarea name="Опыт" placeholder="Как давно в трейдинге, с чего начинали, что пробовали, где застряли — своими словами" required></textarea>
+      </div>
+
+      <div class="field">
+        <label class="field-label">Какой результат вы хотели бы получить от менторства <span class="field-required">*</span></label>
+        <textarea name="Цель" placeholder="Какой результат вы хотели бы получить от менторства" required></textarea>
+      </div>
+
+      <div class="field">
+        <label class="field-label">Дополнительно</label>
+        <textarea name="Дополнительно" placeholder="Торговый стиль, инструменты, вопросы — всё что считаете важным"></textarea>
+      </div>
+
+      <button type="submit" class="cta-btn-orange-ghost" id="submitBtn">
+        ОТПРАВИТЬ АНКЕТУ <span class="cta-btn-arrow">→</span>
+      </button>
+    </form>
+  </div>
+
+  <div style="height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.07),transparent);position:relative;z-index:1;"></div>
+
+  <div class="mc-footer">
+    <div class="s-label">БОНУС · NOTION WORKSPACE</div>
+    <h2 class="s-heading">РАБОЧЕЕ<br>ПРОСТРАНСТВО<br>В NOTION</h2>
+    <p class="body-text">В качестве бонуса за заполнение анкеты и успешное прохождение первичного отбора я подарю вам доступ к рабочему пространству в Notion.</p>
+    <div class="s-ict">
+      <div class="s-ict-label">MENTORS WORKSPACE · 2026</div>
+      <div class="s-ict-img"><img src="../workspace-notion.jpg" alt="Mentors Workspace Notion" /></div>
+    </div>
+    <div class="bonus-card">
+      <div class="bonus-icon">📊</div>
+      <div>
+        <div class="bonus-title">ЧТО ВНУТРИ WORKSPACE</div>
+        <div class="bonus-text">Это не просто инструмент для фиксации сделок, а полноценный центр управления торговлей. Внутри — журнал сделок, аналитика рынка, торговые планы, статистика и шаблоны для анализа месяца и квартала.</div>
+      </div>
+    </div>
+    <p class="body-text">Workspace выстроен так, чтобы буквально за руку вести вас по рабочей рутине: помогать удерживать фокус, повышать качество анализа и улучшать перформанс.</p>
+  </div>
+
+</div>
+</div><!-- /cardWrap -->
+
+<!-- SUCCESS — показывается вместо всей карточки -->
+<div class="success-full" id="successState">
+  <div class="success-icon">✓</div>
+  <div class="success-title">АНКЕТА ОТПРАВЛЕНА</div>
+  <p class="success-desc">Я ознакомлюсь с вашим запросом и напишу вам в Telegram в течение нескольких дней.</p>
+</div>
+
+<p class="page-note" id="pageNote">MENTORS TRADING · 2026 · Данные используются исключительно для отбора участников менторшипа</p>
+</main>
+
+<script>
+  document.querySelectorAll('.radio-item').forEach(item => {
+    item.addEventListener('click', function() {
+      const radio = this.querySelector('input[type="radio"]');
+      this.closest('.radio-group').querySelectorAll('.radio-item').forEach(i => i.classList.remove('selected'));
+      radio.checked = true;
+      this.classList.add('selected');
+    });
+  });
+
+  document.getElementById('mentorshipForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const btn = document.getElementById('submitBtn');
+    btn.innerHTML = 'ОТПРАВЛЯЕМ...';
+    btn.disabled = true;
+
+    const data = Object.fromEntries(new FormData(this));
+    // Динамическая тема с именем
+    data.subject = (data['Имя'] || 'Новая заявка') + ' · ' + (data['Telegram'] || '') + ' — mentorship';
+
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method:'POST',
+        headers:{'Content-Type':'application/json','Accept':'application/json'},
+        body:JSON.stringify(data)
+      });
+      const result = await res.json();
+      if (result.success) {
+        document.getElementById('cardWrap').style.display = 'none';
+        document.getElementById('pageNote').style.display = 'none';
+        document.getElementById('successState').style.display = 'flex';
+        window.scrollTo({top:0, behavior:'smooth'});
+      } else {
+        btn.innerHTML = 'ОШИБКА — ПОПРОБУЙТЕ ЕЩЁ РАЗ <span class="cta-btn-arrow">→</span>';
+        btn.disabled = false;
+      }
+    } catch {
+      btn.innerHTML = 'ОШИБКА — ПОПРОБУЙТЕ ЕЩЁ РАЗ <span class="cta-btn-arrow">→</span>';
+      btn.disabled = false;
+    }
+  });
+</script>
+
+</body>
+</html>

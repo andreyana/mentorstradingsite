@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>mentors · Анкета отправлена</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    @font-face { font-family:'BebasKyr'; src:url('../../fonts/bebasneuecyrillic.ttf') format('truetype'); font-display:block; }
+    @font-face { font-family:'Morana'; src:url('../../fonts/morana.otf') format('opentype'); font-display:block; }
+    *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+    html, body { background:#08090A; color:#F3EFEA; font-family:'Inter Tight',sans-serif; min-height:100vh; overflow-x:hidden; display:flex; flex-direction:column; }
+    body::before {
+      content:''; position:fixed; inset:0; pointer-events:none; z-index:0;
+      background: radial-gradient(ellipse 60% 50% at 50% 50%, rgba(194,88,28,0.09) 0%, transparent 60%);
+    }
+    nav {
+      position:fixed; top:0; left:0; right:0; z-index:100;
+      display:flex; align-items:center; justify-content:space-between;
+      padding:20px 52px; background:rgba(8,9,10,0.85); backdrop-filter:blur(20px);
+      border-bottom:1px solid rgba(255,255,255,0.05);
+    }
+    .logo { font-family:'Morana',sans-serif; font-size:24px; color:#F3EFEA; text-decoration:none; }
+    main {
+      flex:1; display:flex; align-items:center; justify-content:center;
+      position:relative; z-index:1; padding:100px 24px 60px;
+    }
+    .card {
+      max-width:520px; width:100%; text-align:center;
+      background:rgba(8,12,24,0.75);
+      border:1px solid rgba(255,255,255,0.08); border-top-color:rgba(255,255,255,0.14);
+      border-radius:20px; padding:52px 40px;
+      box-shadow: 0 0 60px rgba(194,88,28,0.14), 0 24px 80px rgba(0,0,0,0.5);
+      position:relative; overflow:hidden;
+    }
+    .card::before {
+      content:''; position:absolute; inset:0; pointer-events:none;
+      background-image: linear-gradient(rgba(29,72,229,0.04) 1px,transparent 1px),
+                        linear-gradient(90deg,rgba(29,72,229,0.04) 1px,transparent 1px);
+      background-size:28px 28px;
+    }
+    .card::after { content:''; position:absolute; top:20px; right:20px; width:18px; height:18px; border-top:1px solid rgba(255,255,255,0.22); border-right:1px solid rgba(255,255,255,0.22); }
+    .corner-bl { position:absolute; bottom:20px; left:20px; width:18px; height:18px; border-bottom:1px solid rgba(255,255,255,0.22); border-left:1px solid rgba(255,255,255,0.22); }
+    .icon {
+      width:60px; height:60px; border-radius:50%; margin:0 auto 24px;
+      background:rgba(29,72,229,0.12); border:1px solid rgba(29,72,229,0.3);
+      display:flex; align-items:center; justify-content:center;
+      font-size:24px; color:#7aa3f5; position:relative; z-index:1;
+    }
+    .label { font-family:'IBM Plex Mono',monospace; font-size:9px; letter-spacing:.22em; color:rgba(194,88,28,0.85); margin-bottom:16px; position:relative; z-index:1; display:flex; align-items:center; justify-content:center; gap:8px; }
+    .label::before { content:''; width:16px; height:1px; background:rgba(194,88,28,0.6); }
+    .label::after { content:''; width:16px; height:1px; background:rgba(194,88,28,0.6); }
+    h1 { font-family:'BebasKyr','Bebas Neue',sans-serif; font-size:clamp(36px,6vw,52px); line-height:.92; color:#F3EFEA; margin-bottom:14px; position:relative; z-index:1; }
+    p { font-size:14px; color:#96A0AB; line-height:1.65; font-weight:300; margin-bottom:28px; position:relative; z-index:1; }
+    .btn {
+      display:inline-flex; align-items:center; gap:8px;
+      background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.1);
+      border-radius:8px; padding:12px 22px;
+      font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.14em;
+      color:#96A0AB; text-decoration:none;
+      transition:background .2s; position:relative; z-index:1;
+    }
+    .btn:hover { background:rgba(255,255,255,0.08); color:#C8CDD4; }
+    @media (max-width:600px) { nav { padding:16px 24px; } .card { padding:40px 24px; } }
+  </style>
+</head>
+<body>
+<nav>
+  <a href="/" class="logo">mentors</a>
+</nav>
+<main>
+  <div class="card">
+    <div class="corner-bl"></div>
+    <div class="icon">✓</div>
+    <div class="label">MENTORSHIP · 2026</div>
+    <h1>АНКЕТА<br>ОТПРАВЛЕНА</h1>
+    <p>Я ознакомлюсь с вашим запросом и свяжусь с вами в Telegram в течение 1–2 дней.</p>
+    <a href="/" class="btn">← НА ГЛАВНУЮ</a>
+  </div>
+</main>
+</body>
+</html>

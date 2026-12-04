@@ -1,0 +1,2035 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-R5TC7K5L4T"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag("js", new Date());
+    gtag("config", "G-R5TC7K5L4T");
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>mentors · Системный трейдер с нуля</title>
+  <!-- preload critical local fonts -->
+  <link rel="preload" href="fonts/bebasneuecyrillic.ttf" as="font" type="font/truetype" crossorigin />
+  <link rel="preload" href="fonts/morana.otf" as="font" type="font/opentype" crossorigin />
+  <!-- Google Fonts — swap so page renders immediately -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    @font-face { font-family:'Morana'; src:url('fonts/morana.otf') format('opentype'); font-display:block; }
+    @font-face { font-family:'BebasKyr'; src:url('fonts/bebasneuecyrillic.ttf') format('truetype'); font-display:block; }
+
+    *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+    html, body { height:100%; background:#08090A; overscroll-behavior:none; }
+    body { color:#F3EFEA; font-family:'Inter Tight',sans-serif; overflow-x:hidden; }
+
+    /* prevent hero layout shift — reserve space for fonts */
+    .hero { min-height: 100vh; }
+    h1, h2, .logo, .offer-line {
+      font-synthesis: none;
+      text-size-adjust: none;
+    }
+
+    /* grain */
+    body::before {
+      content:''; position:fixed; inset:0; z-index:999; pointer-events:none; opacity:.15;
+      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size:160px; mix-blend-mode:overlay;
+    }
+
+    /* grid */
+    .grid-bg {
+      position:fixed; inset:0; pointer-events:none; z-index:0;
+      background-image:
+        linear-gradient(rgba(29,72,229,0.028) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(29,72,229,0.028) 1px,transparent 1px);
+      background-size:60px 60px;
+    }
+
+    /* ══ NAV ══ */
+    nav {
+      position:fixed; top:0; left:0; right:0; z-index:100;
+      display:flex; align-items:center; justify-content:space-between;
+      padding:20px 52px;
+      background:rgba(8,9,10,0.8);
+      backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px);
+      border-bottom:1px solid rgba(255,255,255,0.05);
+    }
+    .logo { font-family:'Morana',sans-serif; font-size:26px; color:#F3EFEA; letter-spacing:.02em; }
+    .nav-right { display:flex; align-items:center; gap:14px; }
+    .counter { font-family:'IBM Plex Mono',monospace; font-size:10px; color:#96A0AB; letter-spacing:.14em; }
+    .nav-chip {
+      font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.14em;
+      padding:5px 13px; border-radius:100px;
+      display:inline-flex; align-items:center; gap:7px;
+      background:rgba(29,72,229,0.15); border:1px solid rgba(29,72,229,0.4); color:#7aa3f5;
+    }
+    @media (max-width:600px) {
+      nav { position:static; padding:16px 24px; }
+      .hero { padding:24px 24px 52px; min-height:auto; }
+    }
+
+    /* ══ CHIPS ══ */
+    .chip {
+      font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.14em;
+      padding:5px 13px; border-radius:100px;
+      display:inline-flex; align-items:center; gap:7px;
+    }
+    .chip-blue { background:rgba(29,72,229,0.15); border:1px solid rgba(29,72,229,0.4); color:#7aa3f5; }
+    .chip-ghost { background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.09); color:#96A0AB; }
+    .chip-orange { background:rgba(194,88,28,0.15); border:1px solid rgba(194,88,28,0.4); color:#E07A3A; }
+    .dot { width:5px; height:5px; border-radius:50%; flex-shrink:0; animation:pulse 2.4s ease-in-out infinite; }
+    .dot-blue { background:#1D48E5; box-shadow:0 0 6px rgba(29,72,229,0.9); }
+    .dot-orange { background:#C25A1C; box-shadow:0 0 6px rgba(194,88,28,0.9); }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.25} }
+    .chip-row { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:28px; }
+
+    /* ══ HERO ══ */
+    .hero {
+      min-height:100vh; display:grid; grid-template-columns:1fr 1fr;
+      gap:52px; align-items:center;
+      padding:100px 52px 72px; max-width:1120px; margin:0 auto;
+      position:relative; z-index:2;
+    }
+    h1 {
+      font-family:'BebasKyr','Bebas Neue',sans-serif;
+      font-size:clamp(64px,8vw,100px); line-height:.92; letter-spacing:.01em;
+      color:#F3EFEA; margin-bottom:0;
+    }
+    h1 em { font-style:normal; color:#1D48E5; }
+    .headline-group { margin-bottom:36px; }
+    .offer-line {
+      font-family:'BebasKyr','Bebas Neue',sans-serif;
+      font-size:clamp(22px,2.4vw,32px); line-height:1.1; letter-spacing:.03em;
+      color:#96A0AB; margin-top:10px;
+    }
+    .steps { border-top:1px solid rgba(255,255,255,0.06); }
+    .step-item {
+      display:flex; align-items:center; gap:16px; padding:11px 0;
+      border-bottom:1px solid rgba(255,255,255,0.04);
+    }
+    @keyframes up { to { opacity:1; transform:none; } }
+    .sn { font-family:'IBM Plex Mono',monospace; font-size:10px; color:#1D48E5; width:22px; flex-shrink:0; }
+    .st { flex:1; font-size:14px; color:#96A0AB; font-weight:300; }
+    .sa { color:rgba(255,255,255,.1); font-size:11px; }
+
+    /* HUD card */
+    .right-col { display:flex; flex-direction:column; gap:14px; }
+    .hud {
+      position:relative;
+      background: radial-gradient(ellipse 80% 60% at 50% 120%, rgba(29,72,229,0.18) 0%, transparent 70%), rgba(8,12,24,0.75);
+      backdrop-filter:blur(32px); -webkit-backdrop-filter:blur(32px);
+      border:1px solid rgba(29,72,229,0.25); border-top-color:rgba(255,255,255,0.12);
+      border-radius:18px; padding:28px 28px 32px; overflow:hidden;
+    }
+    .hud::before {
+      content:''; position:absolute; inset:0; pointer-events:none;
+      background-image: linear-gradient(rgba(29,72,229,0.06) 1px,transparent 1px), linear-gradient(90deg,rgba(29,72,229,0.06) 1px,transparent 1px);
+      background-size:28px 28px; border-radius:18px;
+    }
+    .hud::after {
+      content:''; position:absolute; top:14px; right:14px; width:14px; height:14px;
+      border-top:1px solid rgba(255,255,255,0.28); border-right:1px solid rgba(255,255,255,0.28);
+    }
+    .hud-corner-bl {
+      position:absolute; bottom:14px; left:14px; width:14px; height:14px;
+      border-bottom:1px solid rgba(255,255,255,0.28); border-left:1px solid rgba(255,255,255,0.28);
+    }
+    .hud-chip { margin-bottom:24px; position:relative; z-index:1; }
+    .hud-amount { font-family:'IBM Plex Mono',monospace; font-size:52px; font-weight:500; color:#F3EFEA; line-height:1; letter-spacing:-.01em; margin-bottom:6px; position:relative; z-index:1; }
+    .hud-label  { font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.2em; color:#96A0AB; text-transform:uppercase; margin-bottom:28px; position:relative; z-index:1; }
+    .hud-prog-row { display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; position:relative; z-index:1; }
+    .hud-prog-text { font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.18em; color:#96A0AB; }
+    .hud-prog-pct  { font-family:'IBM Plex Mono',monospace; font-size:11px; font-weight:500; color:#1D48E5; }
+    .hud-track { height:2px; background:rgba(255,255,255,0.08); border-radius:1px; margin-bottom:24px; overflow:hidden; position:relative; z-index:1; }
+    .hud-fill  { height:100%; width:62%; background:#1D48E5; box-shadow:0 0 12px rgba(29,72,229,0.7); border-radius:1px; transform-origin:left; animation:fill 1.6s ease-out .7s both; }
+    @keyframes fill { from{transform:scaleX(0)} to{transform:scaleX(1)} }
+    .hud-tags { display:flex; gap:8px; position:relative; z-index:1; }
+    .hud-tag { font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.12em; padding:7px 14px; border-radius:6px; }
+    .hud-tag-solid { background:rgba(29,72,229,0.85); color:#F3EFEA; }
+    .hud-tag-ghost { background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); color:#96A0AB; }
+    .stats-card { background:rgba(255,255,255,0.04); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); border:1px solid rgba(255,255,255,0.08); border-top-color:rgba(255,255,255,0.14); border-radius:14px; padding:22px 24px; }
+    .stats-row { display:flex; }
+    .stat-item { flex:1; padding:0 18px; }
+    .stat-item:first-child { padding-left:0; }
+    .stat-item:last-child { padding-right:0; }
+    .stat-sep { width:1px; background:rgba(255,255,255,0.07); flex-shrink:0; }
+    .stat-val { font-family:'IBM Plex Mono',monospace; font-size:28px; font-weight:500; color:#F3EFEA; line-height:1; margin-bottom:6px; }
+    .stat-lbl { font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.16em; color:#96A0AB; text-transform:uppercase; }
+
+    /* ══ SECTION 2 ══ */
+    .s2-wrap { position:relative; }
+    .s2-divider { max-width:1120px; margin:0 auto; padding:0 52px; }
+    .s2-divider-line { height:1px; background:linear-gradient(90deg,transparent,rgba(255,255,255,0.08),transparent); }
+
+    .s2-header {
+      max-width:1120px; margin:0 auto;
+      padding:40px 52px 0;
+    }
+    .s2 {
+      max-width:1120px; margin:0 auto; padding:16px 52px 64px;
+      display:grid; grid-template-columns:1fr 1fr; gap:72px; align-items:center;
+      position:relative; z-index:2;
+    }
+    .s2::before { content:none; }
+
+    .s2-label {
+      font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.22em; color:#96A0AB;
+      text-transform:uppercase; margin-bottom:20px;
+      display:flex; align-items:center; gap:10px;
+    }
+    .s2-label::before { content:''; width:20px; height:1px; background:#C25A1C; flex-shrink:0; }
+
+    h2 {
+      font-family:'BebasKyr','Bebas Neue',sans-serif;
+      font-size:clamp(36px,5vw,80px); line-height:.93; letter-spacing:.01em;
+      color:#F3EFEA; margin-bottom:16px;
+    }
+    h2 em { font-style:normal; color:#F3EFEA; }
+
+    .body-text { font-size:15px; line-height:1.78; color:#C8CDD4; font-weight:300; margin-bottom:18px; }
+    .body-text:last-of-type { margin-bottom:0; }
+    .body-text strong { color:#D8DDE4; font-weight:400; }
+
+    .s2-right { display:flex; flex-direction:column; gap:12px; position:relative; z-index:2; }
+
+    /* removed stat-big — using timeline-style card instead */
+    .cards-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .card-sm {
+      position:relative;
+      background: radial-gradient(ellipse 70% 50% at 50% 110%, rgba(194,88,28,0.12) 0%, transparent 65%), rgba(10,10,14,0.8);
+      border:1px solid rgba(255,255,255,0.07); border-top-color:rgba(255,255,255,0.12);
+      border-radius:12px; padding:20px; overflow:hidden;
+    }
+    .card-sm::before {
+      content:''; position:absolute; inset:0; pointer-events:none;
+      background-image: linear-gradient(rgba(255,255,255,0.018) 1px,transparent 1px), linear-gradient(90deg,rgba(255,255,255,0.018) 1px,transparent 1px);
+      background-size:24px 24px;
+    }
+    .cs-val { font-family:'IBM Plex Mono',monospace; font-size:28px; font-weight:500; color:#F3EFEA; line-height:1; margin-bottom:6px; position:relative; z-index:1; }
+    .cs-lbl { font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.16em; color:#96A0AB; text-transform:uppercase; line-height:1.4; position:relative; z-index:1; }
+
+    .timeline { background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.07); border-radius:12px; padding:20px 22px; display:flex; flex-direction:column; gap:14px; }
+    .tl-label { font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.2em; color:#96A0AB; text-transform:uppercase; margin-bottom:2px; }
+    .tl-item { display:flex; align-items:flex-start; gap:14px; }
+    .tl-dot-wrap { display:flex; flex-direction:column; align-items:center; flex-shrink:0; padding-top:3px; }
+    .tl-dot { width:6px; height:6px; border-radius:50%; flex-shrink:0; border:1px solid rgba(255,255,255,0.2); }
+    .tl-dot.active { background:#C25A1C; border-color:#C25A1C; box-shadow:0 0 6px rgba(194,88,28,0.7); }
+    .tl-line { width:1px; height:20px; background:rgba(255,255,255,0.07); margin-top:3px; }
+    .tl-text { font-size:13px; color:#96A0AB; font-weight:300; line-height:1.5; }
+    .tl-text strong { color:#D8DDE4; font-weight:400; }
+
+    /* TABLET (iPad mini to iPad Pro) */
+    @media (max-width:1024px) and (min-width:601px) {
+      nav { padding:18px 32px; }
+      .hero { padding:96px 32px 64px; gap:36px; }
+      h1 { font-size:clamp(60px,9vw,88px); }
+      .offer-line { font-size:clamp(20px,2.8vw,30px); }
+      .s2-header { padding:52px 32px 0; }
+      .s2 { padding:16px 32px 72px; gap:40px; }
+      .s2-divider { padding:0 32px; }
+      h2 { font-size:clamp(52px,6.5vw,76px); }
+      .sec-heading, .s6-heading { font-size:clamp(52px,6.5vw,76px); }
+      .sec-subhead { font-size:clamp(26px,3vw,38px); }
+    }
+
+    /* MOBILE */
+    @media (max-width:600px) {
+      .hero { grid-template-columns:1fr; padding:16px 24px 52px; gap:32px; min-height:auto; }
+      h1 { font-size:clamp(56px,14vw,80px); }
+      .offer-line { font-size:clamp(18px,5vw,26px); }
+      .s2-header { padding:32px 24px 0; }
+      .s2 { grid-template-columns:1fr; padding:24px 24px 64px; gap:40px; }
+      .s2-divider { padding:0 24px; }
+      .s2-right { padding-top:0; }
+      h2, .sec-heading, .s6-heading { font-size:clamp(52px,13vw,72px); }
+      .sec-subhead { font-size:clamp(34px,9vw,46px); }
+      .nav-chip { display:none; }
+    }
+    /* ══ SECTION 3: EDITORIAL ══ */
+    .s3-wrap {
+      position:relative;
+      background: #08090A;
+    }
+    .s3-wrap::before {
+      content:''; position:absolute; inset:0; pointer-events:none; z-index:0;
+      background:
+        linear-gradient(rgba(29,72,229,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(29,72,229,0.06) 1px, transparent 1px);
+      background-size: 40px 40px;
+      mask-image: linear-gradient(180deg, transparent 0%, black 12%, black 88%, transparent 100%);
+      -webkit-mask-image: linear-gradient(180deg, transparent 0%, black 12%, black 88%, transparent 100%);
+    }
+    .s3-wrap::after {
+      content:''; position:absolute; inset:0; pointer-events:none; z-index:0;
+      background: radial-gradient(ellipse 60% 40% at 50% 50%, rgba(29,72,229,0.05) 0%, transparent 70%);
+    }
+    .s3 {
+      max-width:760px; margin:0 auto;
+      padding:60px 52px 72px;
+      position:relative; z-index:2;
+    }
+    .s3-label {
+      font-family:'IBM Plex Mono',monospace;
+      font-size:11px; letter-spacing:.22em; color:#96A0AB;
+      text-transform:uppercase; margin-bottom:16px;
+      display:flex; align-items:center; gap:10px;
+    }
+    .s3-label::before { content:''; width:20px; height:1px; background:#1D48E5; flex-shrink:0; }
+    /* unified section headings */
+    .sec-heading {
+      font-family:'BebasKyr','Bebas Neue',sans-serif;
+      font-size:clamp(36px,5vw,80px);
+      line-height:.93; letter-spacing:.01em;
+      color:#F3EFEA; margin-bottom:36px;
+    }
+    .sec-subhead {
+      font-family:'BebasKyr','Bebas Neue',sans-serif;
+      font-size:clamp(26px,3.2vw,46px);
+      line-height:1; letter-spacing:.02em;
+      color:#F3EFEA; margin:32px 0 16px;
+    }
+    /* clean text — no spacer divs, just margin on p */
+    .s3 .body-text { max-width:640px; margin-bottom:16px; }
+    .s3 .body-text:last-of-type { margin-bottom:0; }
+    .s3-subhead {
+      font-family:'BebasKyr','Bebas Neue',sans-serif;
+      font-size:clamp(28px,3.5vw,42px);
+      line-height:1; letter-spacing:.02em;
+      color:#F3EFEA; margin:32px 0 20px;
+    }
+
+    /* pull quote */
+    .s3-pq {
+      border-left:2px solid #1D48E5;
+      padding:18px 0 18px 24px;
+      margin:28px 0 28px;
+    }
+    .s3-pq p { font-size:17px; color:#D8DDE4; line-height:1.65; font-style:italic; }
+    .s3-pq p strong { color:#F3EFEA; font-style:normal; }
+
+    /* math */
+    .s3-math { display:flex; align-items:center; gap:10px; margin:28px 0 16px; }
+    .s3-math-item {
+      flex:1; text-align:center; padding:18px 12px;
+      background:rgba(255,255,255,0.04);
+      border:1px solid rgba(255,255,255,0.08);
+      border-radius:10px;
+    }
+    .s3-math-item.accent {
+      background:rgba(29,72,229,0.12);
+      border-color:rgba(29,72,229,0.3);
+    }
+    .s3-math-val { font-family:'IBM Plex Mono',monospace; font-size:28px; font-weight:500; color:#F3EFEA; line-height:1; margin-bottom:5px; }
+    .s3-math-item.accent .s3-math-val { color:#1D48E5; }
+    .s3-math-lbl { font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.12em; color:#96A0AB; text-transform:uppercase; }
+    .s3-math-arrow { font-size:16px; color:rgba(255,255,255,0.15); flex-shrink:0; }
+
+    /* callout — stat cards + text below */
+    .s3-callout { margin-top:32px; }
+    .s3-stat-cards {
+      display:grid; grid-template-columns:repeat(3,1fr);
+      gap:10px; margin-bottom:16px;
+    }
+    .s3-stat-card {
+      background:rgba(255,255,255,0.04);
+      border:1px solid rgba(255,255,255,0.08);
+      border-top-color:rgba(255,255,255,0.13);
+      border-radius:12px; padding:20px 18px;
+    }
+    .s3sc-lbl { font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.16em; color:#96A0AB; text-transform:uppercase; margin-bottom:8px; max-width:100px; line-height:1.4; }
+    .s3sc-val { font-family:'IBM Plex Mono',monospace; font-size:28px; font-weight:500; color:#F3EFEA; line-height:1; }
+    .s3sc-val.blue { color:#F3EFEA; }
+    .s3-callout-body {
+      font-size:14px; color:#96A0AB; line-height:1.72;
+      padding:16px 0 0;
+    }
+
+    @media (max-width:1024px) and (min-width:601px) {
+      .s3 { padding:64px 32px 80px; }
+    }
+    @media (max-width:600px) {
+      .s3 { padding:48px 24px 60px; }
+      .s3-math { flex-direction:column; gap:8px; }
+      .s3-math-item { width:100%; }
+      .s3-math-arrow { transform:rotate(90deg); font-size:14px; }
+      .s3-math-val { font-size:26px; }
+      .s3-stat-cards { grid-template-columns:1fr 1fr; }
+      .s3-stat-cards .s3-stat-card:last-child { grid-column:1/-1; }
+    }
+
+    /* ══ SECTION 4: ПРОП ══ */
+    .s4-wrap { position:relative; }
+    .s4 {
+      max-width:760px; margin:0 auto;
+      padding:60px 52px 72px;
+      position:relative; z-index:2;
+    }
+    .s4-label {
+      font-family:'IBM Plex Mono',monospace;
+      font-size:11px; letter-spacing:.22em; color:#96A0AB;
+      text-transform:uppercase; margin-bottom:16px;
+      display:flex; align-items:center; gap:10px;
+    }
+    .s4-label::before { content:''; width:20px; height:1px; background:#1D48E5; flex-shrink:0; }
+    .s4 .body-text { max-width:640px; margin-bottom:16px; }
+
+    /* disclaimer */
+    .s4-disclaimer {
+      border-left:2px solid rgba(255,255,255,0.1);
+      padding:14px 0 14px 22px;
+      margin:24px 0;
+    }
+    .s4-disclaimer p { font-size:14px; color:#96A0AB; line-height:1.7; font-style:italic; }
+
+    /* subtitle */
+    .s4-subtitle {
+      font-family:'IBM Plex Mono',monospace;
+      font-size:15px; letter-spacing:.04em;
+      color:#96A0AB; margin-bottom:32px; margin-top:-12px;
+    }
+
+    /* comparison — two panels side by side */
+    .s4-compare {
+      display:grid; grid-template-columns:1fr 1fr;
+      gap:10px; margin:28px 0;
+    }
+    .s4-cmp {
+      border-radius:12px; padding:24px 22px;
+      border:1px solid rgba(255,255,255,0.08);
+      border-top-color:rgba(255,255,255,0.13);
+    }
+    .s4-cmp-dim { background:rgba(255,255,255,0.03); opacity:.5; }
+    .s4-cmp-bright {
+      background:rgba(255,255,255,0.06);
+      border-color:rgba(255,255,255,0.12);
+      border-top-color:rgba(255,255,255,0.2);
+    }
+    .s4-cmp-eq {
+      font-family:'IBM Plex Mono',monospace;
+      font-size:11px; letter-spacing:.12em; color:#96A0AB;
+      margin-bottom:8px;
+    }
+    .s4-cmp-val {
+      font-family:'IBM Plex Mono',monospace;
+      font-size:36px; font-weight:500; color:#F3EFEA;
+      line-height:1; margin-bottom:8px;
+    }
+    .s4-cmp-note {
+      font-family:'IBM Plex Mono',monospace;
+      font-size:10px; letter-spacing:.1em; color:#96A0AB; line-height:1.5;
+    }
+    .s4-cmp-note strong { color:#D8DDE4; }
+
+    /* steps */
+    .s4-steps { border-top:1px solid rgba(255,255,255,0.05); margin:24px 0 16px; }
+    .s4-step {
+      display:flex; align-items:baseline; gap:16px;
+      padding:12px 0; border-bottom:1px solid rgba(255,255,255,0.04);
+    }
+    .s4-sn { font-family:'IBM Plex Mono',monospace; font-size:10px; color:#1D48E5; width:22px; flex-shrink:0; }
+    .s4-st { font-family:'IBM Plex Mono',monospace; font-size:13px; color:#96A0AB; font-weight:400; line-height:1.6; letter-spacing:.02em; }
+    .s4-st strong { color:#D8DDE4; font-weight:500; }
+
+    /* risk/potential — two cells inline */
+    .s4-rp {
+      display:grid; grid-template-columns:1fr 1fr;
+      gap:10px; margin-top:28px;
+    }
+    .s4-rp-cell {
+      position:relative;
+      border-radius:14px; padding:24px 22px;
+      overflow:hidden;
+      backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px);
+      border:1px solid rgba(255,255,255,0.08);
+      border-top-color:rgba(255,255,255,0.15);
+    }
+    .s4-rp-cell.risk {
+      background:
+        radial-gradient(ellipse 80% 60% at 20% 110%, rgba(180,60,20,0.18) 0%, transparent 65%),
+        rgba(255,255,255,0.04);
+    }
+    .s4-rp-cell.potential {
+      background:
+        radial-gradient(ellipse 80% 60% at 80% 110%, rgba(29,72,229,0.2) 0%, transparent 65%),
+        rgba(255,255,255,0.04);
+    }
+    .s4-rp-lbl { font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.18em; color:#96A0AB; text-transform:uppercase; margin-bottom:10px; }
+    .s4-rp-val { font-family:'IBM Plex Mono',monospace; font-size:36px; font-weight:500; color:#F3EFEA; line-height:1; margin-bottom:8px; }
+    .s4-rp-desc { font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.08em; color:#96A0AB; line-height:1.5; }
+
+    @media (max-width:1024px) and (min-width:601px) {
+      .s4 { padding:64px 32px 80px; }
+    }
+    @media (max-width:600px) {
+      .s4 { padding:52px 24px 72px; }
+      
+      .s4-compare { grid-template-columns:1fr; }
+      .s4-rp { grid-template-columns:1fr; }
+    }
+
+    /* ══ SECTION 5: PAPER ══ */
+    .s5-wrap {
+      position: relative;
+      background: #08090A;
+    }
+    /* stronger blue glow - more than HUD card */
+    .s5-wrap::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+      background:
+        radial-gradient(ellipse 70% 50% at 50% 30%, rgba(29,72,229,0.14) 0%, transparent 65%),
+        radial-gradient(ellipse 50% 40% at 20% 80%, rgba(29,72,229,0.08) 0%, transparent 60%);
+    }
+    /* subtle grid over the glow */
+    .s5-wrap::after {
+      content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+      background-image:
+        linear-gradient(rgba(29,72,229,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(29,72,229,0.05) 1px, transparent 1px);
+      background-size: 40px 40px;
+      mask-image: linear-gradient(180deg, transparent 0%, black 10%, black 90%, transparent 100%);
+      -webkit-mask-image: linear-gradient(180deg, transparent 0%, black 10%, black 90%, transparent 100%);
+    }
+    .s5 {
+      max-width: 760px; margin: 0 auto;
+      padding: 60px 52px 72px;
+      position: relative; z-index: 2;
+    }
+    .s5-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px; letter-spacing: .22em; color: #96A0AB;
+      text-transform: uppercase; margin-bottom: 16px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .s5-label::before { content: ''; width: 20px; height: 1px; background: #1D48E5; flex-shrink: 0; }
+    .s5-body {
+      font-size: 15px; line-height: 1.78; color: #C8CDD4;
+      font-weight: 300; margin-bottom: 16px; max-width: 640px;
+    }
+    .s5-body-accent { color: #D8DDE4; font-weight: 400; }
+    .s5-pq {
+      border-left: 2px solid #1D48E5;
+      padding: 16px 0 16px 24px;
+      margin: 28px 0;
+    }
+    .s5-pq p { font-size: 16px; color: #D8DDE4; line-height: 1.65; font-style: italic; }
+    .s5-pq p strong { color: #F3EFEA; font-style: normal; }
+    /* big stat - dark glass card */
+    .s5-stat-block {
+      display: flex; align-items: center; gap: 28px;
+      padding: 28px 32px;
+      background: rgba(4,16,40,0.6);
+      backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(29,72,229,0.2);
+      border-top-color: rgba(255,255,255,0.1);
+      border-radius: 14px; margin: 28px 0;
+    }
+    .s5-stat-num {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 52px; font-weight: 500;
+      color: #1D48E5; line-height: 1; flex-shrink: 0;
+    }
+    .s5-stat-text {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px; letter-spacing: .1em;
+      color: #96A0AB; line-height: 1.6; text-transform: uppercase;
+    }
+    .s5-factors { display: flex; flex-direction: column; margin-top: 24px; border-top: 1px solid rgba(255,255,255,0.05); }
+    .s5-factor {
+      display: flex; align-items: baseline; gap: 20px;
+      padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+    .s5-factor-n { font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #1D48E5; width: 22px; flex-shrink: 0; }
+    .s5-factor-t { font-family:'IBM Plex Mono',monospace; font-size:13px; color:#96A0AB; font-weight:400; line-height:1.6; letter-spacing:.02em; }
+
+    @media (max-width: 1024px) and (min-width: 601px) {
+      .s5 { padding: 64px 32px 80px; }
+    }
+    @media (max-width: 600px) {
+      .s5 { padding: 52px 24px 72px; }
+      
+      .s5-stat-block { flex-direction: column; align-items: flex-start; gap: 12px; }
+      .s5-stat-num { font-size: 40px; }
+    }
+
+    /* ══ SECTION 6: TRANSITION ══ */
+    .s6 {
+      max-width:1120px; margin:0 auto;
+      padding:60px 52px 72px;
+      position:relative; z-index:2;
+    }
+    .s6-inner {
+      display:grid; grid-template-columns:1fr 1fr;
+      gap:64px; align-items:center;
+    }
+    .s6-label {
+      font-family:'IBM Plex Mono',monospace;
+      font-size:11px; letter-spacing:.22em; color:#96A0AB;
+      text-transform:uppercase; margin-bottom:16px;
+      display:flex; align-items:center; gap:10px;
+    }
+    .s6-label::before { content:''; width:20px; height:1px; background:#C25A1C; flex-shrink:0; }
+    .s6-heading {
+      font-family:'BebasKyr','Bebas Neue',sans-serif;
+      font-size:clamp(32px,2.8vw,44px);
+      line-height:.93; letter-spacing:.01em;
+      color:#F3EFEA; margin-bottom:28px;
+    }
+    .s6-body { font-size:15px; line-height:1.78; color:#C8CDD4; font-weight:300; margin-bottom:16px; }
+    .s6-body:last-of-type { margin-bottom:0; }
+
+    /* steps card */
+    .s6-card {
+      position:relative;
+      background:rgba(255,255,255,0.04);
+      backdrop-filter:blur(28px); -webkit-backdrop-filter:blur(28px);
+      border:1px solid rgba(255,255,255,0.08);
+      border-top-color:rgba(255,255,255,0.14);
+      border-radius:18px; padding:32px;
+      overflow:hidden;
+    }
+    /* orange glow bottom-left */
+    .s6-card-glow {
+      position:absolute; bottom:-40px; left:-40px;
+      width:280px; height:280px; pointer-events:none;
+      background:radial-gradient(circle, rgba(194,88,28,0.18) 0%, transparent 65%);
+    }
+    .s6-card-label {
+      font-family:'IBM Plex Mono',monospace;
+      font-size:10px; letter-spacing:.2em; color:#96A0AB;
+      text-transform:uppercase; margin-bottom:24px;
+      position:relative; z-index:1;
+    }
+    .s6-steps { display:flex; flex-direction:column; position:relative; z-index:1; }
+    .s6-step {
+      display:flex; gap:16px; align-items:flex-start;
+      padding:12px 0;
+      border-bottom:1px solid rgba(255,255,255,0.05);
+    }
+    .s6-step-last { border-bottom:none; }
+    .s6-step-num {
+      font-family:'IBM Plex Mono',monospace;
+      font-size:11px; color:#C25A1C;
+      width:22px; flex-shrink:0; padding-top:1px;
+    }
+    .s6-step-title {
+      font-size:13px; color:#D8DDE4; font-weight:400; line-height:1.4;
+    }
+    .s6-step-desc {
+      font-size:11px; color:#96A0AB; margin-top:2px; font-style:italic;
+    }
+
+    @media (max-width:860px) {
+      .s6-inner { grid-template-columns:1fr; gap:40px; }
+      .s6 { padding:52px 24px 64px; }
+    }
+    @media (max-width:1024px) and (min-width:861px) {
+      .s6 { padding:52px 32px 64px; }
+    }
+
+    /* ══ ШАГ 1 ══ */
+    .step1 {
+      max-width:760px; margin:0 auto;
+      padding:60px 52px 52px;
+      position:relative; z-index:2;
+    }
+    .step1-label {
+      font-family:'IBM Plex Mono',monospace;
+      font-size:11px; letter-spacing:.22em; color:#96A0AB;
+      text-transform:uppercase; margin-bottom:16px;
+      display:flex; align-items:center; gap:10px;
+    }
+    .step1-label::before { content:''; width:20px; height:1px; background:#1D48E5; flex-shrink:0; }
+    .step1-body { font-size:15px; line-height:1.78; color:#C8CDD4; font-weight:300; margin-bottom:16px; max-width:640px; }
+
+    /* problems list */
+    .step1-problems { display:flex; flex-direction:column; gap:0; margin:20px 0 24px; border-top:1px solid rgba(255,255,255,0.05); }
+    .step1-problem {
+      display:flex; gap:14px; align-items:flex-start;
+      padding:12px 0; border-bottom:1px solid rgba(255,255,255,0.05);
+      font-size:14px; color:#96A0AB; line-height:1.55;
+    }
+    .step1-x { color:rgba(220,80,50,0.6); flex-shrink:0; font-size:13px; margin-top:1px; font-family:'IBM Plex Mono',monospace; }
+
+    /* paper quote — Linda Rashke */
+    .step1-quote {
+      display:flex; gap:0;
+      background:#F3EFEA;
+      border-radius:14px; overflow:hidden;
+      margin:36px 0;
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.06), 0 8px 32px rgba(0,0,0,0.3);
+    }
+    .step1-quote-bar { width:4px; background:#1D48E5; flex-shrink:0; }
+    .step1-quote-content { padding:28px 28px 28px 24px; }
+    .step1-quote-text {
+      font-family:'Inter Tight',sans-serif;
+      font-size:16px; color:#1a1a1a; line-height:1.7;
+      font-style:italic; margin-bottom:14px;
+    }
+    .step1-quote-author {
+      font-family:'IBM Plex Mono',monospace;
+      font-size:12px; letter-spacing:.08em; color:#1a1a1a; line-height:1.5;
+    }
+    .step1-quote-author span { color:#888; font-size:10px; letter-spacing:.1em; }
+    .step1-quote-footer { display:flex; align-items:center; gap:14px; }
+    .step1-quote-avatar {
+      width:44px; height:44px; border-radius:50%;
+      overflow:hidden; flex-shrink:0; position:relative;
+      background:#1D48E5;
+    }
+    .step1-quote-avatar img {
+      width:100%; height:100%; object-fit:cover; display:block;
+    }
+    .step1-quote-initials {
+      display:none; width:100%; height:100%;
+      align-items:center; justify-content:center;
+      font-family:'IBM Plex Mono',monospace;
+      font-size:14px; font-weight:500; color:#F3EFEA;
+      position:absolute; top:0; left:0;
+    }
+
+    /* next lesson locked */
+    .next-lesson { margin-top:40px; }
+    .nl-header {
+      display:flex; align-items:center; justify-content:space-between;
+      margin-bottom:12px;
+    }
+    .nl-label {
+      font-family:'IBM Plex Mono',monospace;
+      font-size:10px; letter-spacing:.2em; color:#96A0AB; text-transform:uppercase;
+    }
+    .nl-badge {
+      display:flex; align-items:center; gap:7px;
+      font-family:'IBM Plex Mono',monospace;
+      font-size:10px; letter-spacing:.1em; color:#96A0AB;
+      background:rgba(255,255,255,0.04);
+      border:1px solid rgba(255,255,255,0.08);
+      border-radius:100px; padding:4px 12px;
+    }
+    .nl-lock { font-size:11px; opacity:.5; }
+    .nl-card {
+      display:flex; gap:16px; align-items:flex-start;
+      padding:22px 24px;
+      background:rgba(255,255,255,0.025);
+      border:1px solid rgba(255,255,255,0.06);
+      border-radius:12px;
+      opacity:0.45;
+      cursor:default;
+      user-select:none;
+      filter:blur(0.4px);
+    }
+    .nl-arrow { color:#96A0AB; font-size:16px; flex-shrink:0; margin-top:2px; opacity:.4; }
+    .nl-text { font-size:14px; color:#C8CDD4; line-height:1.6; font-style:italic; }
+
+    @media (max-width:1024px) and (min-width:601px) {
+      .step1 { padding:52px 32px 72px; }
+    }
+    @media (max-width:600px) {
+      .step1 { padding:48px 24px 64px; }
+      .step1-quote-text { font-size:15px; }
+    }
+
+    /* ══ ШАГ 2 фон ══ */
+    .step2-wrap {
+      position: relative;
+    }
+    .step2-wrap::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+      background:
+        radial-gradient(ellipse 65% 40% at 80% 20%, rgba(29,72,229,0.12) 0%, transparent 65%),
+        radial-gradient(ellipse 50% 35% at 15% 75%, rgba(29,72,229,0.07) 0%, transparent 60%);
+    }
+    .step2-wrap .step1 { position: relative; z-index: 1; }
+
+    .step2-outro {
+      display: flex; gap: 18px; align-items: flex-start;
+      margin-top: 20px; padding-top: 16px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    .step2-outro-line {
+      width: 2px; min-height: 100%;
+      background: rgba(29,72,229,0.4);
+      flex-shrink: 0; border-radius: 1px;
+      align-self: stretch;
+    }
+    .step2-outro p {
+      font-size: 14px; color: #96A0AB;
+      line-height: 1.72; font-style: italic;
+    }
+
+    /* process flow */
+    .process-flow {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 14px; overflow: hidden;
+      margin: 24px 0;
+    }
+    .pf-step {
+      padding: 20px 18px;
+      background: rgba(8,9,10,0.95);
+    }
+    .pf-n {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px; color: #1D48E5;
+      display: block; margin-bottom: 8px; line-height: 1;
+    }
+    .pf-t {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px; color: #96A0AB;
+      line-height: 1.45; letter-spacing: .02em;
+    }
+    .pf-arrow { display: none; }
+
+    /* analogy */
+    .step3-analogy {
+      display: flex; gap: 16px; align-items: flex-start;
+      padding: 20px 24px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 12px; margin-top: 20px;
+    }
+    .step3-analogy-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+    .step3-analogy p {
+      font-size: 14px; color: #96A0AB;
+      line-height: 1.72; font-style: italic; margin: 0;
+    }
+
+    @media (max-width: 600px) {
+      .process-flow { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* risk chart */
+    .risk-chart {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 14px; padding: 24px;
+      margin: 28px 0;
+    }
+    .risk-chart-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 9px; letter-spacing: .18em; color: #96A0AB;
+      text-transform: uppercase; margin-bottom: 16px;
+    }
+    .risk-chart-svg { width: 100%; display: block; }
+    .risk-chart-legend { display: flex; gap: 24px; margin-top: 14px; flex-wrap: wrap; }
+    .rcl-item { display: flex; align-items: center; gap: 8px; }
+    .rcl-dot { width: 20px; height: 2px; border-radius: 1px; flex-shrink: 0; }
+    .rcl-dot-blue { background: #1D48E5; }
+    .rcl-dot-red { background: rgba(255,100,70,0.5); border: none; }
+    .rcl-text { font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #96A0AB; letter-spacing: .06em; }
+
+    /* workspace two-column card */
+    .workspace-card {
+      margin-top: 32px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(29,72,229,0.2);
+      border-top-color: rgba(255,255,255,0.12);
+      border-radius: 16px; overflow: hidden;
+    }
+    .wc-mac-bar {
+      display: flex; align-items: center; gap: 10px;
+      padding: 11px 18px;
+      background: rgba(255,255,255,0.04);
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .wc-dots { display: flex; gap: 6px; }
+    .wc-dots span { width: 11px; height: 11px; border-radius: 50%; }
+    .wc-dots span:first-child { background: #FF5F57; }
+    .wc-dots span:nth-child(2) { background: #FEBC2E; }
+    .wc-dots span:last-child { background: #28C840; }
+    .wc-title { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: .1em; color: #545556; }
+    .wc-body-row {
+      display: grid; grid-template-columns: 1fr 1fr;
+    }
+    .wc-left {
+      padding: 32px 28px;
+      border-right: 1px solid rgba(255,255,255,0.06);
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .wc-subhead {
+      font-family: 'BebasKyr', 'Bebas Neue', sans-serif;
+      font-size: clamp(20px, 2.2vw, 30px);
+      line-height: 1.05; letter-spacing: .01em;
+      color: #F3EFEA; margin-bottom: 16px;
+    }
+    .wc-body { font-size: 13px; color: #96A0AB; line-height: 1.7; font-weight: 300; }
+    .wc-right { overflow: hidden; }
+    .wc-img { width: 100%; height: 100%; object-fit: cover; object-position: 40% top; display: block; }
+    @media (max-width: 600px) {
+      .wc-body-row { grid-template-columns: 1fr; }
+      .wc-left { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.06); padding: 24px 20px; }
+      .wc-right { height: 220px; }
+      .wc-img { width: 100%; height: 100%; object-fit: cover; object-position: 40% center; }
+    }
+
+    /* ══ ШАГ 4 ══ */
+    .step4-wrap { position: relative; }
+    .step4-wrap::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+      background:
+        radial-gradient(ellipse 55% 40% at 75% 35%, rgba(194,88,28,0.13) 0%, transparent 65%),
+        radial-gradient(ellipse 40% 30% at 20% 70%, rgba(194,88,28,0.07) 0%, transparent 60%);
+    }
+    .step4-wrap .step1 { position: relative; z-index: 1; }
+
+    /* step4 two-col bottom */
+    .step4-bottom { display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center; margin-top:32px; }
+
+    .barriers-stack { position:relative; width:100%; padding-top:95%; }
+    .bs-card {
+      position:absolute; left:0; right:0;
+      border-radius:12px; border:1px solid rgba(255,255,255,0.08);
+    }
+    .bs-back3  { top:0;   height:38px; background:rgba(255,255,255,0.02); display:flex; align-items:center; padding:0 16px; gap:10px; transform:scale(0.88); transform-origin:bottom center; border-color:rgba(255,255,255,0.04); }
+    .bs-back2  { top:9px; height:38px; background:rgba(255,255,255,0.03); display:flex; align-items:center; padding:0 16px; gap:10px; transform:scale(0.91); transform-origin:bottom center; border-color:rgba(255,255,255,0.05); }
+    .bs-back1  { top:18px; height:38px; background:rgba(255,255,255,0.04); display:flex; align-items:center; padding:0 16px; gap:10px; transform:scale(0.94); transform-origin:bottom center; }
+    .bs-mid    { top:27px; height:38px; background:rgba(255,255,255,0.05); display:flex; align-items:center; padding:0 16px; gap:10px; transform:scale(0.97); transform-origin:bottom center; }
+    .bs-front2 { top:36px; height:38px; background:rgba(255,255,255,0.06); display:flex; align-items:center; padding:0 16px; gap:10px; }
+    .bs-front  {
+      top:52px; bottom:0;
+      background:rgba(12,10,8,0.95);
+      backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px);
+      border-color:rgba(194,88,28,0.3); border-top-color:rgba(255,255,255,0.12);
+      padding:20px; display:flex; flex-direction:column;
+    }
+    .bs-n { font-family:'IBM Plex Mono',monospace; font-size:10px; color:rgba(255,255,255,0.2); flex-shrink:0; }
+    .bs-t { font-family:'IBM Plex Mono',monospace; font-size:11px; color:#545556; letter-spacing:.03em; }
+    .bs-chip { font-family:'IBM Plex Mono',monospace; font-size:9px; letter-spacing:.16em; color:#C25A1C; display:flex; align-items:center; gap:7px; margin-bottom:12px; }
+    .bs-dot { width:5px; height:5px; border-radius:50%; background:#C25A1C; box-shadow:0 0 6px rgba(194,88,28,0.8); animation:pulse 2s ease-in-out infinite; }
+    .bs-n-lg { font-family:'IBM Plex Mono',monospace; font-size:11px; color:#C25A1C; margin-bottom:5px; }
+    .bs-title { font-family:'BebasKyr','Bebas Neue',sans-serif; font-size:24px; color:#F3EFEA; line-height:1; margin-bottom:10px; }
+    .bs-desc { font-size:12px; color:#96A0AB; line-height:1.6; flex:1; }
+    .bs-icon { width:40px; height:40px; align-self:flex-end; margin-top:6px; opacity:0.8; }
+
+    @media (max-width:860px) {
+      .step4-bottom { grid-template-columns:1fr; gap:32px; }
+      .barriers-stack { padding-top:80%; }
+    }
+
+    /* analysis paper card — step-list brand style */
+    .ac-paper {
+      margin-top: 28px;
+      background: #F3EFEA;
+      border-radius: 14px; overflow: hidden;
+    }
+    .ac-paper-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 22px;
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+    }
+    .ac-paper-logo { font-family:'Morana',sans-serif; font-size:17px; color:#1a1a1a; }
+    .ac-paper-badge {
+      font-family:'IBM Plex Mono',monospace; font-size:9px; letter-spacing:.14em; color:#888;
+      display:flex; align-items:center; gap:7px;
+    }
+    .ac-badge-dot { width:5px; height:5px; border-radius:50%; background:#1D48E5; flex-shrink:0; }
+    .ac-paper-body { padding: 0 22px 4px; }
+    .ac-sec-label {
+      font-family:'IBM Plex Mono',monospace; font-size:9px; letter-spacing:.2em;
+      color:#aaa; text-transform:uppercase; padding: 16px 0 4px;
+    }
+    .ac-row {
+      display:flex; align-items:baseline; gap:16px;
+      padding: 11px 0;
+      border-bottom: 1px solid rgba(0,0,0,0.07);
+    }
+    .ac-row:last-of-type { border-bottom: none; }
+    .ac-rn {
+      font-family:'IBM Plex Mono',monospace; font-size:12px;
+      color:#1D48E5; width:24px; flex-shrink:0;
+    }
+    .ac-dim .ac-rn { color:#bbb; }
+    .ac-rt {
+      font-family:'IBM Plex Mono',monospace; font-size:12px;
+      color:#333; line-height:1.5; flex:1;
+    }
+    .ac-dim .ac-rt { color:#aaa; }
+    .ac-arr { font-size:13px; color:#1D48E5; flex-shrink:0; opacity:0.5; }
+    .ac-dim .ac-arr { color:#bbb; }
+    .ac-sec-divider { height:1px; background:rgba(0,0,0,0.08); margin: 4px 0; }
+    @media (max-width:600px) {
+      .ac-paper-badge { display:none; }
+    }
+
+    /* ══ ФИНАЛЬНЫЙ ЭКРАН ══ */
+    .finale {
+      max-width: 760px; margin: 0 auto;
+      padding: 60px 52px 80px;
+      position: relative; z-index: 2;
+    }
+    .finale-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px; letter-spacing: .22em; color: #96A0AB;
+      text-transform: uppercase; margin-bottom: 16px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .finale-label::before { content: ''; width: 20px; height: 1px; background: #1D48E5; flex-shrink: 0; }
+    .finale-h { margin-bottom: 24px; }
+    .finale-text { font-size: 15px; color: #C8CDD4; line-height: 1.75; font-weight: 300; margin-bottom: 36px; }
+
+    /* two cards */
+    .finale-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 32px; }
+    .finale-card {
+      border-radius: 14px; padding: 24px;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-top-color: rgba(255,255,255,0.14);
+    }
+    .finale-card-system {
+      background: radial-gradient(ellipse 80% 60% at 50% 110%, rgba(29,72,229,0.14) 0%, transparent 65%), rgba(255,255,255,0.04);
+    }
+    .finale-card-mentorship {
+      background: radial-gradient(ellipse 80% 60% at 50% 110%, rgba(194,88,28,0.12) 0%, transparent 65%), rgba(255,255,255,0.04);
+      border-color: rgba(194,88,28,0.15); border-top-color: rgba(255,255,255,0.12);
+    }
+    .fc-chip {
+      font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: .16em;
+      color: #96A0AB; display: flex; align-items: center; gap: 7px; margin-bottom: 14px;
+    }
+    .fc-dot { width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; }
+    .fc-dot-blue { background: #1D48E5; }
+    .fc-dot-orange { background: #C25A1C; }
+    .fc-title {
+      font-family: 'BebasKyr', 'Bebas Neue', sans-serif;
+      font-size: 22px; color: #F3EFEA; line-height: 1.05; margin-bottom: 10px;
+    }
+    .fc-body { font-size: 12px; color: #96A0AB; line-height: 1.65; }
+
+    /* finale HUD card */
+    .finale-hud {
+      position: relative;
+      background: rgba(8,12,24,0.75);
+      backdrop-filter: blur(32px); -webkit-backdrop-filter: blur(32px);
+      border: 1px solid rgba(29,72,229,0.25); border-top-color: rgba(255,255,255,0.12);
+      border-radius: 16px; padding: 28px 28px 24px;
+      overflow: hidden;
+    }
+    .finale-hud::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 120%, rgba(29,72,229,0.18) 0%, transparent 70%);
+    }
+    .finale-hud::after {
+      content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+      background-image: linear-gradient(rgba(29,72,229,0.06) 1px,transparent 1px), linear-gradient(90deg,rgba(29,72,229,0.06) 1px,transparent 1px);
+      background-size: 28px 28px;
+    }
+    .fh-corner-tr { position:absolute; top:14px; right:14px; width:14px; height:14px; border-top:1px solid rgba(255,255,255,0.22); border-right:1px solid rgba(255,255,255,0.22); }
+    .fh-corner-bl { position:absolute; bottom:14px; left:14px; width:14px; height:14px; border-bottom:1px solid rgba(255,255,255,0.22); border-left:1px solid rgba(255,255,255,0.22); }
+    .fh-top { display:flex; align-items:center; justify-content:space-between; margin-bottom:20px; position:relative; z-index:1; }
+    .fh-title {
+      font-family:'BebasKyr','Bebas Neue',sans-serif;
+      font-size:clamp(22px,3vw,32px); color:#F3EFEA; line-height:1.05;
+      margin-bottom:10px; position:relative; z-index:1;
+    }
+    .fh-sub { font-size:12px; color:#96A0AB; line-height:1.6; font-style:italic; margin-bottom:24px; position:relative; z-index:1; }
+    .fh-progress-label {
+      display:flex; justify-content:space-between;
+      font-family:'IBM Plex Mono',monospace; font-size:9px; letter-spacing:.18em; color:#96A0AB;
+      margin-bottom:10px; position:relative; z-index:1;
+    }
+    .fh-pct { color:#1D48E5; }
+    .fh-track { display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px; position:relative; z-index:1; }
+    .fh-seg {
+      border-radius:6px; padding:10px 14px;
+      border:1px solid rgba(255,255,255,0.08);
+    }
+    .fh-seg-done { background:rgba(29,72,229,0.85); border-color:#1D48E5; }
+    .fh-seg-next { background:rgba(29,72,229,0.12); border-color:rgba(29,72,229,0.35); }
+    .fh-seg-locked { background:rgba(255,255,255,0.04); opacity:0.45; }
+    .fh-seg-lbl {
+      font-family:'IBM Plex Mono',monospace; font-size:9px; letter-spacing:.14em;
+      color:#F3EFEA; display:block;
+    }
+    .fh-seg-locked .fh-seg-lbl { color:#545556; }
+    @media (max-width:600px) {
+      .finale-hud { padding:18px 16px 16px; }
+      .fh-corner-tr, .fh-corner-bl { display:none; }
+      .fh-top { flex-direction:row; align-items:center; justify-content:space-between; gap:8px; margin-bottom:14px; }
+      .fh-top .chip { font-size:8px !important; padding:4px 10px; line-height:1; }
+      .fh-top .nl-badge { font-size:8px; padding:4px 10px; line-height:1; }
+      .fh-title { font-size:clamp(18px,5.5vw,26px) !important; margin-bottom:8px; }
+      .fh-sub { font-size:11px; margin-bottom:16px; }
+      .fh-progress-label { font-size:8px; margin-bottom:8px; }
+      .fh-track { gap:4px; }
+      .fh-seg { padding:8px 6px; }
+      .fh-seg-lbl { font-size:8px; letter-spacing:.06em; }
+    }
+
+    /* footer */
+    .site-footer {
+      border-top: 1px solid rgba(255,255,255,0.06);
+      background: #08090A;
+    }
+    .footer-inner {
+      max-width: 1120px; margin: 0 auto;
+      padding: 32px 52px;
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    }
+    .footer-logo { font-family: 'Morana', sans-serif; font-size: 22px; color: #F3EFEA; }
+    .footer-center { text-align: center; }
+    .footer-tagline { font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: .2em; color: #545556; margin-bottom: 4px; }
+    .footer-copy { font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: .1em; color: #545556; }
+    .footer-badge {
+      font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: .14em; color: #7aa3f5;
+      background: rgba(29,72,229,0.1); border: 1px solid rgba(29,72,229,0.25);
+      border-radius: 100px; padding: 5px 14px;
+      display: flex; align-items: center; gap: 7px;
+    }
+    .footer-dot { width: 5px; height: 5px; border-radius: 50%; background: #1D48E5; flex-shrink: 0; }
+    @media (max-width: 600px) {
+      .finale { padding: 48px 24px 64px; }
+      .finale-cards { grid-template-columns: 1fr; }
+      .finale-next { flex-direction: column; align-items: flex-start; gap: 20px; }
+      .footer-inner { flex-direction: column; text-align: center; padding: 28px 24px; gap: 16px; }
+    }
+
+    .footer-cta {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px; letter-spacing: .16em; color: #7aa3f5;
+      margin-bottom: 6px;
+    }
+
+    /* visual breath pause between step 2 and step 3 */
+    .breath-pause {
+      max-width: 760px; margin: 0 auto;
+      padding: 0 52px 48px;
+      position: relative; z-index: 2;
+    }
+    .breath-stat {
+      display: flex; align-items: baseline; gap: 16px;
+      padding: 28px 32px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 14px;
+    }
+    .breath-num {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: clamp(48px, 7vw, 80px); font-weight: 500;
+      color: #1D48E5; line-height: 1; flex-shrink: 0;
+    }
+    .breath-text {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px; letter-spacing: .08em; color: #96A0AB;
+      line-height: 1.6; text-transform: uppercase;
+    }
+    @media (max-width: 600px) {
+      .breath-pause { padding: 0 24px 40px; }
+      .breath-stat { flex-direction: column; gap: 8px; padding: 22px 20px; }
+    }
+
+    .s6-heading-question { font-size: inherit !important; }
+    @media (max-width:1024px) and (min-width:601px) {
+      h1 { font-size: 72px !important; }
+      h2, .sec-heading { font-size: 60px !important; }
+      .s6-heading { font-size: 52px !important; }
+      .sec-subhead, .s3-subhead { font-size: 36px !important; }
+      .offer-line { font-size: 28px !important; }
+    }
+    @media (max-width:600px) {
+      h1 { font-size: 56px !important; }
+      h2, .sec-heading { font-size: 48px !important; }
+      .s6-heading { font-size: 44px !important; }
+      .sec-subhead, .s3-subhead { font-size: 32px !important; }
+      .offer-line { font-size: 22px !important; }
+    }
+    @media (min-width:1025px) {
+      .s6-heading { font-size: 64px !important; }
+    }
+
+    /* document card — paper effect */
+    .doc-card {
+      margin: 36px -8px 8px;
+      background: #F0EDE8;
+      border-radius: 3px;
+      box-shadow:
+        0 2px 4px rgba(0,0,0,0.15),
+        0 8px 24px rgba(0,0,0,0.35),
+        0 24px 64px rgba(0,0,0,0.3),
+        inset 0 1px 0 rgba(255,255,255,0.8);
+      transform: rotate(-0.5deg);
+      transition: transform .35s ease, box-shadow .35s ease;
+      opacity: 1 !important;
+      position: relative; z-index: 3;
+    }
+    .doc-card:hover {
+      transform: rotate(0deg) translateY(-4px);
+      box-shadow:
+        0 4px 8px rgba(0,0,0,0.2),
+        0 16px 40px rgba(0,0,0,0.4),
+        0 32px 80px rgba(0,0,0,0.35),
+        inset 0 1px 0 rgba(255,255,255,0.8);
+    }
+    .doc-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 22px;
+      border-bottom: 1px solid rgba(0,0,0,0.1);
+    }
+    .doc-logo { font-family:'Morana',sans-serif; font-size:17px; color:#1a1a1a; }
+    .doc-badge {
+      font-family:'IBM Plex Mono',monospace;
+      font-size:9px; letter-spacing:.14em; color:#888;
+    }
+    .doc-cols {
+      display: grid; grid-template-columns: 1fr auto 1fr auto 1fr;
+      padding: 20px 22px 24px;
+    }
+    .doc-divider { width:1px; background:rgba(0,0,0,0.08); margin:0 18px; }
+    .doc-col-title {
+      font-family:'BebasKyr','Bebas Neue',sans-serif;
+      font-size:16px; color:#1a1a1a; letter-spacing:.02em; margin-bottom:12px;
+    }
+    .doc-item {
+      display:flex; gap:10px; align-items:flex-start;
+      font-size:11px; color:#444; line-height:1.55; margin-bottom:9px;
+    }
+    .doc-n {
+      font-family:'IBM Plex Mono',monospace;
+      font-size:14px; color:rgba(0,0,0,0.15);
+      flex-shrink:0; line-height:1;
+    }
+    @media (max-width:860px) {
+      .doc-card { transform: none; margin-left: 0; margin-right: 0; }
+      .doc-card:hover { transform: translateY(-2px); }
+      .doc-cols { grid-template-columns:1fr; padding:16px 18px 20px; }
+      .doc-divider { width:100%; height:1px; margin:14px 0; }
+    }
+
+  </style>
+</head>
+<body>
+<div class="grid-bg"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">mentors</div>
+  <div class="nav-right">
+    <span class="nav-chip"><span class="dot dot-blue"></span>TRADING · SYSTEM</span>
+    
+  </div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div>
+    <div class="chip-row">
+      <span class="chip chip-blue"><span class="dot dot-blue"></span>MENTORS TRADING · EDITORIAL</span>
+      <span class="chip chip-ghost">ПЛАНЫ · СИСТЕМА</span>
+    </div>
+    <div class="headline-group">
+      <h1>СИСТЕМНЫЙ<br>ТРЕЙДЕР<br><em>С НУЛЯ</em></h1>
+      <div class="offer-line">5 ШАГОВ К СТАБИЛЬНОЙ ПРИБЫЛИ</div>
+    </div>
+    <div class="steps">
+      <div class="step-item"><span class="sn">01</span><span class="st">Торговая система</span><span class="sa">→</span></div>
+      <div class="step-item"><span class="sn">02</span><span class="st">Риск-менеджмент</span><span class="sa">→</span></div>
+      <div class="step-item"><span class="sn">03</span><span class="st">Рутина и процесс</span><span class="sa">→</span></div>
+      <div class="step-item"><span class="sn">04</span><span class="st">Ментальные барьеры</span><span class="sa">→</span></div>
+      <div class="step-item"><span class="sn">05</span><span class="st">Анализ аккаунтов</span><span class="sa">→</span></div>
+    </div>
+  </div>
+  <div class="right-col">
+    <div class="hud">
+      <div class="hud-corner-bl"></div>
+      <div class="hud-chip"><span class="chip chip-blue"><span class="dot dot-blue"></span>PROP FIRM · PHASE 1</span></div>
+      <div class="hud-amount">$100K</div>
+      <div class="hud-label">Account Size</div>
+      <div class="hud-prog-row"><span class="hud-prog-text">PROGRESS</span><span class="hud-prog-pct">62%</span></div>
+      <div class="hud-track"><div class="hud-fill"></div></div>
+      <div class="hud-tags">
+        <span class="hud-tag hud-tag-solid">PASSED DD</span>
+        <span class="hud-tag hud-tag-ghost">DAY 14</span>
+      </div>
+    </div>
+    <div class="stats-card">
+      <div class="stats-row">
+        <div class="stat-item"><div class="stat-val">5%</div><div class="stat-lbl">Цель / мес</div></div>
+        <div class="stat-sep"></div>
+        <div class="stat-item"><div class="stat-val">$4.5K</div><div class="stat-lbl">Прибыль</div></div>
+        <div class="stat-sep"></div>
+        <div class="stat-item"><div class="stat-val">90%</div><div class="stat-lbl">Защита счёта</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SECTION 2: ИСТОРИЯ ══ -->
+<div class="s2-wrap">
+  <div class="s2-divider"><div class="s2-divider-line"></div></div>
+
+  <div class="s2-header">
+    <div class="s2-label">История</div>
+    <h2>ОТ ХАОСА<br>К СИСТЕМЕ</h2>
+  </div>
+
+  <section class="s2">
+    <!-- LEFT: body text only -->
+    <div>
+      <p class="body-text">Привет! Меня зовут Андреяна 👋🏼<br><br>Я начинала так же, как и многие трейдеры: с потерь, неутихающей тревоги и полного непонимания, что происходит на графиках. И очень быстро осознала, что повторять случайные действия бессмысленно — нужно перенимать рабочие подходы у тех, кто уже добился результата.</p>
+      <p class="body-text">Около года я по крупицам собирала рабочие инструменты, тестировала подходы, отсекала лишнее и фиксировала то, что действительно работает. Постепенно из этого сложился <strong>чёткий набор шагов, который буквально искореняет хаос и превращает трейдинг в понятный процесс.</strong></p>
+      <p class="body-text">Сегодня у меня есть выстроенная рабочая рутина, ясная торговая стратегия и инструменты, которые дают уверенность в каждой сделке. В этом материале я проведу вас через цепочку ключевых осознаний, решений и алгоритмов, которые помогли мне прийти к стабильной торговле.</p>
+    </div>
+    <!-- RIGHT -->
+    <div class="s2-right">
+      <span class="chip chip-orange" style="align-self:flex-start"><span class="dot dot-orange"></span>ДО СТАБИЛЬНЫХ РЕЗУЛЬТАТОВ · ~1 ГОД</span>
+      <div class="cards-row">
+        <div class="card-sm"><div class="cs-val">5</div><div class="cs-lbl">шагов к<br>системе</div></div>
+        <div class="card-sm"><div class="cs-val">0%</div><div class="cs-lbl">бардака<br>в системе</div></div>
+      </div>
+      <div class="timeline">
+        <div class="tl-label">Путь</div>
+        <div class="tl-item">
+          <div class="tl-dot-wrap"><div class="tl-dot active"></div><div class="tl-line"></div></div>
+          <div class="tl-text"><strong>Потери и хаос:</strong> нет стратегии, случайные решения</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot-wrap"><div class="tl-dot active"></div><div class="tl-line"></div></div>
+          <div class="tl-text"><strong>Сбор инструментов:</strong> тесты и отсев лишнего</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot-wrap"><div class="tl-dot active"></div></div>
+          <div class="tl-text"><strong>Система:</strong> рутина, стратегия, уверенность в сделках</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ══ SECTION 3: ПРОБЛЕМА ══ -->
+<div class="s3-wrap">
+  <div class="s2-divider"><div class="s2-divider-line"></div></div>
+  <section class="s3">
+
+    <div class="s3-label">ГЛАВНОЕ ИСКАЖЕНИЕ</div>
+    <h2 class="sec-heading">ПОЧЕМУ 99%<br>НОВИЧКОВ<br>ТЕРЯЮТ ДЕНЬГИ?</h2>
+
+    <p class="body-text">Большинство проблем начинающих трейдеров связано с попытками найти БЫСТРЫЙ путь и преумножить МАЛЕНЬКИЕ деньги. Почти весь контент про трейдинг и крипту пропитан смыслами «десяти иксов» после пары кликов и картинкой лёгких денег.</p>
+    <p class="body-text s3-gap">И именно здесь кроется главное искажение, из-за которого трейдеры годами стоят на месте, сливая депозит за депозитом.</p>
+
+    <div class="s3-pq">
+      <p>Трейдинг — это не поиск кнопки «бабло». Задача трейдера — не случайная прибыль с таким же случайным сливом, а <em>системная и регулярная прибыль</em> с рынка.</p>
+    </div>
+
+    <p class="body-text">Речь идёт не о фантастических доходах, а о стабильности: если не гнаться за иксами, а стремиться к системному заработку 5% с рынка, то можно выстроить понятный и реалистичный путь — такой же, как в любой другой профессии или в бизнесе.</p>
+    <p class="body-text s3-gap">Да, трейдинг — это не работа с 9 до 5, где можно рассчитывать на фиксированные 5% дохода в конце месяца, но достичь этой цифры как среднего значения за квартал или год вполне реально.</p>
+
+    <div class="s3-math">
+      <div class="s3-math-item">
+        <div class="s3-math-val">60%</div>
+        <div class="s3-math-lbl">за год</div>
+      </div>
+      <div class="s3-math-arrow">→</div>
+      <div class="s3-math-item">
+        <div class="s3-math-val">15%</div>
+        <div class="s3-math-lbl">за квартал</div>
+      </div>
+      <div class="s3-math-arrow">→</div>
+      <div class="s3-math-item accent">
+        <div class="s3-math-val">5%</div>
+        <div class="s3-math-lbl">в месяц</div>
+      </div>
+    </div>
+
+    <p class="body-text">Просадочные месяцы неизбежны, но на дистанции хотя бы в квартал кривая прибыльности будет выравниваться.</p>
+    <p class="body-text s3-gap">Обычно в момент подсчётов у начинающих трейдеров снижается мотивация: с депозита в $1,000 выходит всего $50 в месяц. И именно здесь многие заходят в тупик.</p>
+    <div class="sec-subhead">Не отчаиваемся, выход есть:</div>
+
+    <div class="s3-callout">
+      <div class="s3-stat-cards">
+        <div class="s3-stat-card">
+          <div class="s3sc-lbl">стартовые вложения</div>
+          <div class="s3sc-val">$400</div>
+        </div>
+        <div class="s3-stat-card">
+          <div class="s3sc-lbl">доступный капитал</div>
+          <div class="s3sc-val blue">$100K</div>
+        </div>
+        <div class="s3-stat-card">
+          <div class="s3sc-lbl">ваша доля прибыли</div>
+          <div class="s3sc-val">до 90%</div>
+        </div>
+      </div>
+      <p class="s3-callout-body">Даже с суммой в $400 можно получить доступ к капиталу в $100,000 и забирать себе до 90% прибыли, при этом ничем не рискуя, кроме этих стартовых $400.</p>
+    </div>
+
+  </section>
+</div>
+
+<!-- ══ SECTION 4: ПРОП-КОМПАНИИ ══ -->
+<div class="s4-wrap">
+  <div class="s2-divider"><div class="s2-divider-line"></div></div>
+  <section class="s4">
+
+    <div class="s4-label">ПРОП-КОМПАНИИ · КАПИТАЛ</div>
+    <h2 class="sec-heading">КАК ПОЛУЧИТЬ<br>КАПИТАЛ<br>В УПРАВЛЕНИЕ</h2>
+    <p class="s4-subtitle">Рост доходности при минимальных рисках</p>
+
+    <p class="body-text">Сравните:</p>
+
+    <div class="s4-compare">
+      <div class="s4-cmp s4-cmp-dim">
+        <div class="s4-cmp-eq">5% прибыли с $400</div>
+        <div class="s4-cmp-val">= $20</div>
+        <div class="s4-cmp-note">прибыль в месяц</div>
+      </div>
+      <div class="s4-cmp s4-cmp-bright">
+        <div class="s4-cmp-eq">5% прибыли со $100,000</div>
+        <div class="s4-cmp-val">= $5,000</div>
+        <div class="s4-cmp-note"><strong>$4,500 — ваша личная прибыль</strong></div>
+      </div>
+    </div>
+
+    <p class="body-text">Вот это уже другой уровень возможностей. И только в таком формате можно рассматривать трейдинг как профессию и дело жизни, куда действительно стоит инвестировать время.</p>
+
+    <div class="sec-subhead">И эту возможность<br>дают проп-компании</div>
+
+    <div class="s4-disclaimer">
+      <p>Всё, о чём я рассказываю, основано на моём опыте и проверенной практике.</p>
+    </div>
+
+    <p class="body-text">Проп-компании предоставляют капитал тем, кто прошёл отбор и показал результативность на демо-счёте. Чтобы попробовать пройти такой отбор, трейдер платит от 20 до $1,000 — в зависимости от размера будущего капитала и условий челленджа.</p>
+
+    <div class="sec-subhead">Как это работает?</div>
+
+    <div class="s4-steps">
+      <div class="s4-step"><span class="s4-sn">01</span><span class="s4-st">Вы покупаете челлендж, например, за <strong>$250</strong></span></div>
+      <div class="s4-step"><span class="s4-sn">02</span><span class="s4-st">Проходите его по правилам компании</span></div>
+      <div class="s4-step"><span class="s4-sn">03</span><span class="s4-st">Получаете funded-аккаунт на <strong>$50,000</strong></span></div>
+      <div class="s4-step"><span class="s4-sn">04</span><span class="s4-st">Торгуете и выводите от <strong>80%</strong> прибыли каждые 2 недели</span></div>
+    </div>
+    <p class="body-text" style="color:#96A0AB;font-size:13px;font-style:italic;margin-top:12px">Если нарушаете правила — теряете аккаунт, но всегда можно пройти новый челлендж.</p>
+
+    <div class="s4-rp">
+      <div class="s4-rp-cell risk">
+        <div class="s4-rp-lbl">Риск</div>
+        <div class="s4-rp-val">$250</div>
+        <div class="s4-rp-desc">за покупку челленджа</div>
+      </div>
+      <div class="s4-rp-cell potential">
+        <div class="s4-rp-lbl">Потенциал</div>
+        <div class="s4-rp-val">$2,000+</div>
+        <div class="s4-rp-desc">прибыли в месяц при стабильной торговле</div>
+      </div>
+    </div>
+
+  </section>
+</div>
+
+<!-- ══ SECTION 5: СКАМ? + СТАТИСТИКА ══ -->
+<div class="s2-divider"><div class="s2-divider-line"></div></div>
+<div class="s5-wrap">
+  <section class="s5">
+
+    <div class="s5-label">ПРОП-КОМПАНИИ · РЕАЛЬНОСТЬ</div>
+    <h2 class="sec-heading">ПРОП-КОМПАНИИ —<br>НЕ СКАМ?</h2>
+
+    <p class="s5-body">Их бизнес-модель действительно строится на продаже челленджей. Фактически, пропы не заинтересованы в вашей прибыли — вы торгуете обычный демо-счёт даже после получения funded-аккаунта. Но им важно честно платить результативным трейдерам: это их вложения в маркетинг и репутацию.</p>
+    <p class="s5-body">Есть десятки проп-компаний с хорошей историей выплат, где вас не заблокируют без причины, а прибыль выплачивается точно в срок и в полном объёме. Главное — правильно выбирать. Я дам возможность получить список проверенных компаний в материалах дальше.</p>
+    <p class="s5-body">Для начинающего трейдера — это единственная возможность превратить трейдинг в прибыльную профессию фактически с нуля. Ну точнее — с первых инвестиций в $20. Именно с таких цен начинаются челленджи с доступом к минимальному счёту в $5,000.</p>
+
+    <div class="s5-pq">
+      <p>Самое ценное — это даже не быстрый выход на прибыль, а возможность зарабатывать и параллельно накапливать собственный торговый капитал. Проп-компания — это тренировочная площадка, где можно безопасно и быстро вырасти.</p>
+    </div>
+
+    <p class="s5-body s5-body-accent">Проп-трейдинг — это шанс освоить профессию с нуля и вырасти до собственного капитала, на котором трейдинг становится по-настоящему свободным делом.</p>
+
+    <div class="sec-subhead">Но не всё так просто</div>
+
+    <p class="s5-body">По статистике проп-компаний, около 90% трейдеров не могут получить финансирование. Из тех, кто всё же его получает, 90% не доходят даже до первой выплаты. А среди тех, кто получает первую выплату, 90% сливают аккаунт ещё до второй.</p>
+
+    <!-- stat highlight -->
+    <div class="s5-stat-block">
+      <div class="s5-stat-num">0.1%</div>
+      <div class="s5-stat-text">только 10 человек из 10,000<br>достигают системного результата</div>
+    </div>
+
+    <p class="s5-body">Звучит как приговор? На первый взгляд — да, но статистика проп-компаний не равна статистике трейдинга в целом. Пропы заточены на привлечение новичков без опыта и дисциплины. Большинство, кто покупает первый челлендж, не готовы к его прохождению: у них нет системы и эмоциональной устойчивости.</p>
+
+    <div class="s5-pq">
+      <p>Эта статистика неприятна для тех, кто хочет «быстро», но она же — <em>отличная новость для тех, кто готов работать системно и в долгую.</em> Ведь именно последовательность ведёт трейдера к результатам.</p>
+    </div>
+
+    <p class="s5-body">Выйти на доход от $5,000 с трейдинга не сложнее, чем создать соразмерный доход в других сферах, например, через развитие бизнеса. Как и в любой сфере, результат зависит от двух факторов:</p>
+
+    <div class="s5-factors">
+      <div class="s5-factor">
+        <div class="s5-factor-n">01</div>
+        <div class="s5-factor-t">Личный интерес к деятельности и работа по своим сильным сторонам</div>
+      </div>
+      <div class="s5-factor">
+        <div class="s5-factor-n">02</div>
+        <div class="s5-factor-t">Достаточное количество вложенного времени и сил для совершенствования</div>
+      </div>
+    </div>
+
+  </section>
+</div>
+
+<!-- ══ TRANSITION: К ШАГАМ ══ -->
+<div class="s2-divider"><div class="s2-divider-line"></div></div>
+<section class="s6">
+  <div class="s6-inner">
+
+    <!-- left: question + text -->
+    <div class="s6-left">
+      <div class="s6-label">ДОРОЖНАЯ КАРТА</div>
+      <h2 class="s6-heading s6-heading-question">Возникает вопрос<br>— во что вкладывать<br>время и силы?</h2>
+      <p class="s6-body">Большинство трейдеров не достигают системной прибыльности, потому что не понимают, с чего начать и какие действия действительно важны.</p>
+      <p class="s6-body">Давайте разберёмся, что объединяет системно прибыльных трейдеров и что реально влияет на результативность. В этом уроке мы наметим пошаговую дорожную карту, а в следующих материалах я поделюсь конкретными инструментами, которые когда-то помогли и мне.</p>
+    </div>
+
+    <!-- right: steps preview card -->
+    <div class="s6-right">
+      <div class="s6-card">
+        <!-- orange glow -->
+        <div class="s6-card-glow"></div>
+
+        <div class="s6-card-label">5 ШАГОВ · СИСТЕМА</div>
+
+        <div class="s6-steps">
+          <div class="s6-step">
+            <div class="s6-step-num">01</div>
+            <div class="s6-step-body">
+              <div class="s6-step-title">Собрать чёткую торговую систему и последовательно её придерживаться</div>
+              <div class="s6-step-desc">У большинства трейдеров отсутствует чёткая торговая система или понимание её логики.</div>
+            </div>
+          </div>
+          <div class="s6-step">
+            <div class="s6-step-num">02</div>
+            <div class="s6-step-body">
+              <div class="s6-step-title">Внедрить эффективный риск-менеджмент</div>
+              <div class="s6-step-desc">Чаще всего начинающие трейдеры сливают челленджи или месяцами сидят в просадке из-за неэффективного риск-менеджмента.</div>
+            </div>
+          </div>
+          <div class="s6-step">
+            <div class="s6-step-num">03</div>
+            <div class="s6-step-body">
+              <div class="s6-step-title">Внедрить рутину и торговый процесс</div>
+              <div class="s6-step-desc">90% трейдеров не ведут журнал сделок и не отслеживают метрики → торговля хаотична, а прогресс замедляется или исчезает.</div>
+            </div>
+          </div>
+          <div class="s6-step">
+            <div class="s6-step-num">04</div>
+            <div class="s6-step-body">
+              <div class="s6-step-title">Работа с ментальными барьерами</div>
+              <div class="s6-step-desc">Фомо, страх открытия позиций, жадность, спешка, преждевременное закрытие прибыльных сделок, нарушение правил системы и риск-менеджмента.</div>
+            </div>
+          </div>
+          <div class="s6-step s6-step-last">
+            <div class="s6-step-num">05</div>
+            <div class="s6-step-body">
+              <div class="s6-step-title">Анализ проп-аккаунтов и работа над ошибками</div>
+              <div class="s6-step-desc">Отсутствие анализа ведёт к повторению тех же ошибок и получению того же результата.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ ШАГ 1 ══ -->
+<div class="s2-divider"><div class="s2-divider-line"></div></div>
+<section class="step1">
+
+  <div class="step1-label">ШАГ 01 · ТОРГОВАЯ СИСТЕМА</div>
+  <h2 class="sec-heading">СОБРАТЬ ЧЁТКУЮ<br>ТОРГОВУЮ СИСТЕМУ<br>И СЛЕДОВАТЬ ЕЙ</h2>
+
+  <p class="step1-body">У большинства трейдеров отсутствует чёткая торговая система или понимание её логики.</p>
+
+  <div class="step1-problems">
+    <div class="step1-problem"><span class="step1-x">×</span><span>Системы копируются без понимания инструментов, условий, методик и связки с рисками</span></div>
+    <div class="step1-problem"><span class="step1-x">×</span><span>Система постоянно меняется из-за поиска волшебной кнопки</span></div>
+    <div class="step1-problem"><span class="step1-x">×</span><span>Из-за постоянных изменений не накапливается компетентность в одной методологии</span></div>
+    <div class="step1-problem"><span class="step1-x">×</span><span>Отсутствие системы порождает страх, спешку, овертрейдинг</span></div>
+  </div>
+
+  <p class="step1-body">Всё это замкнутый круг, который ведёт к низкому винрейту, слабой аналитике и низкой прибыльности.</p>
+  <p class="step1-body">Ключ — в последовательной стратегии торговли, которую вам предстоит создать.</p>
+
+  <!-- Linda Rashke quote — paper style -->
+  <div class="step1-quote">
+    <div class="step1-quote-bar"></div>
+    <div class="step1-quote-content">
+      <p class="step1-quote-text">«Каждый известный нам успешный трейдер познал необходимость в последовательности. В этом ключ ко всему — вы должны торговать, используя последовательную методологию. Вы должны следовать определённой стратегии торговли»</p>
+      <div class="step1-quote-footer">
+        <div class="step1-quote-avatar">
+          <!-- replace src with real photo URL -->
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSIK6ItL-Q2i-2e73kav09FN0hNUuyLA1M9ug&s" alt="Линда Рашке" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+          <div class="step1-quote-initials">ЛР</div>
+        </div>
+        <div class="step1-quote-author">Линда Рашке<br><span>Американский финансист, трейдер</span></div>
+      </div>
+    </div>
+  </div>
+
+  <p class="step1-body">Ориентирами и шаблоном для создания торговой методологии я поделюсь в следующем материале. Он придёт вам в боте — там же, где вы получили этот урок.</p>
+
+  <!-- Next lesson — locked -->
+  <div class="next-lesson">
+    <div class="nl-header">
+      <div class="nl-label">СЛЕДУЮЩИЙ УРОК</div>
+      <div class="nl-badge">
+        <span class="nl-lock">🔓</span>
+        <span class="nl-time">Доступен в боте</span>
+      </div>
+    </div>
+    <div class="nl-card">
+      <div class="nl-arrow">→</div>
+      <div class="nl-text">«Моя торговая стратегия: как я торгую стабильно и без стресса. Принципы системы, инструменты + примеры позиций»</div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ══ ШАГ 2 ══ -->
+<div class="s2-divider"><div class="s2-divider-line"></div></div>
+<div class="step2-wrap">
+<section class="step1">
+
+  <div class="step1-label">ШАГ 02 · РИСК-МЕНЕДЖМЕНТ</div>
+  <h2 class="sec-heading">ВНЕДРИТЬ<br>ЭФФЕКТИВНЫЙ<br>РИСК-МЕНЕДЖМЕНТ</h2>
+
+  <p class="step1-body">Чаще всего начинающие трейдеры сливают челленджи или месяцами сидят в просадке из-за неэффективного риск-менеджмента.</p>
+
+  <div class="step1-problems">
+    <div class="step1-problem"><span class="step1-x">×</span><span>Общая цель прибыли на проп-аккаунте для прохождения челленджа — 12-15%. И при стандартном риске 1% на позицию цель математически труднодостижима</span></div>
+    <div class="step1-problem"><span class="step1-x">×</span><span>Из-за этого трейдеры завышают риск, что ведёт к потере аккаунта и ограничениям от проп-фирм</span></div>
+    <div class="step1-problem"><span class="step1-x">×</span><span>Многие используют динамический риск: есть запас на аккаунте — риск выше, ушли в просадку — риск ниже. Такой подход создаёт иллюзию контроля и застой на балансе</span></div>
+    <div class="step1-problem"><span class="step1-x">×</span><span>Недавние убытки снижают прибыльность следующих позиций, а прибыль — провоцирует халатность</span></div>
+    <div class="step1-problem"><span class="step1-x">×</span><span>Часто у трейдера отсутствует правило риска на торговую идею, день, неделю и месяц</span></div>
+  </div>
+
+  <p class="step1-body">Ключ снова в последовательности. Выверенный риск-менеджмент с эффективной торговой системой способен на 90% защитить аккаунт от слива и сделать вас прибыльным на дистанции.</p>
+
+  <!-- P&L curve chart -->
+  <div class="risk-chart">
+    <div class="risk-chart-label font-mono">P&L · КРИВАЯ ПРИБЫЛЬНОСТИ НА ДИСТАНЦИИ</div>
+    <svg class="risk-chart-svg" viewBox="0 0 640 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- grid lines -->
+      <line x1="0" y1="40" x2="640" y2="40" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+      <line x1="0" y1="80" x2="640" y2="80" stroke="rgba(255,255,255,0.06)" stroke-width="1" stroke-dasharray="4 4"/>
+      <line x1="0" y1="120" x2="640" y2="120" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+      <!-- zero label -->
+      <text x="8" y="84" font-family="IBM Plex Mono,monospace" font-size="9" fill="rgba(255,255,255,0.25)">0</text>
+      <!-- chaotic line trending DOWN (no system) -->
+      <path class="chart-chaotic"
+        d="M0 72 C15 55,25 88,45 76 C65 64,75 96,100 84 C125 72,132 104,158 94 C184 84,190 118,218 108 C246 98,252 130,278 124 C304 118,310 140,338 136 C364 132,370 148,398 145 C424 142,430 155,460 152 C482 149,490 158,518 156 C540 154,555 160,580 158 C605 156,620 162,640 165"
+        stroke="rgba(255,100,70,0.6)" stroke-width="1.5" fill="none" stroke-dasharray="5 3"/>
+      <!-- system line growing UP — inline style for cross-browser animation -->
+      <path id="sysline"
+        d="M0 110 C40 105,70 95,110 88 C150 81,180 92,220 78 C260 64,290 72,330 58 C370 44,400 52,440 38 C480 24,520 32,560 20 C590 12,615 16,640 10"
+        stroke="#1D48E5" stroke-width="2" fill="none"/>
+      <!-- glow for system line -->
+      <path
+        d="M0 110 C40 105,70 95,110 88 C150 81,180 92,220 78 C260 64,290 72,330 58 C370 44,400 52,440 38 C480 24,520 32,560 20 C590 12,615 16,640 10"
+        stroke="#1D48E5" stroke-width="8" fill="none" opacity="0.12" filter="blur(4px)"/>
+    </svg>
+    <div class="risk-chart-legend">
+      <div class="rcl-item"><span class="rcl-dot rcl-dot-blue"></span><span class="rcl-text">С системным риск-менеджментом</span></div>
+      <div class="rcl-item"><span class="rcl-dot rcl-dot-red"></span><span class="rcl-text">Без системы (хаотичный риск)</span></div>
+    </div>
+  </div>
+
+  <div class="step2-outro">
+    <div class="step2-outro-line"></div>
+    <p>Своей системой риск-менеджмента, которая помогает минимизировать риск и максимизировать прибыль, я поделюсь в следующем уроке — он придёт вам в боте.</p>
+  </div>
+
+  <div class="nl-header" style="margin-top:20px;margin-bottom:10px">
+    <div class="nl-label">СЛЕДУЮЩИЙ УРОК</div>
+    <div class="nl-badge">
+      <span class="nl-lock">🔓</span>
+        <span class="nl-time">Доступен в боте</span>
+    </div>
+  </div>
+  <div class="nl-card">
+    <div class="nl-arrow">→</div>
+    <div class="nl-text">«Моя торговая стратегия: как я торгую стабильно и без стресса. Принципы системы, инструменты + примеры позиций»</div>
+  </div>
+
+</section>
+</div>
+
+<!-- ══ ШАГ 3 ══ -->
+<div class="s2-divider"><div class="s2-divider-line"></div></div>
+<section class="step1">
+
+  <div class="step1-label">ШАГ 03 · РУТИНА И ПРОЦЕСС</div>
+  <h2 class="sec-heading">ВНЕДРИТЬ РУТИНУ<br>И ТОРГОВЫЙ<br>ПРОЦЕСС</h2>
+
+  <p class="step1-body">90% трейдеров не ведут журнал сделок и не отслеживают метрики → торговля хаотична, а прогресс замедляется или исчезает.</p>
+
+  <div class="step1-problems">
+    <div class="step1-problem"><span class="step1-x">×</span><span>Трейдеры принимают решения в моменте, просто смотря на график с утра и «пробуя взять» позиции</span></div>
+    <div class="step1-problem"><span class="step1-x">×</span><span>Нет торгового плана → невозможно анализировать ошибки</span></div>
+    <div class="step1-problem"><span class="step1-x">×</span><span>Нет единого рабочего пространства для истории торговых планов и исполнения позиций</span></div>
+    <div class="step1-problem"><span class="step1-x">×</span><span>Максимум, что делают трейдеры — раз в неделю смотрят статистику в аккаунте пропа, что не даёт полезной информации, кроме факта, что вы всё ещё не прибыльны</span></div>
+  </div>
+
+  <p class="step1-body">Торговая рутина — это не только ведение журнала сделок. Это весь процесс:</p>
+
+  <!-- process flow -->
+  <div class="process-flow">
+    <div class="pf-step" style="--pi:0"><div class="pf-n">01</div><div class="pf-t">Анализ рынка</div></div>
+    <div class="pf-step" style="--pi:1"><div class="pf-n">02</div><div class="pf-t">Формирование торговой идеи</div></div>
+    <div class="pf-step" style="--pi:2"><div class="pf-n">03</div><div class="pf-t">Написание трейдинг-плана</div></div>
+    <div class="pf-step" style="--pi:3"><div class="pf-n">04</div><div class="pf-t">Исполнение позиций по плану</div></div>
+    <div class="pf-step" style="--pi:4"><div class="pf-n">05</div><div class="pf-t">Анализ отработки плана и разбор позиций</div></div>
+    <div class="pf-step" style="--pi:5"><div class="pf-n">06</div><div class="pf-t">Анализ метрик</div></div>
+  </div>
+
+  <div class="step3-analogy">
+    <div class="step3-analogy-icon">⚡</div>
+    <p>Торговать без понимания процесса — всё равно что в зале пробовать случайные тренажёры с рандомными весами. Стоит ли говорить, что такие тренировки не дадут стабильного прогресса?</p>
+  </div>
+
+  <div class="workspace-card">
+    <div class="wc-mac-bar">
+      <div class="wc-dots"><span></span><span></span><span></span></div>
+      <div class="wc-title">mentors Trading · Notion Workspace</div>
+    </div>
+    <div class="wc-body-row">
+      <div class="wc-left">
+        <div class="wc-subhead">Моя торговая рутина выстроена последовательно благодаря рабочему пространству в Notion</div>
+        <p class="wc-body">Оно ведёт меня по всему торговому процессу и даёт всю необходимую аналитику. Это один из ключевых элементов моей методологии, о которой расскажу дальше.</p>
+      </div>
+      <div class="wc-right">
+        <img src="workspace.png" alt="Рабочее пространство" class="wc-img" />
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ══ ШАГ 4 ══ -->
+<div class="s2-divider"><div class="s2-divider-line"></div></div>
+<div class="step4-wrap">
+<section class="step1">
+
+  <div class="step1-label">ШАГ 04 · ПСИХОЛОГИЯ</div>
+  <h2 class="sec-heading">РАБОТА С<br>МЕНТАЛЬНЫМИ<br>БАРЬЕРАМИ</h2>
+
+  <p class="step1-body">Фомо, страх открытия позиций, жадность, спешка, преждевременное закрытие прибыльных сделок, нарушение правил системы и риск-менеджмента.</p>
+  <p class="step1-body">Большинство ментальных барьеров возникают не из-за личных качеств трейдера, а из-за недостатка навыков и непонимания своей системы.</p>
+  <p class="step1-body">Когда трейдер не может опираться на правила стратегии или план, он начинает опираться на свои иллюзии касательно рынка.</p>
+
+  <!-- personal story -->
+  <div class="step1-quote">
+    <div class="step1-quote-bar"></div>
+    <div class="step1-quote-content">
+      <p class="step1-quote-text">Раньше я закрывала позиции слишком рано и часто уходила в убыток, хотя аналитика была верной и цена в итоге достигала тейк-профита. Любое движение против меня вызывало страх и желание быстро избавиться от источника негативных эмоций — закрыть позицию. И причина была не в страхе, а в недоверии своей торговой системе.</p>
+      <div class="step1-quote-footer">
+        <div class="step1-quote-avatar"><img src="andreyana.jpg" alt="Андреяна" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:50%" /></div>
+        <div class="step1-quote-author">Андреяна<br><span>Личный опыт</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- two col: subhead+text left, cards stack right -->
+  <div class="step4-bottom">
+    <div class="step4-text">
+      <div class="sec-subhead">Я выделила 6 основных психологических барьеров</div>
+      <p class="step1-body">Собрала конкретный алгоритм работы с каждым: страх открытия позиции, преждевременное закрытие сделок, несоблюдение плана, эмоциональный овертрейдинг, предвзятость и нетерпение. Этим инструментом я делюсь в рамках своей личной работы с трейдерами.</p>
+    </div>
+    <div class="step4-cards">
+      <div class="barriers-stack">
+        <div class="bs-card bs-back3"><span class="bs-n">06</span><span class="bs-t">Нетерпение</span></div>
+        <div class="bs-card bs-back2"><span class="bs-n">05</span><span class="bs-t">Предвзятость</span></div>
+        <div class="bs-card bs-back1"><span class="bs-n">04</span><span class="bs-t">Эмоциональный овертрейдинг</span></div>
+        <div class="bs-card bs-mid"><span class="bs-n">03</span><span class="bs-t">Несоблюдение плана</span></div>
+        <div class="bs-card bs-front2"><span class="bs-n">02</span><span class="bs-t">Преждевременное закрытие сделок</span></div>
+        <div class="bs-card bs-front">
+          <div class="bs-chip"><span class="bs-dot"></span>АКТИВНЫЙ БАРЬЕР</div>
+          <div class="bs-n-lg">01</div>
+          <div class="bs-title">Страх открытия позиции</div>
+          <div class="bs-desc">Трейдер не решается открыть позицию по плану в момент формирования сетапа, что провоцирует ФОМО и ведёт к иррациональным сделкам.</div>
+          <svg class="bs-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- head outline -->
+            <path d="M24 8C17 8 12 13 12 20C12 25 15 29 19 31V36H29V31C33 29 36 25 36 20C36 13 31 8 24 8Z" stroke="rgba(194,88,28,0.7)" stroke-width="1.8" stroke-linejoin="round" fill="none"/>
+            <!-- neck/shoulders -->
+            <path d="M19 36H29M20 40H28" stroke="rgba(194,88,28,0.6)" stroke-width="1.8" stroke-linecap="round"/>
+            <!-- brain lines inside -->
+            <path d="M19 18C19 18 21 16 24 18C27 20 29 18 29 18" stroke="rgba(194,88,28,0.45)" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+            <path d="M18 22C18 22 20 24 24 22C28 20 30 22 30 22" stroke="rgba(194,88,28,0.45)" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+</div>
+
+<!-- ══ ШАГ 5 ══ -->
+<div class="s2-divider"><div class="s2-divider-line"></div></div>
+<section class="step1">
+
+  <div class="step1-label">ШАГ 05 · АНАЛИЗ ОШИБОК</div>
+  <h2 class="sec-heading">АНАЛИЗ<br>ПРОП-АККАУНТОВ<br>И РАБОТА НАД<br>ОШИБКАМИ</h2>
+
+  <p class="step1-body">После провала челленджа или слива депозита большинство трейдеров сразу покупают новый аккаунт, не анализируя ошибки и не меняя подход к торговле.</p>
+
+  <div class="step1-problems">
+    <div class="step1-problem"><span class="step1-x">×</span><span>Отсутствие анализа ведёт к повторению тех же ошибок и получению того же результата</span></div>
+    <div class="step1-problem"><span class="step1-x">×</span><span>Провести анализ аккаунта без торговых планов и журнала невозможно, а значит, прогресс остаётся недостижимым</span></div>
+  </div>
+
+  <p class="step1-body">Ниже — карточка для анализа проп-аккаунта из моей методологии. Перед тем как продолжать торговлю после слива, важно честно ответить себе на эти вопросы, опираясь на все метрики. А сначала — научиться эти метрики собирать.</p>
+
+  <div class="doc-card">
+    <div class="doc-header">
+      <span class="doc-logo">mentors</span>
+      <span class="doc-badge">АЛГОРИТМ АНАЛИЗА ПРОП-АККАУНТА</span>
+    </div>
+    <div class="doc-cols">
+      <div class="doc-col">
+        <div class="doc-col-title">Анализ позиций</div>
+        <div class="doc-item"><span class="doc-n">01</span><span>Какие позиции были открыты строго по системе и плану? Почему остальные оказались ошибочными? Опишите каждую подробно.</span></div>
+        <div class="doc-item"><span class="doc-n">02</span><span>Какие технические и ментальные ошибки были допущены за период торговли аккаунта?</span></div>
+        <div class="doc-item"><span class="doc-n">03</span><span>Если бы ошибочные позиции не открывались — к какому результату вы могли бы прийти?</span></div>
+        <div class="doc-item"><span class="doc-n">04</span><span>Какие выводы можно сделать по результатам всех позиций за период торговли?</span></div>
+      </div>
+      <div class="doc-divider"></div>
+      <div class="doc-col">
+        <div class="doc-col-title">Анализ торговых планов</div>
+        <div class="doc-item"><span class="doc-n">01</span><span>Сколько торговых планов не было выполнено? Какие именно и почему?</span></div>
+        <div class="doc-item"><span class="doc-n">02</span><span>Зафиксируйте все нарушения торгового плана и причины их возникновения.</span></div>
+        <div class="doc-item"><span class="doc-n">03</span><span>Какой процент торговых идей оказался верным? Сколько из них удалось монетизировать?</span></div>
+        <div class="doc-item"><span class="doc-n">04</span><span>Какие метрики требуют улучшения?</span></div>
+      </div>
+      <div class="doc-divider"></div>
+      <div class="doc-col">
+        <div class="doc-col-title">Работа над ошибками</div>
+        <div class="doc-item"><span class="doc-n">01</span><span>Какие показатели можно улучшить? Какие ваши действия требуют оптимизации?</span></div>
+        <div class="doc-item"><span class="doc-n">02</span><span>Сформулируйте конкретный алгоритм действий для повышения эффективности торговых планов и исполнения позиций.</span></div>
+      </div>
+    </div>
+  </div>
+
+
+</section>
+
+<!-- ══ ФИНАЛЬНЫЙ ЭКРАН ══ -->
+<div class="s2-divider"><div class="s2-divider-line"></div></div>
+<section class="finale">
+
+  <!-- big statement -->
+  <div class="finale-statement">
+    <div class="finale-label">ИТОГ · СИСТЕМНЫЙ ПОДХОД</div>
+    <h2 class="sec-heading finale-h">ТОЛЬКО СИСТЕМНАЯ<br>РАБОТА ПРИНОСИТ<br>РЕЗУЛЬТАТ</h2>
+    <p class="finale-text">Только проходя через ошибки и постоянно над ними работая, можно совершенствовать торговлю и прийти к системному результату. Но чтобы не терять годы и деньги на хаотичных тестах, важно видеть картинку целиком.</p>
+  </div>
+
+  <!-- two cards -->
+  <div class="finale-cards">
+    <div class="finale-card finale-card-system">
+      <div class="fc-chip"><span class="fc-dot fc-dot-blue"></span>ИНСТРУМЕНТЫ · СИСТЕМА</div>
+      <div class="fc-title">Готовая база для стабильного результата</div>
+      <p class="fc-body">Я регулярно делюсь инструментами для системной торговли: от стратегии и риск-менеджмента до рутины и работы с ментальными барьерами.</p>
+    </div>
+    <div class="finale-card finale-card-mentorship">
+      <div class="fc-chip"><span class="fc-dot fc-dot-orange"></span>MENTORSHIP · ЛИЧНАЯ РАБОТА</div>
+      <div class="fc-title">Выстроить свою систему быстрее</div>
+      <p class="fc-body">Если вы хотите не просто изучать материалы, а выстроить свою систему быстрее и с обратной связью — у меня есть формат mentorship, где мы разбираем вашу торговлю, формируем навыки анализа, чёткие правила работы с рынком и доводим процесс до стабильных результатов.</p>
+    </div>
+  </div>
+
+  <!-- next lesson HUD card -->
+  <div class="finale-hud">
+    <div class="fh-corner-tr"></div>
+    <div class="fh-corner-bl"></div>
+
+    <div class="fh-top">
+      <span class="chip chip-blue" style="font-size:10px"><span class="dot dot-blue"></span>MENTORS TRADING · PLANS</span>
+      <div class="nl-badge">
+        <span class="nl-lock">🔓</span>
+        <span class="nl-time">Доступен в боте</span>
+      </div>
+    </div>
+
+    <div class="fh-title">Моя торговая стратегия: как я торгую стабильно и без стресса</div>
+    <p class="fh-sub">Принципы системы, инструменты + примеры позиций. Урок автоматически придёт вам в боте.</p>
+
+    <div class="fh-progress-label">
+      <span>ПРОГРЕСС КУРСА</span>
+      <span class="fh-pct">1 / 3</span>
+    </div>
+    <div class="fh-track">
+      <div class="fh-seg fh-seg-done">
+        <span class="fh-seg-lbl">УРОК 1</span>
+      </div>
+      <div class="fh-seg fh-seg-next">
+        <span class="fh-seg-lbl">УРОК 2</span>
+      </div>
+      <div class="fh-seg fh-seg-locked">
+        <span class="fh-seg-lbl">УРОК 3</span>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-logo">mentors</div>
+    <div class="footer-center">
+      <div class="footer-tagline">MONEY TALKS. WE TRANSLATE.</div>
+      <div class="footer-cta">Следите за новыми материалами в боте</div>
+      <div class="footer-copy">© 2026 mentors Trading · Все материалы защищены</div>
+    </div>
+    <div class="footer-right">
+      <div class="footer-badge"><span class="footer-dot"></span>TRADING · SYSTEM</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ─── 1. Chart draw animation ─────────────────────────────── */
+  function initChart() {
+    var line = document.getElementById('sysline');
+    if (!line) return;
+    var len;
+    try { len = line.getTotalLength(); } catch (e) { len = 900; }
+    line.style.strokeDasharray  = len;
+    line.style.strokeDashoffset = len;
+
+    new IntersectionObserver(function (entries, obs) {
+      if (!entries[0].isIntersecting) return;
+      requestAnimationFrame(function () {
+        line.style.transition = 'stroke-dashoffset 2.2s cubic-bezier(0.4,0,0.2,1)';
+        line.style.strokeDashoffset = '0';
+      });
+      obs.disconnect();
+    }, { threshold: 0.1 }).observe(line);
+  }
+
+  /* ─── 2. Scroll reveal — fast, clean, staggered ──────────── */
+  function initReveal() {
+    var css = document.createElement('style');
+    css.textContent = [
+      '.rv{opacity:0;transform:translateY(18px);transition:opacity .45s ease,transform .45s ease}',
+      '.rv.in{opacity:1;transform:none}',
+      /* hover lift for cards */
+      '.finale-card,.s3-stat-card,.s4-rp-cell,.s6-card,.workspace-card,.bs-front,.ac-paper,.finale-hud,.risk-chart{transition:transform .25s ease,box-shadow .25s ease}',
+      '.finale-card:hover,.s3-stat-card:hover,.s4-rp-cell:hover,.s6-card:hover{transform:translateY(-4px)}',
+      '.workspace-card:hover,.risk-chart:hover,.ac-paper:hover,.finale-hud:hover{transform:translateY(-3px)}',
+      /* step rows hover */
+      '.ac-row{transition:background .18s ease}',
+      '.ac-row:hover{background:rgba(0,0,0,0.06)}',
+      '.s4-step:hover{background:rgba(255,255,255,0.03)}',
+      /* chip hover */
+      '.chip:hover,.nl-badge:hover{opacity:.8;transition:opacity .15s ease}',
+      /* progress bar hover */
+      '.fh-seg-done:hover,.fh-seg-next:hover{filter:brightness(1.1);transition:filter .2s ease}'
+    ].join('');
+    document.head.appendChild(css);
+
+    /* elements to reveal — exclude hero which is always visible */
+    var targets = document.querySelectorAll([
+      '.s2-header h2','.s2-header .s2-label','.s2-right',
+      '.s3 h2','.s3 .sec-heading','.s3 .body-text','.s3-pq','.s3-math','.s3-callout',
+      '.s4 h2','.s4 .sec-heading','.s4 .body-text','.s4-compare','.s4-steps','.s4-rp','.s4-subhead','.s4-disclaimer',
+      '.s5 h2','.s5 .sec-heading','.s5 .body-text','.s5-pq','.s5-stat-block','.s5-factors',
+      '.s6-heading','.s6-body','.s6-card',
+      '.step1 .sec-heading','.step1 .step1-label','.step1 .step1-body','.step1-problems','.step1-quote','.workspace-card',
+      '.risk-chart','.step2-outro','.process-flow','.step3-analogy',
+      '.step4-bottom','.barriers-stack',
+      '.sec-subhead',
+      '.finale-label','.finale-h','.finale-text','.finale-cards','.finale-hud',
+      '.ac-paper','.site-footer'
+    ].join(','));
+
+    targets.forEach(function (el) { el.classList.add('rv'); });
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var el = e.target;
+        /* stagger siblings by their index among rv siblings */
+        var delay = 0;
+        var parent = el.parentElement;
+        if (parent) {
+          var siblings = Array.prototype.filter.call(parent.children, function (c) {
+            return c.classList.contains('rv') && !c.classList.contains('in');
+          });
+          delay = Math.min(siblings.indexOf(el), 3) * 55;
+        }
+        setTimeout(function () { el.classList.add('in'); }, delay);
+        io.unobserve(el);
+      });
+    }, { threshold: 0.06, rootMargin: '0px 0px -30px 0px' });
+
+    targets.forEach(function (el) { io.observe(el); });
+  }
+
+  /* ─── 3. Cursor glow (subtle, desktop only) ──────────────── */
+  function initCursorGlow() {
+    if (window.matchMedia('(pointer:coarse)').matches) return;
+    var glow = document.createElement('div');
+    glow.style.cssText = [
+      'position:fixed;pointer-events:none;z-index:9998',
+      'width:320px;height:320px;border-radius:50%',
+      'background:radial-gradient(circle,rgba(29,72,229,0.07) 0%,transparent 70%)',
+      'transform:translate(-50%,-50%)',
+      'transition:left .12s ease,top .12s ease',
+      'left:-999px;top:-999px'
+    ].join(';');
+    document.body.appendChild(glow);
+    document.addEventListener('mousemove', function (e) {
+      glow.style.left = e.clientX + 'px';
+      glow.style.top  = e.clientY + 'px';
+    }, { passive: true });
+  }
+
+  /* ─── init ────────────────────────────────────────────────── */
+  function initDocTilt() {
+    if (!window.matchMedia('(pointer:coarse)').matches) return;
+    var card = document.querySelector('.doc-card');
+    if (!card) return;
+
+    // Start tilted more, rock to rest when entering view
+    card.style.transform = 'rotate(-1.5deg) translateY(8px)';
+    card.style.transition = 'transform .7s cubic-bezier(0.34,1.56,0.64,1), box-shadow .7s ease';
+
+    new IntersectionObserver(function(entries, obs) {
+      if (!entries[0].isIntersecting) return;
+      // Rock: tilt right then settle
+      card.style.transform = 'rotate(0.6deg) translateY(0px)';
+      setTimeout(function() {
+        card.style.transform = 'rotate(-0.3deg) translateY(0px)';
+        setTimeout(function() {
+          card.style.transform = 'rotate(0deg) translateY(0px)';
+        }, 220);
+      }, 300);
+      obs.disconnect();
+    }, { threshold: 0.3 }).observe(card);
+  }
+
+  function init() {
+    initChart();
+    initReveal();
+    initCursorGlow();
+    initDocTilt();
+  }
+
+  document.readyState === 'loading'
+    ? document.addEventListener('DOMContentLoaded', init)
+    : init();
+})();
+</script>
+
+</body>
+</html>

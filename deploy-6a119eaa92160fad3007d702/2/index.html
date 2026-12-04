@@ -1,0 +1,1691 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-R5TC7K5L4T"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag("js", new Date());
+    gtag("config", "G-R5TC7K5L4T");
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>mentors · Торговая стратегия</title>
+  <link rel="preload" href="../fonts/bebasneuecyrillic.ttf" as="font" type="font/truetype" crossorigin />
+  <link rel="preload" href="../fonts/morana.otf" as="font" type="font/opentype" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    @font-face { font-family:'Morana'; src:url('../fonts/morana.otf') format('opentype'); font-display:block; }
+    @font-face { font-family:'BebasKyr'; src:url('../fonts/bebasneuecyrillic.ttf') format('truetype'); font-display:block; }
+    *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+    html, body { background:#08090A; overscroll-behavior:none; }
+    body { color:#F3EFEA; font-family:'Inter Tight',sans-serif; overflow-x:hidden; }
+    body::before {
+      content:''; position:fixed; inset:0; z-index:999; pointer-events:none; opacity:.15;
+      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size:160px; mix-blend-mode:overlay;
+    }
+    .grid-bg {
+      position:fixed; inset:0; pointer-events:none; z-index:0;
+      background-image:
+        linear-gradient(rgba(29,72,229,0.028) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(29,72,229,0.028) 1px,transparent 1px);
+      background-size:60px 60px;
+    }
+
+    nav { position:fixed; top:0; left:0; right:0; z-index:100; display:flex; align-items:center; justify-content:space-between; padding:20px 52px; background:rgba(8,9,10,0.8); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); border-bottom:1px solid rgba(255,255,255,0.05); }
+
+    /* ── SECTION GLOWS ── */
+    .wrap-hero { position:relative; z-index:0; }
+    .wrap-hero::before {
+      content:''; position:absolute; inset:0; pointer-events:none; z-index:0;
+      background:
+        radial-gradient(ellipse 60% 50% at 85% 25%, rgba(29,72,229,0.14) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 45% at 20% 65%, rgba(29,72,229,0.12) 0%, transparent 55%);
+    }
+    .wrap-orange { position:relative; }
+    .wrap-orange::before {
+      content:''; position:absolute; inset:0; pointer-events:none; z-index:0;
+      background:
+        radial-gradient(ellipse 55% 55% at 75% 35%, rgba(194,88,28,0.13) 0%, transparent 65%),
+        radial-gradient(ellipse 40% 40% at 15% 65%, rgba(194,88,28,0.08) 0%, transparent 60%);
+    }
+    .wrap-blue { position:relative; }
+    .wrap-blue::before {
+      content:''; position:absolute; inset:0; pointer-events:none; z-index:0;
+      background:
+        radial-gradient(ellipse 65% 45% at 75% 40%, rgba(29,72,229,0.10) 0%, transparent 65%),
+        radial-gradient(ellipse 40% 35% at 20% 70%, rgba(29,72,229,0.06) 0%, transparent 55%);
+    }
+    .wrap-hero > *, .wrap-orange > *, .wrap-blue > * { position:relative; z-index:1; }
+
+    .logo { font-family:'Morana',sans-serif; font-size:26px; color:#F3EFEA; }
+    .chip { font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.14em; padding:5px 13px; border-radius:100px; display:inline-flex; align-items:center; gap:7px; }
+    .chip-blue { background:rgba(29,72,229,0.15); border:1px solid rgba(29,72,229,0.4); color:#7aa3f5; }
+    .chip-ghost { background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.09); color:#96A0AB; }
+    .dot { width:5px; height:5px; border-radius:50%; flex-shrink:0; animation:pulse 2.4s ease-in-out infinite; }
+    .dot-blue { background:#1D48E5; box-shadow:0 0 6px rgba(29,72,229,0.9); }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.25} }
+
+    /* HERO */
+    .hero { min-height:100vh; display:grid; grid-template-columns:1fr 1fr; gap:52px; align-items:center; padding:100px 52px 72px; max-width:1120px; margin:0 auto; position:relative; z-index:1; }
+    h1 { font-family:'BebasKyr','Bebas Neue',sans-serif; font-size:clamp(64px,8vw,100px); line-height:.92; letter-spacing:.01em; color:#F3EFEA; }
+    .headline-group { margin-bottom:36px; }
+    .offer-line { font-family:'BebasKyr','Bebas Neue',sans-serif; font-size:clamp(22px,2.4vw,32px); line-height:1.1; letter-spacing:.03em; color:#96A0AB; margin-top:10px; }
+    .chip-row { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:28px; }
+    .steps { border-top:1px solid rgba(255,255,255,0.06); }
+    .step-item { display:flex; align-items:center; gap:16px; padding:11px 0; border-bottom:1px solid rgba(255,255,255,0.04); }
+    .sn { font-family:'IBM Plex Mono',monospace; font-size:10px; color:#1D48E5; width:22px; flex-shrink:0; }
+    .st { flex:1; font-size:14px; color:#96A0AB; font-weight:300; }
+    .sa { color:rgba(255,255,255,.1); font-size:11px; }
+    .right-col { display:flex; flex-direction:column; gap:14px; }
+    .hud { position:relative; background: radial-gradient(ellipse 80% 70% at 50% 110%, rgba(29,72,229,0.14) 0%, transparent 65%), rgba(10,14,28,0.9); backdrop-filter:blur(32px); -webkit-backdrop-filter:blur(32px); border:1px solid rgba(29,72,229,0.3); border-top-color:rgba(255,255,255,0.14); border-radius:18px; padding:32px 32px 28px; overflow:hidden; }
+    .hud::before { content:''; position:absolute; inset:0; pointer-events:none; background-image: linear-gradient(rgba(29,72,229,0.06) 1px,transparent 1px), linear-gradient(90deg,rgba(29,72,229,0.06) 1px,transparent 1px); background-size:28px 28px; }
+    .hud::after { content:''; position:absolute; top:14px; right:14px; width:14px; height:14px; border-top:1px solid rgba(255,255,255,0.28); border-right:1px solid rgba(255,255,255,0.28); }
+    .hud-corner-bl { position:absolute; bottom:14px; left:14px; width:14px; height:14px; border-bottom:1px solid rgba(255,255,255,0.28); border-left:1px solid rgba(255,255,255,0.28); }
+    .hud-chip { margin-bottom:24px; position:relative; z-index:1; }
+    .hud-amount { font-family:'IBM Plex Mono',monospace; font-size:56px; font-weight:500; color:#F3EFEA; line-height:1; letter-spacing:-.01em; margin-bottom:5px; position:relative; z-index:1; }
+    .hud-label { font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.2em; color:#96A0AB; text-transform:uppercase; margin-bottom:28px; position:relative; z-index:1; }
+    .pairs { display:flex; flex-direction:column; gap:20px; position:relative; z-index:1; margin-bottom:28px; }
+    .pair-row { display:flex; align-items:center; gap:16px; }
+    .pair-svg-wrap { flex-shrink:0; position:relative; width:60px; height:44px; }
+    .pair-svg-wrap svg { position:absolute; }
+    .psw-glow-blue { display:none; }
+    .pair-svg-wrap::before {
+      content:''; position:absolute;
+      top:2px; left:-4px; width:42px; height:42px; border-radius:50%;
+      background: rgba(29,72,229,0.5);
+      filter: blur(12px); z-index:0;
+    }
+    .pair-svg-wrap::after {
+      content:''; position:absolute;
+      top:-4px; left:18px; width:42px; height:42px; border-radius:50%;
+      background: rgba(200,40,40,0.4);
+      filter: blur(12px); z-index:0;
+    }
+    .pair-info { flex:1; }
+    .pair-top { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:7px; }
+    .pair-name { font-family:'IBM Plex Mono',monospace; font-size:13px; letter-spacing:.1em; color:#D8DDE4; font-weight:500; }
+    .pair-pct { font-family:'IBM Plex Mono',monospace; font-size:14px; font-weight:500; color:#F3EFEA; }
+    .pair-meta { font-family:'IBM Plex Mono',monospace; font-size:9px; letter-spacing:.12em; color:#96A0AB; margin-bottom:7px; }
+    .pair-track { height:2px; background:rgba(255,255,255,0.08); border-radius:1px; overflow:hidden; }
+    .pair-fill { height:100%; background:linear-gradient(90deg, rgba(29,72,229,0.8), rgba(255,255,255,0.5)); border-radius:1px; transform-origin:left; animation:fill 1.8s ease-out .5s both; }
+    .pair-fill.delay { animation-delay:.9s; }
+    @keyframes fill { from{transform:scaleX(0)} to{transform:scaleX(1)} }
+    .hud-divider { height:1px; background:rgba(255,255,255,0.06); margin-bottom:20px; position:relative; z-index:1; }
+    .hud-tags { display:flex; gap:6px; flex-wrap:nowrap; position:relative; z-index:1; }
+    .hud-tag { font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.12em; padding:7px 14px; border-radius:6px; }
+    .hud-tag-solid { background:rgba(29,72,229,0.85); color:#F3EFEA; }
+    .hud-tag-ghost { background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); color:#96A0AB; }
+    .stats-card { background:rgba(255,255,255,0.04); backdrop-filter:blur(20px); border:1px solid rgba(255,255,255,0.08); border-top-color:rgba(255,255,255,0.14); border-radius:14px; padding:22px 24px; }
+    .stats-row { display:flex; }
+    .stat-item { flex:1; padding:0 18px; }
+    .stat-item:first-child { padding-left:0; }
+    .stat-item:last-child { padding-right:0; }
+    .stat-sep { width:1px; background:rgba(255,255,255,0.07); flex-shrink:0; }
+    .stat-val { font-family:'IBM Plex Mono',monospace; font-size:28px; font-weight:500; color:#F3EFEA; line-height:1; margin-bottom:6px; }
+    .stat-lbl { font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.16em; color:#96A0AB; text-transform:uppercase; }
+
+    /* SHARED */
+    .divider-line { max-width:760px; margin:0 auto; padding:0 52px; }
+    .divider-inner { height:1px; background:linear-gradient(90deg,transparent,rgba(255,255,255,0.08),transparent); }
+    .sec { max-width:760px; margin:0 auto; padding:56px 52px 64px; position:relative; z-index:2; }
+    .body-text { font-size:15px; line-height:1.78; color:#C8CDD4; font-weight:300; margin-bottom:18px; }
+    .body-text:last-child { margin-bottom:0; }
+    .body-text strong { color:#D8DDE4; font-weight:400; }
+    .body-text em { font-style:italic; }
+    .sec-label { font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.22em; color:#96A0AB; text-transform:uppercase; margin-bottom:20px; display:flex; align-items:center; gap:10px; }
+    .sec-label::before { content:''; width:20px; height:1px; background:#1D48E5; flex-shrink:0; }
+    h2 { font-family:'BebasKyr','Bebas Neue',sans-serif; font-size:clamp(36px,5vw,72px); line-height:.93; letter-spacing:.01em; color:#F3EFEA; margin-bottom:28px; }
+    .pull-q { display:flex; gap:0; margin:28px 0; background:#F3EFEA; border-radius:12px; overflow:hidden; }
+    .pq-bar { width:4px; background:#1D48E5; flex-shrink:0; }
+    .pull-q p { font-size:15px; color:#1a1a1a; line-height:1.7; font-style:italic; padding:22px 22px 22px 20px; }
+    .italic-q { border-left:2px solid rgba(29,72,229,0.4); padding-left:20px; margin:24px 0; }
+    .italic-q p { font-size:14px; color:#96A0AB; line-height:1.72; font-style:italic; }
+
+    /* placeholder for charts */
+    .img-ph { margin:28px 0; background:rgba(255,255,255,0.03); border:1px dashed rgba(255,255,255,0.1); border-radius:12px; padding:40px 24px; text-align:center; }
+    .img-ph span { font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.16em; color:#3a3a3a; }
+
+    /* case result stats */
+    .case-stats { display:flex; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); border-top-color:rgba(255,255,255,0.14); border-radius:14px; padding:22px 28px; margin:28px 0; }
+    .cs-item { flex:1; }
+    .cs-val { font-family:'IBM Plex Mono',monospace; font-size:26px; font-weight:500; color:#F3EFEA; margin-bottom:5px; }
+    .cs-blue { color:#1D48E5; }
+    .cs-lbl { font-family:'IBM Plex Mono',monospace; font-size:9px; letter-spacing:.14em; color:#96A0AB; }
+    .cs-sep { width:1px; background:rgba(255,255,255,0.07); flex-shrink:0; margin:0 20px; }
+
+    /* principles */
+    .principles { border-top:1px solid rgba(255,255,255,0.06); margin-top:8px; }
+    .principle { display:flex; gap:24px; padding:22px 0; border-bottom:1px solid rgba(255,255,255,0.05); }
+    .pr-n { font-family:'IBM Plex Mono',monospace; font-size:11px; color:#1D48E5; flex-shrink:0; width:22px; margin-top:2px; }
+    .pr-title { font-family:'IBM Plex Mono',monospace; font-size:13px; color:#F3EFEA; letter-spacing:.04em; margin-bottom:8px; }
+    .pr-text { font-size:14px; color:#96A0AB; line-height:1.65; font-weight:300; }
+
+    /* linda quote page 2 */
+    .lq { display:flex; gap:0; background:#F3EFEA; border-radius:12px; overflow:hidden; margin:28px 0; }
+    .lq-bar { width:4px; background:#1D48E5; flex-shrink:0; }
+    .lq-body { padding:22px 22px 22px 20px; }
+    .lq-text { font-size:14px; color:#1a1a1a; line-height:1.7; font-style:italic; margin-bottom:14px; }
+    .lq-foot { display:flex; align-items:center; gap:12px; }
+    .lq-av { width:36px; height:36px; border-radius:50%; overflow:hidden; flex-shrink:0; background:#1D48E5; }
+    .lq-av img { width:100%; height:100%; object-fit:cover; display:block; }
+    .lq-name { font-family:'IBM Plex Mono',monospace; font-size:11px; color:#1a1a1a; line-height:1.5; }
+    .lq-name span { color:#888; font-size:10px; }
+
+    /* footer */
+
+    /* ── SHARED SECTIONS ── */
+    .s-divider { max-width:760px; margin:0 auto; padding:0 52px; }
+    /* orange sections — background on element itself like page 1 */
+
+    /* per-section glow overlays */
+
+    .s-divider-line { height:1px; background:linear-gradient(90deg,transparent,rgba(255,255,255,0.12),transparent); }
+    .s-text { max-width:760px; margin:0 auto; padding:56px 52px 64px; position:relative; z-index:1; }
+    .body-text { font-size:15px; line-height:1.78; color:#C8CDD4; font-weight:300; margin-bottom:18px; }
+    .body-text:last-child { margin-bottom:0; }
+    .body-text strong { color:#D8DDE4; font-weight:400; }
+    .s-heading {
+      font-family:'BebasKyr','Bebas Neue',sans-serif;
+      font-size:clamp(36px,5vw,72px); line-height:.93; letter-spacing:.01em;
+      color:#F3EFEA; margin:32px 0 24px;
+    }
+    .yt-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+    .yt-img { aspect-ratio:16/9; border-radius:8px; overflow:hidden; border:1px solid rgba(255,255,255,0.08); }
+    .yt-img img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .3s ease; }
+    .yt-img:hover img { transform:scale(1.03); }
+
+    .yt-block { margin:28px 0; }
+    .yt-block-label {
+      font-family:'IBM Plex Mono',monospace; font-size:9px; letter-spacing:.2em;
+      color:#545556; text-transform:uppercase;
+      display:flex; align-items:center; gap:8px;
+      margin-bottom:12px;
+    }
+    .yt-icon { color:#FF0000; font-size:10px; }
+    .tools-label {
+      font-family:'IBM Plex Mono',monospace; font-size:9px; letter-spacing:.2em;
+      color:#545556; text-transform:uppercase;
+      display:flex; align-items:center; gap:8px;
+      margin:28px 0 12px;
+    }
+    .tools-label-icon { color:#1D48E5; font-size:10px; }
+    .pos-charts { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:24px; }
+
+    /* finale hud */
+    .finale-hud {
+      position:relative; border-radius:16px; overflow:hidden;
+      padding:24px 28px 22px;
+      background: radial-gradient(ellipse 80% 60% at 50% 120%, rgba(29,72,229,0.2) 0%, transparent 65%), rgba(8,12,24,0.9);
+      border:1px solid rgba(29,72,229,0.25); border-top-color:rgba(255,255,255,0.15);
+    }
+    .finale-hud::before { content:''; position:absolute; inset:0; background-image:linear-gradient(rgba(29,72,229,0.06) 1px,transparent 1px),linear-gradient(90deg,rgba(29,72,229,0.06) 1px,transparent 1px); background-size:28px 28px; }
+    .fh-corner-tr { position:absolute; top:14px; right:14px; width:14px; height:14px; border-top:1px solid rgba(255,255,255,0.22); border-right:1px solid rgba(255,255,255,0.22); }
+    .fh-corner-bl { position:absolute; bottom:14px; left:14px; width:14px; height:14px; border-bottom:1px solid rgba(255,255,255,0.22); border-left:1px solid rgba(255,255,255,0.22); }
+    .fh-top { display:flex; align-items:center; justify-content:space-between; margin-bottom:18px; position:relative; z-index:1; }
+    .fh-title { font-family:'BebasKyr','Bebas Neue',sans-serif; font-size:clamp(22px,3vw,34px); line-height:.95; color:#F3EFEA; letter-spacing:.01em; margin-bottom:10px; position:relative; z-index:1; }
+    .fh-sub { font-size:12px; color:#96A0AB; line-height:1.6; font-style:italic; margin-bottom:20px; position:relative; z-index:1; }
+    .fh-progress-label { font-family:'IBM Plex Mono',monospace; font-size:9px; letter-spacing:.18em; color:#96A0AB; display:flex; justify-content:space-between; margin-bottom:8px; position:relative; z-index:1; }
+    .fh-pct { color:#1D48E5; }
+    .fh-track { display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px; position:relative; z-index:1; }
+    .fh-seg { padding:10px 8px; border-radius:6px; border:1px solid rgba(255,255,255,0.07); display:flex; align-items:center; justify-content:center; }
+    .fh-seg-done { background:rgba(29,72,229,0.85); border-color:#1D48E5; }
+    .fh-seg-next { background:rgba(29,72,229,0.12); border-color:rgba(29,72,229,0.35); }
+    .fh-seg-locked { background:rgba(255,255,255,0.04); opacity:.45; }
+    .fh-seg-lbl { font-family:'IBM Plex Mono',monospace; font-size:9px; letter-spacing:.12em; color:#F3EFEA; }
+    .fh-seg-locked .fh-seg-lbl { color:#545556; }
+    .nl-badge { display:inline-flex; align-items:center; gap:6px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); border-radius:100px; padding:4px 12px; font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.1em; color:#96A0AB; }
+    .nl-lock { font-size:11px; opacity:.5; }
+
+    /* FOOTER — exact page 1 */
+    .site-footer { border-top:1px solid rgba(255,255,255,0.06); background:#08090A; }
+    .footer-inner { max-width:1120px; margin:0 auto; padding:32px 52px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+    .footer-logo { font-family:'Morana',sans-serif; font-size:22px; color:#F3EFEA; }
+    .footer-center { text-align:center; }
+    .footer-tagline { font-family:'IBM Plex Mono',monospace; font-size:9px; letter-spacing:.2em; color:#545556; margin-bottom:4px; }
+    .footer-cta { font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.16em; color:#7aa3f5; margin-bottom:6px; }
+    .footer-copy { font-family:'IBM Plex Mono',monospace; font-size:9px; letter-spacing:.1em; color:#545556; }
+    .footer-badge { font-family:'IBM Plex Mono',monospace; font-size:9px; letter-spacing:.14em; color:#7aa3f5; background:rgba(29,72,229,0.1); border:1px solid rgba(29,72,229,0.25); border-radius:100px; padding:5px 14px; display:flex; align-items:center; gap:7px; }
+    .footer-dot { width:5px; height:5px; border-radius:50%; background:#1D48E5; flex-shrink:0; }
+
+    /* stop-loss row */
+    .sl-row { display:flex; gap:24px; align-items:stretch; margin-top:0; }
+    .sl-text { flex:1; }
+    .sl-card {
+      flex:0 0 auto; width:280px;
+      background:rgba(255,255,255,0.03);
+      border:1px solid rgba(255,255,255,0.08);
+      border-radius:12px; overflow:hidden;
+      display:flex; flex-direction:column;
+    }
+    .sl-card .s-ict-label {
+      font-family:'IBM Plex Mono',monospace; font-size:9px; letter-spacing:.18em;
+      color:#545556; padding:10px 14px;
+      border-bottom:1px solid rgba(255,255,255,0.06);
+      flex-shrink:0;
+    }
+    .sl-card img { flex:1; width:100%; object-fit:cover; display:block; min-height:0; }
+
+    /* ── ФИНАЛ ── */
+    .s2-finale { max-width:760px; margin:0 auto; padding:56px 52px 64px; position:relative; z-index:1; }
+    .s2f-statement { margin-bottom:32px; }
+    .s2f-cards { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:28px; }
+    .s2f-card { border-radius:14px; padding:22px; }
+    .s2f-card-blue { background: radial-gradient(ellipse 80% 60% at 50% 110%, rgba(29,72,229,0.18) 0%, transparent 70%), rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.07); border-top-color:rgba(255,255,255,0.12); }
+    .s2f-card-orange { background: radial-gradient(ellipse 80% 60% at 50% 110%, rgba(194,88,28,0.14) 0%, transparent 70%), rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.07); border-top-color:rgba(255,255,255,0.12); }
+    .fc-chip { font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.14em; color:#96A0AB; display:flex; align-items:center; gap:7px; margin-bottom:10px; }
+    .fc-dot { width:5px; height:5px; border-radius:50%; flex-shrink:0; }
+    .fc-dot-blue { background:#1D48E5; }
+    .fc-dot-orange { background:#C25A1C; }
+    .fc-title { font-family:"BebasKyr","Bebas Neue",sans-serif; font-size:22px; color:#F3EFEA; letter-spacing:.02em; line-height:1; margin-bottom:8px; }
+    .fc-body { font-size:12px; color:#96A0AB; line-height:1.65; }
+
+    /* italic quote block */
+    .italic-q { background:#F0EDE8; border-radius:12px; padding:22px 24px; margin:24px 0; }
+    .italic-q p { font-size:14px; color:#2a2a2a; line-height:1.72; font-style:italic; }
+
+    /* pull quote */
+    .pull-q { display:flex; gap:0; margin:28px 0; background:#F3EFEA; border-radius:12px; overflow:hidden; }
+    .pq-bar { width:4px; background:#1D48E5; flex-shrink:0; }
+    .pull-q p { font-size:15px; color:#1a1a1a; line-height:1.7; font-style:italic; padding:22px 22px 22px 20px; }
+
+    /* ICT image block */
+    .ict-block { margin:28px 0; }
+    .ict-img-wrap { border-radius:12px; overflow:hidden; border:1px solid rgba(255,255,255,0.08); }
+    .ict-img-wrap img { width:100%; display:block; }
+    .ict-caption { font-family:'IBM Plex Mono',monospace; font-size:9px; letter-spacing:.14em; color:#545556; margin-top:10px; text-transform:uppercase; }
+
+    /* screen 3 two-column */
+    .s-two { max-width:1120px; margin:0 auto; padding:56px 52px 64px; display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; position:relative; z-index:1; }
+    .s-label { font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.22em; color:#96A0AB; text-transform:uppercase; margin-bottom:20px; display:flex; align-items:center; gap:10px; }
+    .s-label::before { content:''; width:20px; height:1px; background:#1D48E5; flex-shrink:0; }
+    .s-pq { border-left:3px solid #1D48E5; padding-left:18px; margin:24px 0; }
+    .s-pq p { font-size:15px; color:#D8DDE4; line-height:1.65; font-style:italic; }
+    .s-stat-cards { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:16px; }
+    .s-stat-card { background:rgba(8,12,24,0.8); border:1px solid rgba(255,255,255,0.07); border-top-color:rgba(255,255,255,0.12); border-radius:14px; padding:20px 20px 18px; position:relative; overflow:hidden; }
+    .s-stat-card::before { content:''; position:absolute; inset:0; background-image:linear-gradient(rgba(29,72,229,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(29,72,229,0.04) 1px,transparent 1px); background-size:20px 20px; }
+    .s-stat-full { grid-column:1/-1; }
+    .ssc-label-top { font-family:'IBM Plex Mono',monospace; font-size:9px; letter-spacing:.18em; color:#1D48E5; margin-bottom:10px; position:relative; z-index:1; }
+    .ssc-val { font-family:'IBM Plex Mono',monospace; font-size:40px; font-weight:500; color:#F3EFEA; line-height:1; margin-bottom:6px; position:relative; z-index:1; }
+    .ssc-val span { font-size:22px; }
+    .ssc-lbl { font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.12em; color:#96A0AB; line-height:1.5; position:relative; z-index:1; }
+    .s-ict { background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.07); border-radius:12px; overflow:hidden; margin-bottom:14px; }
+    .s-ict-label { font-family:'IBM Plex Mono',monospace; font-size:9px; letter-spacing:.18em; color:#96A0AB; padding:12px 14px 8px; border-bottom:1px solid rgba(255,255,255,0.05); }
+    .s-ict-img { overflow:hidden; }
+    .s-ict-img img { width:100%; display:block; max-height:160px; object-fit:cover; object-position:50% 20%; }
+    .s-ict-text { font-size:13px; color:#96A0AB; line-height:1.65; font-style:italic; padding:12px 14px; }
+
+    /* ── ЭКРАН 4 — тёмный ── */
+    .s4-dark {
+      position:relative; z-index:1;
+      background:#04060A;
+      overflow:hidden;
+    }
+    /* зернистый оверлей */
+    .s4-noise {
+      position:absolute; inset:0; pointer-events:none; opacity:.25; z-index:0;
+      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size:120px; mix-blend-mode:overlay;
+    }
+    .s4-inner { max-width:760px; margin:0 auto; position:relative; z-index:1; padding:56px 52px 64px; }
+    .s4-dark .body-text { color:#C8CDD4; }
+    .s4-analogy {
+      background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.06);
+      border-radius:10px; padding:20px 22px; margin:20px 0;
+    }
+    .s4-analogy p { font-size:14px; color:#C8CDD4; line-height:1.72; font-style:italic; }
+
+    /* хаос правил */
+    .s4-chaos {
+      background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.05);
+      border-radius:14px; padding:20px 22px; margin:20px 0;
+    }
+    .s4-chaos-label {
+      font-family:'IBM Plex Mono',monospace; font-size:9px; letter-spacing:.2em;
+      color:rgba(255,255,255,0.15); margin-bottom:14px;
+    }
+    .s4-rules-grid {
+      display:grid; grid-template-columns:1fr 1fr; gap:6px;
+    }
+    .s4-rule {
+      font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.04em;
+      color:rgba(255,255,255,0.2); padding:8px 12px;
+      border:1px solid rgba(255,255,255,0.05); border-radius:6px;
+      background:rgba(255,255,255,0.02);
+    }
+
+    /* экран 5 — возврат синего света через JS (уже есть), + formula */
+    .s5-formula {
+      margin:28px 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 100%, rgba(29,72,229,0.15) 0%, transparent 65%),
+                  rgba(8,12,24,0.85);
+      border:1px solid rgba(29,72,229,0.25); border-top-color:rgba(255,255,255,0.12);
+      border-radius:14px; padding:28px 28px 24px; position:relative; overflow:hidden;
+    }
+    .s5-formula::before {
+      content:''; position:absolute; inset:0; pointer-events:none;
+      background-image: linear-gradient(rgba(29,72,229,0.06) 1px,transparent 1px),
+                        linear-gradient(90deg,rgba(29,72,229,0.06) 1px,transparent 1px);
+      background-size:28px 28px;
+    }
+    .s5-formula-main {
+      font-family:'BebasKyr','Bebas Neue',sans-serif;
+      font-size:clamp(24px,3.5vw,40px); letter-spacing:.04em;
+      color:#F3EFEA; line-height:1; margin-bottom:14px;
+      position:relative; z-index:1;
+    }
+    .s5-formula-sub {
+      font-size:15px; color:#C8CDD4; line-height:1.7; font-weight:300;
+      position:relative; z-index:1;
+    }
+
+    /* экран 6 */
+    .s6-math {
+      background: radial-gradient(ellipse 80% 60% at 50% 110%, rgba(29,72,229,0.15) 0%, transparent 65%), rgba(8,12,24,0.9);
+      border:1px solid rgba(29,72,229,0.25); border-top-color:rgba(255,255,255,0.12);
+      border-radius:16px; padding:28px 28px 24px; margin:24px 0 28px; position:relative; overflow:hidden;
+    }
+    .s6-math::before { content:''; position:absolute; inset:0;
+      background-image:linear-gradient(rgba(29,72,229,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(29,72,229,0.05) 1px,transparent 1px);
+      background-size:24px 24px; }
+    .s6-math-label { font-family:'IBM Plex Mono',monospace; font-size:9px; letter-spacing:.2em; color:#96A0AB; margin-bottom:18px; position:relative; z-index:1; }
+    .s6-math-val { font-family:'IBM Plex Mono',monospace; font-size:42px; font-weight:500; color:#F3EFEA; line-height:1; margin-bottom:6px; }
+    .s6-math-val span { font-size:24px; }
+    .s6-math-accent .s6-math-val { color:#1D48E5; }
+    .s6-personal {
+      background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08);
+      border-left:3px solid #1D48E5; border-radius:0 12px 12px 0;
+      padding:20px 22px; margin:24px 0;
+    }
+    .s6-personal-label { font-family:'IBM Plex Mono',monospace; font-size:9px; letter-spacing:.2em; color:#1D48E5; margin-bottom:12px; }
+    .s6-personal p { font-size:14px; color:#96A0AB; line-height:1.72; margin-bottom:10px; }
+    .s6-personal p:last-child { margin-bottom:0; }
+    .s6-math-lbl { font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.14em; color:#96A0AB; line-height:1.4; }
+    .s6-math-grid { display:flex; align-items:center; gap:0; position:relative; z-index:1; }
+    .s6-math-item { flex:1; text-align:center; }
+    .s6-math-lbl { text-align:center; }
+    .s6-math-arrow { flex:0 0 40px; font-size:14px; color:rgba(255,255,255,0.25); text-align:center; line-height:1; }
+    .s6-lq { background:#F3EFEA; border-radius:12px; overflow:hidden; display:flex; gap:0; }
+    .s6-lq-bar { width:4px; background:#1D48E5; flex-shrink:0; border-radius:2px; }
+    .s6-lq-body { padding:24px 24px 22px 20px; }
+    .s6-lq-text { font-size:15px; color:#1a1a1a; line-height:1.72; font-style:italic; margin-bottom:16px; }
+    .s6-lq-author { display:flex; align-items:center; gap:10px; }
+    .s6-lq-av { width:40px; height:40px; border-radius:50%; overflow:hidden; flex-shrink:0; }
+    .s6-lq-av img { width:100%; height:100%; object-fit:cover; display:block; }
+    .s6-lq-name { font-family:'IBM Plex Mono',monospace; font-size:11px; color:#1a1a1a; }
+    .s6-lq-title { font-family:'IBM Plex Mono',monospace; font-size:9px; color:#888; margin-top:2px; }
+
+    /* ── ЭКРАН 7 — сравнение ── */
+    .s7-wrap { position:relative; overflow:hidden; }
+    .s7-inner { max-width:760px; margin:0 auto; padding:56px 52px 64px; position:relative; z-index:2; }
+    .s7-compare-label {
+      font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.22em;
+      color:#96A0AB; text-transform:uppercase; margin:32px 0 16px;
+      display:flex; align-items:center; gap:10px;
+    }
+    .s7-compare-label::before { content:''; width:20px; height:1px; background:#1D48E5; flex-shrink:0; }
+    .s7-arrow { color:#1D48E5; margin-left:4px; }
+
+    /* table */
+    .s7-table { border:1px solid rgba(255,255,255,0.08); border-radius:14px; overflow:hidden; margin-bottom:28px; background:rgba(255,255,255,0.02); }
+    .s7-thead { display:grid; grid-template-columns:1.2fr 1fr 1fr; background:rgba(255,255,255,0.04); border-bottom:1px solid rgba(255,255,255,0.08); }
+    .s7-th { font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.12em; padding:16px 16px; line-height:1.4; }
+    .s7-th span { display:block; font-size:8px; letter-spacing:.1em; color:#545556; margin-top:3px; }
+    .s7-th-crit { color:#96A0AB; }
+    .s7-th-bad { color:#96A0AB; border-left:1px solid rgba(255,255,255,0.06); }
+    .s7-th-good { color:#7aa3f5; border-left:1px solid rgba(29,72,229,0.3); background:rgba(29,72,229,0.1); }
+    .s7-row { display:grid; grid-template-columns:1.2fr 1fr 1fr; border-bottom:1px solid rgba(255,255,255,0.05); transition:background .15s; }
+    .s7-row:hover { background:rgba(255,255,255,0.02); }
+    .s7-row:last-child { border-bottom:none; }
+    .s7-crit { font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.06em; color:#96A0AB; padding:14px 16px; line-height:1.5; display:flex; align-items:center; font-weight:500; }
+    .s7-bad { font-size:13px; color:#545C65; padding:14px 16px; line-height:1.5; border-left:1px solid rgba(255,255,255,0.05); display:flex; align-items:center; }
+    .s7-good { font-size:13px; color:#C8CDD4; padding:14px 16px; line-height:1.5; border-left:1px solid rgba(29,72,229,0.2); background:rgba(29,72,229,0.05); display:flex; align-items:center; }
+
+    .s7-conclusion { padding:20px 22px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.07); border-radius:12px; }
+    .s7-conc-text { font-size:15px; color:#C8CDD4; line-height:1.7; font-weight:300; }
+    .s7-conc-text strong { color:#F3EFEA; font-weight:400; }
+
+    /* ── КЕЙС ОБЁРТКА ── */
+    .case-wrap {
+      position:relative; z-index:2;
+      padding:48px 52px;
+    }
+    .case-wrap::after {
+      content:''; position:absolute; inset:0; pointer-events:none; z-index:0;
+      background: radial-gradient(ellipse 60% 30% at 50% 80%, rgba(29,72,229,0.08) 0%, transparent 60%);
+    }
+    .case-card {
+      max-width:900px; margin:0 auto;
+      background: url('../case-bg.png') center/cover no-repeat #040a14;
+      border-radius:24px;
+      border:1px solid rgba(29,72,229,0.25);
+      overflow:hidden;
+      position:relative;
+      isolation:isolate;
+      box-shadow: 0 0 60px rgba(29,72,229,0.15), 0 24px 80px rgba(0,0,0,0.6);
+    }
+    .case-card::before {
+      content:''; position:absolute; inset:0; pointer-events:none; z-index:0;
+      background: radial-gradient(ellipse 60% 40% at 50% 30%, rgba(29,72,229,0.1) 0%, transparent 65%),
+                  rgba(4,10,20,0.75);
+    }
+    .case-card > * { position:relative; z-index:1; }
+    .case-wrap-header {
+      max-width:760px; margin:0 auto;
+      padding:52px 52px 0;
+      position:relative; z-index:1;
+      display:flex; align-items:baseline; justify-content:space-between;
+      border-bottom:1px solid rgba(29,72,229,0.2);
+      padding-bottom:20px;
+    }
+    .case-wrap-label {
+      font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.22em;
+      color:#1D48E5;
+    }
+    .case-wrap-title {
+      font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.18em;
+      color:rgba(255,255,255,0.25);
+    }
+    .case-wrap .s-text { position:relative; z-index:1; }
+    .case-wrap .s-label::before { background:#1D48E5; }
+
+    /* case callout */
+    .case-callout {
+      display:flex; gap:0; margin:24px 0;
+      background:rgba(29,72,229,0.08);
+      border:1px solid rgba(29,72,229,0.2); border-left:none;
+      border-radius:0 12px 12px 0; overflow:hidden;
+    }
+    .case-callout-bar { width:4px; background:#1D48E5; flex-shrink:0; }
+    .case-callout p { font-size:16px; color:#D8DDE4; line-height:1.7; padding:20px 22px; font-weight:300; }
+
+    /* case study elements */
+    .case-chart { border-radius:10px; overflow:hidden; border:1px solid rgba(255,255,255,0.08); margin:20px 0; }
+    .case-chart img { width:100%; display:block; }
+    .case-charts-row .case-chart { margin:0; }
+    .case-ph {
+      background:rgba(255,255,255,0.03); border:1px dashed rgba(255,255,255,0.1);
+      border-radius:10px; padding:40px 20px; margin:20px 0;
+      display:flex; align-items:center; justify-content:center;
+    }
+    .case-ph span { font-family:'IBM Plex Mono',monospace; font-size:9px; letter-spacing:.16em; color:#3a3a3a; }
+    .case-ph-sm { padding:28px 16px; flex:1; margin:0; }
+    .case-charts-row { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:20px 0; }
+    .case-result {
+      background:rgba(29,72,229,0.08); border:1px solid rgba(29,72,229,0.2);
+      border-radius:12px; padding:18px 22px; margin:20px 0;
+      display:flex; align-items:center; gap:20px;
+    }
+    .case-result-info { flex:1; }
+    .case-result-val { font-family:'IBM Plex Mono',monospace; font-size:32px; font-weight:500; color:#F3EFEA; line-height:1; margin-bottom:4px; }
+    .case-result-lbl { font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.12em; color:#96A0AB; }
+    .coin-pair { position:relative; width:50px; height:37px; flex-shrink:0; }
+    .coin-glow-b { position:absolute; width:32px; height:32px; border-radius:50%; top:5px; left:0; z-index:0; pointer-events:none; }
+    .coin-glow-b::before { content:''; position:absolute; inset:-6px; border-radius:50%; background:rgba(29,72,229,0.45); filter:blur(10px); }
+    .coin-glow-r::before { content:''; position:absolute; inset:-6px; border-radius:50%; background:rgba(200,40,40,0.35); filter:blur(10px); }
+    .coin-glow-r { position:absolute; width:32px; height:32px; border-radius:50%; top:0; left:18px; z-index:0; pointer-events:none; }
+    .case-total {
+      background: radial-gradient(ellipse 80% 60% at 50% 110%, rgba(29,72,229,0.18) 0%, transparent 65%), rgba(8,12,24,0.9);
+      border:1px solid rgba(29,72,229,0.25); border-top-color:rgba(255,255,255,0.12);
+      border-radius:16px; padding:28px; margin-top:24px; position:relative; overflow:hidden;
+    }
+    .case-total::before { content:''; position:absolute; inset:0; background-image:linear-gradient(rgba(29,72,229,0.06) 1px,transparent 1px),linear-gradient(90deg,rgba(29,72,229,0.06) 1px,transparent 1px); background-size:28px 28px; }
+    .case-total-row { display:flex; align-items:center; margin-bottom:20px; position:relative; z-index:1; }
+    .case-total-item { flex:1; }
+    .case-total-val { font-family:'IBM Plex Mono',monospace; font-size:36px; font-weight:500; color:#1D48E5; line-height:1; margin-bottom:4px; }
+    .case-total-sep { width:1px; height:40px; background:rgba(255,255,255,0.08); margin:0 20px; flex-shrink:0; }
+    .case-total-lbl { font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.14em; color:#96A0AB; }
+    .case-total-text { font-size:14px; color:#8a9099; line-height:1.7; position:relative; z-index:1; margin-bottom:10px; }
+    .case-total-text:last-child { margin-bottom:0; }
+    .case-total-text strong { color:#C8CDD4; font-weight:400; }
+
+    /* ── НАРРАТИВ ВИЗУАЛИЗАЦИЯ ── */
+    .narr-vis { background:rgba(8,12,24,0.85); border:1px solid rgba(29,72,229,0.2); border-top-color:rgba(255,255,255,0.1); border-radius:16px; overflow:hidden; }
+    .narr-label { font-family:'IBM Plex Mono',monospace; font-size:9px; letter-spacing:.2em; color:#1D48E5; padding:14px 18px 10px; border-bottom:1px solid rgba(255,255,255,0.05); }
+    .narr-chart { padding:16px 18px; }
+    .narr-svg { width:100%; display:block; }
+    .narr-footer { display:flex; gap:20px; padding:12px 18px 16px; border-top:1px solid rgba(255,255,255,0.05); }
+    .narr-foot-item { font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.1em; color:#96A0AB; display:flex; align-items:center; gap:7px; }
+    .narr-dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
+    .narr-dot-orange { background:#C25A1C; box-shadow:0 0 6px rgba(194,90,28,0.8); }
+    .narr-dot-blue { background:#1D48E5; box-shadow:0 0 6px rgba(29,72,229,0.8); }
+
+    /* path draw animation */
+    .narr-path { stroke-dasharray: 600; stroke-dashoffset: 600; animation: drawPath 2.2s ease-out 0.3s forwards; }
+    .narr-point-a { opacity:0; animation: fadeIn 0.4s ease 0.2s forwards; }
+    .narr-point-b { opacity:0; animation: fadeIn 0.4s ease 2.2s forwards; }
+    .narr-arrow-line { opacity:0; animation: fadeIn 0.6s ease 1.5s forwards; }
+    .narr-candles { animation: fadeIn 0.6s ease 0.5s forwards; opacity:0; }
+    @keyframes drawPath { to { stroke-dashoffset: 0; } }
+    @keyframes fadeIn { to { opacity:1; } }
+
+    /* ── ИНСТРУМЕНТЫ СЕТКА ── */
+    .tools-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:28px; }
+    .tool-card {
+      background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.07);
+      border-top-color:rgba(255,255,255,0.12); border-radius:12px;
+      display:flex; align-items:stretch; overflow:hidden;
+    }
+    .tool-card-wide { grid-column:1/-1; }
+    .tool-card-left { padding:16px 18px; flex:1; min-width:0; }
+    .tool-card-right { width:130px; flex-shrink:0; background:#f8f8f8; border-left:1px solid rgba(255,255,255,0.06); display:flex; align-items:center; justify-content:center; padding:0; overflow:hidden; }
+    .tool-img { width:100%; height:auto; display:block; border-radius:4px; background:#f8f8f8; }
+    .tool-card-wide .tool-card-right { width:260px; background:#f8f8f8; padding:0; }
+    .tool-svg { width:100%; height:auto; display:block; }
+    .tool-name { font-family:'IBM Plex Mono',monospace; font-size:16px; font-weight:500; color:#F3EFEA; letter-spacing:.02em; margin-bottom:10px; }
+    .tool-tags { display:flex; flex-wrap:wrap; gap:5px; }
+    .tool-tag { font-family:'IBM Plex Mono',monospace; font-size:9px; letter-spacing:.1em; color:#96A0AB; padding:3px 8px; border:1px solid rgba(255,255,255,0.1); border-radius:100px; }
+
+    /* ── ПЕРЕХОД К ПРИНЦИПАМ ── */
+    .prin-transition { position:relative; z-index:2; padding:64px 52px; overflow:hidden; }
+    .prin-transition::before { content:''; position:absolute; inset:0;
+      background: radial-gradient(ellipse 60% 50% at 50% 60%, rgba(29,72,229,0.1) 0%, transparent 65%); }
+    .prin-transition-inner { max-width:760px; margin:0 auto; position:relative; z-index:1; }
+    .prin-divider { display:flex; align-items:center; gap:16px; margin-bottom:40px; }
+    .prin-divider-line { flex:1; height:1px; background:linear-gradient(90deg,transparent,rgba(255,255,255,0.1),transparent); }
+    .prin-divider span { font-family:'IBM Plex Mono',monospace; font-size:9px; letter-spacing:.22em; color:#545556; flex-shrink:0; }
+    .prin-pills { display:flex; align-items:center; gap:10px; flex-wrap:wrap; justify-content:center; }
+    .prin-pill { background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); border-radius:12px; padding:16px 20px; display:flex; flex-direction:column; gap:6px; min-width:140px; flex:1; }
+    .prin-pill-accent { background:rgba(29,72,229,0.1); border-color:rgba(29,72,229,0.3); }
+    .prin-pill-n { font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.18em; color:#1D48E5; }
+    .prin-pill-t { font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:.06em; color:#D8DDE4; }
+    .prin-pill-arrow { font-size:18px; color:rgba(255,255,255,0.15); flex-shrink:0; }
+
+    @media (max-width:600px) {
+      .s7-inner { padding:40px 24px 52px; }
+      .s7-table-wrap { overflow-x:auto; -webkit-overflow-scrolling:touch; margin:0 -24px; padding:0 24px 8px; }
+      .s7-table { min-width:580px; }
+    }
+    .s4-conclusion {
+      position:relative; border-radius:16px; overflow:hidden;
+      padding:36px 36px 32px;
+      background: radial-gradient(ellipse 80% 70% at 50% 120%, rgba(29,72,229,0.2) 0%, transparent 65%),
+                  rgba(8,12,24,0.9);
+      border:1px solid rgba(29,72,229,0.25); border-top-color:rgba(255,255,255,0.15);
+    }
+    .s4-conclusion::before {
+      content:''; position:absolute; inset:0;
+      background-image: linear-gradient(rgba(29,72,229,0.06) 1px,transparent 1px), linear-gradient(90deg,rgba(29,72,229,0.06) 1px,transparent 1px);
+      background-size:28px 28px;
+    }
+    .s4-conclusion-inner { position:relative; z-index:1; }
+    .s4-conclusion-tag {
+      font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.2em;
+      color:#1D48E5; margin-bottom:16px; display:flex; align-items:center; gap:8px;
+    }
+    .s4-conclusion-tag::before { content:''; width:16px; height:1px; background:#1D48E5; }
+    .s4-conclusion-text {
+      font-family:'BebasKyr','Bebas Neue',sans-serif;
+      font-size:clamp(28px,3.5vw,48px); line-height:.95; color:#F3EFEA;
+      letter-spacing:.01em; margin-bottom:24px;
+    }
+    .s4-map {
+      display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:20px;
+    }
+    .s4-map-item {
+      background:rgba(29,72,229,0.1); border:1px solid rgba(29,72,229,0.2);
+      border-radius:10px; padding:14px 16px;
+    }
+    .s4-map-n { font-family:'IBM Plex Mono',monospace; font-size:10px; color:#1D48E5; margin-bottom:6px; }
+    .s4-map-t { font-size:13px; color:#C8CDD4; line-height:1.4; }
+    .s4-conclusion-next {
+      font-size:14px; color:#96A0AB; line-height:1.7;
+    }
+    .s4-conclusion-next em { color:#D8DDE4; font-style:normal; }
+
+    /* desktop: show right col, hide mobile inserts */
+    .s-right-mobile { display:none; }
+    .s-right-desktop { display:block; }
+    @media (max-width:1024px) {
+      .s-right-mobile { display:block; }
+      .s-right-desktop { display:none; }
+    }
+
+    /* travel analogy card */
+    .travel-card {
+      background:#F3EFEA; border-radius:12px; padding:24px 26px; margin:24px 0;
+    }
+    .travel-card-label {
+      font-family:'IBM Plex Mono',monospace; font-size:9px; letter-spacing:.2em;
+      color:#1D48E5; margin-bottom:12px;
+    }
+    .travel-card-text { font-size:14px; color:#1a1a1a; line-height:1.72; }
+    .travel-inner-quote {
+      font-size:14px; color:#1a1a1a; line-height:1.65; font-style:italic;
+      border-left:3px solid rgba(29,72,229,0.6); padding-left:14px;
+      margin:12px 0;
+    }
+    .travel-card-footer {
+      font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.08em;
+      color:#545556; margin-top:14px; padding-top:14px;
+      border-top:1px solid rgba(0,0,0,0.08);
+    }
+    .editorial-open { margin-bottom:48px; padding-bottom:40px; border-bottom:1px solid rgba(255,255,255,0.06); }
+    .eo-label {
+      font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.22em;
+      color:#C25A1C; text-transform:uppercase;
+      display:flex; align-items:center; gap:10px;
+      margin-bottom:20px;
+    }
+    .eo-label::before { content:''; width:20px; height:1px; background:#C25A1C; flex-shrink:0; }
+    .eo-lead {
+      font-size:clamp(18px,2.2vw,24px); line-height:1.6;
+      color:#D8DDE4; font-weight:300;
+      margin-bottom:20px;
+    }
+
+    @media (max-width:600px) {
+      .s-divider { padding:0 24px; }
+      .s-text { padding:40px 24px 52px; }
+      .yt-grid { grid-template-columns:1fr; gap:8px; }
+    }
+  
+    /* ══ RESPONSIVE ══ */
+
+    /* iPad */
+    @media (max-width:1024px) and (min-width:601px) {
+      nav { padding:18px 32px; }
+      .hero { padding:96px 32px 64px; gap:36px; }
+      h1 { font-size:clamp(60px,9vw,88px); }
+      h2, .s-heading { font-size:clamp(52px,6.5vw,76px) !important; }
+      .s-divider { padding:0 32px; }
+      .s-text { padding:48px 32px 56px; }
+      .s-two { padding:48px 32px 56px; gap:40px; }
+      .s4-inner { padding:56px 32px 64px; }
+      .s7-inner { padding:48px 32px 56px; }
+      .case-wrap { padding:32px 32px; }
+      .s2-finale { padding:48px 32px 56px; }
+    }
+
+    /* Mobile */
+    @media (max-width:600px) {
+      body { overflow-x:hidden; }
+      .fc-br { display:none; }
+      nav { position:static; padding:16px 24px; }
+      .nav-right { display:none; }
+
+      .hero { grid-template-columns:1fr; padding:24px 24px 48px; gap:24px; min-height:auto; }
+      h1 { font-size:clamp(52px,13vw,72px); }
+      .offer-line { font-size:clamp(16px,5vw,22px); }
+      .hud-card, .stats-card { width:100%; min-width:0; box-sizing:border-box; }
+      .stats-row { flex-direction:column; }
+      .stat-sep { display:none; }
+      .stats-card { padding:16px; }
+      .stats-row { flex-direction:column; gap:0; }
+      .stat-item { display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid rgba(255,255,255,0.05); }
+      .stat-item:last-child { border-bottom:none; }
+
+      h2, .s-heading { font-size:clamp(44px,12vw,64px) !important; line-height:.92 !important; }
+      .body-text { font-size:14px; line-height:1.7; }
+      .hud-label-br { display:block; }
+      .hud-tag { font-size:9px !important; padding:4px 10px !important; white-space:nowrap; }
+      .hud-tags { flex-wrap:nowrap; gap:6px; }
+      .pair-svg-wrap { width:44px !important; height:32px !important; }
+      .pair-svg-wrap::before { width:26px !important; height:26px !important; filter:blur(7px) !important; }
+      .pair-svg-wrap::after { width:26px !important; height:26px !important; filter:blur(7px) !important; left:12px !important; }
+      .pair-svg-wrap svg:first-of-type { width:26px !important; height:26px !important; }
+      .pair-svg-wrap svg:last-of-type { width:26px !important; height:26px !important; left:14px !important; }
+      .pair-row { gap:14px; }
+      .pair-info { overflow:hidden; min-width:0; }
+      .pair-name { font-size:12px; }
+      .pair-pct { font-size:12px; }
+
+      .s-divider { padding:0 24px; }
+      .s-text { padding:40px 24px 52px; }
+      .s-two { grid-template-columns:1fr; padding:40px 24px 52px; gap:28px; }
+
+      .yt-grid { grid-template-columns:1fr; gap:8px; }
+      .eo-lead { font-size:18px; }
+
+      .s4-inner { padding:40px 24px 52px; }
+      .s4-rules-grid { grid-template-columns:1fr 1fr; gap:8px; }
+      .s4-map { grid-template-columns:1fr; gap:6px; }
+      .s4-map-t { font-size:12px; }
+
+      .s6-math { padding:20px 16px; }
+      .s6-math-grid { flex-direction:column; gap:0; }
+      .s6-math-item { flex:none; width:100%; text-align:center; padding:8px 0; }
+      .s6-math-val { font-size:32px; }
+      .s6-math-lbl { text-align:center; }
+      .s6-math-arrow { flex:none; width:100%; text-align:center; font-size:16px; padding:2px 0; }
+      .s6-math-arrow { transform:rotate(90deg); text-align:center; }
+
+      .s7-inner { padding:40px 24px 52px; }
+      .s7-table-wrap { overflow-x:scroll; -webkit-overflow-scrolling:touch; }
+      .s7-table { min-width:480px; }
+
+      .case-wrap { padding:24px 0; }
+      .case-card { border-radius:0 !important; border-left:none !important; border-right:none !important; box-shadow:none !important; }
+      .case-charts-row { grid-template-columns:1fr; }
+      .case-wrap-header { padding:24px 24px 16px; }
+
+      .case-result { flex-direction:row !important; gap:14px; align-items:center; }
+      .coin-pair { width:50px !important; height:38px !important; flex-shrink:0; }
+      .case-result-info { flex:1; min-width:0; }
+      .case-result-val { font-size:24px; }
+      .case-result-lbl { font-size:9px; white-space:normal; }
+      .pair-row { flex-direction:row !important; align-items:center; gap:10px; }
+      .pair-svg-wrap { flex-shrink:0; width:42px !important; height:30px !important; }
+      .pair-svg-wrap svg { transform:scale(0.82); transform-origin:top left; }
+      .pair-info { flex:1; min-width:0; }
+
+      .prin-pills { flex-direction:column; gap:8px; }
+      .prin-pill-arrow { display:none; }
+      .prin-pill { width:100%; }
+
+      .tools-grid { grid-template-columns:1fr; }
+      .tool-card { flex-direction:row; }
+      .tool-card-right { width:90px !important; flex-shrink:0; height:auto; }
+      .tool-card-wide .tool-card-right { width:130px !important; }
+
+      .sl-row { flex-direction:column; }
+      .sl-card { width:100%; height:240px; }
+
+      .pos-charts { grid-template-columns:1fr; }
+
+      .s2f-cards { grid-template-columns:1fr; }
+      .s2-finale { padding:40px 24px 52px; }
+      .case-total-grid { grid-template-columns:1fr 1fr; gap:8px; }
+      .case-total-val { font-size:26px; }
+      .case-total-lbl { font-size:9px; }
+      .case-total-row { align-items:center; }
+      .case-total-item { text-align:center; }
+      .case-total-sep { margin:0 12px; }
+      .finale-hud { padding:18px 16px; }
+      .fh-corner-tr, .fh-corner-bl { display:none; }
+      .fh-top .chip { font-size:8px !important; padding:4px 10px; line-height:1; }
+      .fh-top .nl-badge { font-size:8px !important; padding:4px 10px; line-height:1; }
+      .fh-title { font-size:clamp(18px,5.5vw,26px) !important; }
+      .fh-seg { padding:8px 4px; }
+      .fh-seg-lbl { font-size:8px; }
+
+      .footer-inner { flex-direction:column; text-align:center; padding:28px 24px; gap:16px; }
+      .fc-title br { display:none; }
+    }
+
+  </style>
+</head>
+<body>
+<div class="grid-bg"></div>
+
+<nav>
+  <div class="logo">mentors</div>
+  <div class="nav-right">
+    <span class="chip chip-blue"><span class="dot dot-blue"></span>TRADING · SYSTEM</span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="wrap-hero">
+<section class="hero">
+  <div>
+    <div class="chip-row">
+      <span class="chip chip-blue"><span class="dot dot-blue"></span>MENTORS TRADING · СТРАТЕГИЯ</span>
+      <span class="chip chip-ghost">SWING · МЕТОДОЛОГИЯ</span>
+    </div>
+    <div class="headline-group">
+      <h1>МОЯ<br>ТОРГОВАЯ<br>СТРАТЕГИЯ</h1>
+      <div class="offer-line">КАК Я ТОРГУЮ СТАБИЛЬНО И БЕЗ СТРЕССА</div>
+    </div>
+    <div class="steps">
+      <div class="step-item"><span class="sn">01</span><span class="st">Почему паттерны убивают результат</span><span class="sa">→</span></div>
+      <div class="step-item"><span class="sn">02</span><span class="st">Intraday vs Swing: что работает на дистанции</span><span class="sa">→</span></div>
+      <div class="step-item"><span class="sn">03</span><span class="st">Нарратив — основа прибыльности</span><span class="sa">→</span></div>
+      <div class="step-item"><span class="sn">04</span><span class="st">Принципы стратегии SWING</span><span class="sa">→</span></div>
+      <div class="step-item"><span class="sn">05</span><span class="st">Примеры позиций GBPUSD · EURUSD</span><span class="sa">→</span></div>
+    </div>
+  </div>
+  <div class="right-col">
+    <div class="hud">
+      <div class="hud-corner-bl"></div>
+      <div class="hud-chip"><span class="chip chip-blue"><span class="dot dot-blue"></span>КЕЙС · ИЮЛЬ 2025</span></div>
+      <div class="hud-amount">+15.7%</div>
+      <div class="hud-label">Одна торговая идея · 5 позиций<span class="hud-label-br"> · 1 месяц</span></div>
+      <div class="pairs">
+        <div class="pair-row">
+          <div class="pair-svg-wrap"><div class="psw-glow-blue"></div><div class="psw-glow-red"></div>
+            <svg width="38" height="38" viewBox="0 0 38 38" style="top:6px;left:0;z-index:2;background:transparent" xmlns="http://www.w3.org/2000/svg">
+              <defs><mask id="m1"><circle cx="19" cy="19" r="18" fill="white"/></mask></defs>
+              <circle cx="19" cy="19" r="18" fill="#012169"/>
+              <g mask="url(#m1)">
+                <line x1="0" y1="0" x2="38" y2="38" stroke="white" stroke-width="6"/>
+                <line x1="38" y1="0" x2="0" y2="38" stroke="white" stroke-width="6"/>
+                <line x1="0" y1="0" x2="38" y2="38" stroke="#C8102E" stroke-width="3"/>
+                <line x1="38" y1="0" x2="0" y2="38" stroke="#C8102E" stroke-width="3"/>
+                <rect x="16" y="0" width="6" height="38" fill="white"/>
+                <rect x="0" y="16" width="38" height="6" fill="white"/>
+                <rect x="17.5" y="0" width="3" height="38" fill="#C8102E"/>
+                <rect x="0" y="17.5" width="38" height="3" fill="#C8102E"/>
+              </g>
+            </svg>
+            <svg width="38" height="38" viewBox="0 0 38 38" style="top:0;left:22px;z-index:3;background:transparent" xmlns="http://www.w3.org/2000/svg">
+              <defs><mask id="m2"><circle cx="19" cy="19" r="18" fill="white"/></mask></defs>
+              <g mask="url(#m2)">
+                <rect x="0" y="0" width="38" height="38" fill="#B22234"/>
+                <rect x="0" y="3" width="38" height="4" fill="white"/><rect x="0" y="10" width="38" height="4" fill="white"/>
+                <rect x="0" y="17" width="38" height="4" fill="white"/><rect x="0" y="24" width="38" height="4" fill="white"/>
+                <rect x="0" y="31" width="38" height="4" fill="white"/>
+                <rect x="0" y="0" width="16" height="20" fill="#3C3B6E"/>
+                <circle cx="4" cy="4" r="1.5" fill="white"/><circle cx="8" cy="4" r="1.5" fill="white"/><circle cx="12" cy="4" r="1.5" fill="white"/>
+                <circle cx="4" cy="8" r="1.5" fill="white"/><circle cx="8" cy="8" r="1.5" fill="white"/><circle cx="12" cy="8" r="1.5" fill="white"/>
+                <circle cx="4" cy="12" r="1.5" fill="white"/><circle cx="8" cy="12" r="1.5" fill="white"/><circle cx="12" cy="12" r="1.5" fill="white"/>
+                <circle cx="4" cy="16" r="1.5" fill="white"/><circle cx="8" cy="16" r="1.5" fill="white"/><circle cx="12" cy="16" r="1.5" fill="white"/>
+              </g>
+            </svg>
+          </div>
+          <div class="pair-info">
+            <div class="pair-top"><span class="pair-name">GBPUSD</span><span class="pair-pct">+8.41%</span></div>
+            <div class="pair-meta">3 ПОЗИЦИИ · 18 ДНЕЙ УДЕРЖАНИЯ</div>
+            <div class="pair-track"><div class="pair-fill" style="width:54%"></div></div>
+          </div>
+        </div>
+        <div class="pair-row">
+          <div class="pair-svg-wrap"><div class="psw-glow-blue"></div><div class="psw-glow-red"></div>
+            <svg width="38" height="38" viewBox="0 0 38 38" style="top:6px;left:0;z-index:2;background:transparent" xmlns="http://www.w3.org/2000/svg">
+              <defs><mask id="m3"><circle cx="19" cy="19" r="18" fill="white"/></mask></defs>
+              <g mask="url(#m3)">
+                <rect x="0" y="0" width="38" height="38" fill="#003399"/>
+                <circle cx="19" cy="8" r="2" fill="#FFCC00"/><circle cx="25.5" cy="10.5" r="2" fill="#FFCC00"/>
+                <circle cx="30" cy="16" r="2" fill="#FFCC00"/><circle cx="30" cy="22" r="2" fill="#FFCC00"/>
+                <circle cx="25.5" cy="27.5" r="2" fill="#FFCC00"/><circle cx="19" cy="30" r="2" fill="#FFCC00"/>
+                <circle cx="12.5" cy="27.5" r="2" fill="#FFCC00"/><circle cx="8" cy="22" r="2" fill="#FFCC00"/>
+                <circle cx="8" cy="16" r="2" fill="#FFCC00"/><circle cx="12.5" cy="10.5" r="2" fill="#FFCC00"/>
+              </g>
+            </svg>
+            <svg width="38" height="38" viewBox="0 0 38 38" style="top:0;left:22px;z-index:3;background:transparent" xmlns="http://www.w3.org/2000/svg">
+              <defs><mask id="m4"><circle cx="19" cy="19" r="18" fill="white"/></mask></defs>
+              <g mask="url(#m4)">
+                <rect x="0" y="0" width="38" height="38" fill="#B22234"/>
+                <rect x="0" y="3" width="38" height="4" fill="white"/><rect x="0" y="10" width="38" height="4" fill="white"/>
+                <rect x="0" y="17" width="38" height="4" fill="white"/><rect x="0" y="24" width="38" height="4" fill="white"/>
+                <rect x="0" y="31" width="38" height="4" fill="white"/>
+                <rect x="0" y="0" width="16" height="20" fill="#3C3B6E"/>
+                <circle cx="4" cy="4" r="1.5" fill="white"/><circle cx="8" cy="4" r="1.5" fill="white"/><circle cx="12" cy="4" r="1.5" fill="white"/>
+                <circle cx="4" cy="8" r="1.5" fill="white"/><circle cx="8" cy="8" r="1.5" fill="white"/><circle cx="12" cy="8" r="1.5" fill="white"/>
+                <circle cx="4" cy="12" r="1.5" fill="white"/><circle cx="8" cy="12" r="1.5" fill="white"/><circle cx="12" cy="12" r="1.5" fill="white"/>
+                <circle cx="4" cy="16" r="1.5" fill="white"/><circle cx="8" cy="16" r="1.5" fill="white"/><circle cx="12" cy="16" r="1.5" fill="white"/>
+              </g>
+            </svg>
+          </div>
+          <div class="pair-info">
+            <div class="pair-top"><span class="pair-name">EURUSD</span><span class="pair-pct">+7.28%</span></div>
+            <div class="pair-meta">2 ПОЗИЦИИ · 12 ДНЕЙ УДЕРЖАНИЯ</div>
+            <div class="pair-track"><div class="pair-fill delay" style="width:46%"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="hud-tags">
+        <span class="hud-tag hud-tag-solid">РИСК 1% НА ПОЗИЦИЮ</span>
+        <span class="hud-tag hud-tag-ghost">1 ЧАС / ДЕНЬ</span>
+      </div>
+    </div>
+    <div class="stats-card">
+      <div class="stats-row">
+        <div class="stat-item"><div class="stat-val">2–4</div><div class="stat-lbl">сделки / мес</div></div>
+        <div class="stat-sep"></div>
+        <div class="stat-item"><div class="stat-val">1:5</div><div class="stat-lbl">риск / прибыль</div></div>
+        <div class="stat-sep"></div>
+        <div class="stat-item"><div class="stat-val">до&nbsp;30</div><div class="stat-lbl">дней удержания</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+</div><!-- /wrap-hero --></div>
+
+<div class="wrap-orange"><!-- ══ ЭКРАН 2 ══ -->
+<div class="s-divider"><div class="s-divider-line"></div></div>
+<section class="s-text">
+  <div class="editorial-open">
+    <div class="eo-label">ЭТОТ УРОК · КОМУ И О ЧЁМ</div>
+    <p class="eo-lead">Этот урок будут изучать трейдеры с абсолютно разным бэкграундом: и новички, которые ещё не знакомы с базовыми инструментами, и опытные трейдеры, которые переработали сотни материалов — от уровней и треугольников до Smart money и TPO.</p>
+    <p class="body-text">В такой ситуации сложно дать универсальный пошаговый алгоритм работы с графиком, так как каждый будет интерпретировать его, опираясь на собственное восприятие. Поэтому я начну этот урок не с объяснения концепции, а с анализа проблем, с которыми сталкивается большинство трейдеров — вне зависимости от того, какую систему они торгуют.</p>
+  </div>
+
+  <h2 class="s-heading">ЧЕЛОВЕЧЕСКАЯ ПРИРОДА СТРЕМИТСЯ ВСЁ УПРОСТИТЬ И СИСТЕМАТИЗИРОВАТЬ</h2>
+
+  <p class="body-text">В трейдинге это приводит к поиску простых шаблонов. Если открыть YouTube и посмотреть самые популярные видео по теме, то это будут <strong>сетапы и модели</strong>. Чем проще сетап и выше заявленный автором winrate, тем больше просмотров.</p>
+  <div class="yt-block">
+    <div class="yt-block-label"><span class="yt-icon">▶</span>YOUTUBE · ТОП ЗАПРОСЫ ПО ТРЕЙДИНГУ</div>
+    <div class="yt-grid">
+      <div class="yt-img"><img src="../yt1.png" alt="9:30 AM Everyday" /></div>
+      <div class="yt-img"><img src="../yt2.png" alt="82% Win Rate" /></div>
+      <div class="yt-img"><img src="../yt3.png" alt="Every 1H Candle" /></div>
+    </div>
+  </div>
+
+  <p class="body-text">Кажется, что вот оно, решение: разбери модель, дождись её на графике и зарабатывай деньги. Но правда в том, что именно такой подход убивает результативность большинства новичков.</p>
+
+</section>
+
+<!-- ══ ЭКРАН 3 ══ -->
+<div class="s-divider"><div class="s-divider-line"></div></div>
+<section class="s-two">
+  <div class="s-left">
+    <div class="s-label">ПАТТЕРНЫ · ПОЧЕМУ НЕ РАБОТАЮТ</div>
+    <h2 class="s-heading">ДАВАЙТЕ ИЗУЧИМ<br>СТАТИСТИКУ<br>ПРОП-ФИРМ</h2>
+
+    <p class="body-text">Стратегии, построенные только на паттернах и локальных переменных, не делают трейдера прибыльным. Они могут дать случайный успех, разовую удачу, но никогда не превращаются в систему, которая работает на дистанции. В итоге трейдер застревает в замкнутом круге: сначала — эйфория от «нового сетапа», потом — череда убытков, растущая неуверенность, стресс и хаотичные попытки «догнать рынок с новой системой».</p>
+
+    <div class="s-pq">
+      <p>Проблема паттернов не в том, что они не работают, а в том, что они не дают достаточной информации для объективного взгляда на график.</p>
+    </div>
+
+    <p class="body-text">Трейдер концентрируется на локальных моделях входа вместо того, чтобы определять направление рынка и фундаментальные факторы текущего движения цены. Это ведёт к убыткам или торговле в ноль. И дело не в отсутствии компетентности — у трейдеров просто недостаточно информации для принятия торговых решений.</p>
+  </div>
+
+  <div class="s-right">
+    <div class="s-ict">
+      <div class="s-ict-label">МОЙ ОПЫТ · ICT ПАТТЕРНЫ</div>
+      <div class="s-ict-img">
+        <img src="../ict.png" alt="ICT Silver Bullet" />
+      </div>
+      <p class="s-ict-text">Я сама проходила этот этап — торговала паттерны от ICT. Его модели на 5m даже показывали прибыльность на бэктестах и давали переменный успех в реальном рынке. Но системной торговли это не дало, напротив — лишь усилило неуверенность и создало психологические барьеры, которые пришлось прорабатывать дальше.</p>
+    </div>
+
+    <div class="travel-card">
+      <div class="travel-card-label">АНАЛОГИЯ</div>
+      <p class="travel-card-text">Представьте, что вы путешествуете в новой стране, но у вас нет карты и понимания, куда вы хотите приехать. Зато есть заверение от местного, что если на каждом втором перекрёстке ровно в 9:00 поворачивать налево, то через месяц вы точно приедете в какое-то очень красивое место.</p>
+      <p class="travel-card-text" style="margin-top:12px">Именно так звучат модели по типу:</p>
+      <div class="travel-inner-quote">«Каждый день на открытии Лондонской сессии только с 10:00 до 11:00 по МСК нужно дождаться появления имбаланса на 5m и от него открыть позицию по направлению»</div>
+      <p class="travel-card-text">Может ли это работать? По теории вероятности — да, но будете ли вы чувствовать уверенность в таких сделках?</p>
+      <p class="travel-card-footer">По теории вероятности и на ставках можно зарабатывать.</p>
+    </div>
+  </div>
+</section>
+
+</div><!-- ══ ЭКРАН 4 ══ -->
+<div class="s-divider"><div class="s-divider-line"></div></div>
+<section class="s4-dark">
+  <div class="s4-noise"></div>
+  <div class="s4-inner">
+
+    <h2 class="s-heading">И ПРОБЛЕМА НЕ ТОЛЬКО<br>В ЧРЕЗМЕРНОМ УПРОЩЕНИИ…</h2>
+
+    <p class="body-text">Обычно после этапа торговли простых паттернов трейдер приходит, наоборот, к чрезмерному усложнению своей системы.</p>
+
+    <div class="s4-analogy">
+      <p>Это когда другой местный подсказал, что если всегда поворачивать только налево — вы будете ездить кругами. Поэтому лучше на каждом третьем перекрёстке добавить поворот направо, но только с 16:00 до 18:00. А если встретите на пути синюю машину, то на сегодня лучше остановиться.</p>
+    </div>
+
+    <div class="s4-chaos">
+      <div class="s4-chaos-label">СИСТЕМА ТРЕЙДЕРА</div>
+      <div class="s4-rules-grid">
+        <div class="s4-rule">RSI выше 70 → разворот</div>
+        <div class="s4-rule">MACD пересечение + EMA 200</div>
+        <div class="s4-rule">Паттерн «голова и плечи»</div>
+        <div class="s4-rule">Стохастик < 20 + ордер-блок</div>
+        <div class="s4-rule">Боллинджер + имбаланс 5m</div>
+        <div class="s4-rule">Фрактал + FVG + rejection</div>
+      </div>
+    </div>
+
+    <p class="body-text" style="margin-top:24px">Правил становится так много, что следовать им невозможно, и решения снова принимаются интуитивно. Это ведёт либо к импульсивному овертрейдингу, либо, наоборот, к страху даже открыть позицию.</p>
+
+    <p class="body-text" style="margin-bottom:36px">Из абсурдного примера с путешествием понятно, что рабочая торговая система — это не набор <strong>случайных</strong> правил, а карта. Только наличие карты и заранее построенный маршрут помогут трейдеру добраться из пункта А в пункт Б самым эффективным способом.</p>
+
+    <div class="s4-conclusion">
+      <div class="s4-conclusion-inner">
+        <div class="s4-conclusion-tag">ВЫВОД · РЕШЕНИЕ</div>
+        <div class="s4-conclusion-text">РАБОЧАЯ СИСТЕМА —<br>ЭТО КАРТА, А НЕ НАБОР<br>СЛУЧАЙНЫХ ПРАВИЛ</div>
+        <div class="s4-map">
+          <div class="s4-map-item">
+            <div class="s4-map-n">01</div>
+            <div class="s4-map-t">Нарратив и направление рынка</div>
+          </div>
+          <div class="s4-map-item">
+            <div class="s4-map-n">02</div>
+            <div class="s4-map-t">Чёткий алгоритм анализа</div>
+          </div>
+          <div class="s4-map-item">
+            <div class="s4-map-n">03</div>
+            <div class="s4-map-t">Минимум инструментов</div>
+          </div>
+        </div>
+        <p class="s4-conclusion-next">После прочтения этого урока у вас появится такая карта и возможность получить <em>полный набор инструментов</em> для её реализации. Но сначала разберёмся ещё с одним вопросом →</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="wrap-blue"><!-- ══ ЭКРАН 5 ══ -->
+<div class="s-divider"><div class="s-divider-line"></div></div>
+<section class="s-text">
+
+  <h2 class="s-heading">ПРИБЫЛЬНАЯ ТОРГОВЛЯ<br>ВНУТРИ ДНЯ —<br>МИФ ИЛИ РЕАЛЬНОСТЬ?</h2>
+
+  <p class="body-text">Большинство новичков начинают именно с intraday-торговли. Ежедневное участие в рынке формирует иллюзию продуктивности. В классических профессиях действует правило: чем больше работаешь — тем выше результат. И это мышление переносится в трейдинг. Отсюда и появляется ошибочное убеждение, что прибыль возможна только при постоянных сделках.</p>
+
+  <p class="body-text">На практике же всё иначе:</p>
+
+  <div class="s5-formula">
+    <div class="s5-formula-main">ЧАСТОТА СДЕЛОК ≠ ПРИБЫЛЬНОСТЬ</div>
+    <div class="s5-formula-sub">Чем меньше открывается позиций и чем выше их качество — тем больше результат. Частая торговля, наоборот, ведёт к сделкам с низкой вероятностью успеха.</div>
+  </div>
+
+</section>
+
+<!-- ══ ЭКРАН 6 ══ -->
+<div class="s-divider"><div class="s-divider-line"></div></div>
+<section class="s-text">
+  <div class="s-label">ЧАСТОТА СДЕЛОК · СТАТИСТИКА</div>
+  <h2 class="s-heading">КАК ЧАСТО НУЖНО<br>БЫТЬ В РЫНКЕ,<br>ЧТОБЫ ЗАРАБАТЫВАТЬ?</h2>
+
+  <p class="body-text">Если взглянуть на статистику проп-фирм, средняя доходность стабильно прибыльного трейдера — 40–80% в год. Это означает, что для частного трейдера реальная цель прибыльного месяца — всего 3–8% при торговле аккаунтами до 1 млн $.</p>
+
+  <div class="s6-math">
+    <div class="s6-math-grid">
+      <div class="s6-math-item">
+        <div class="s6-math-val">40–80<span>%</span></div>
+        <div class="s6-math-lbl">доходность / год</div>
+      </div>
+      <div class="s6-math-arrow">→</div>
+      <div class="s6-math-item s6-math-accent">
+        <div class="s6-math-val">3–8<span>%</span></div>
+        <div class="s6-math-lbl">цель / месяц</div>
+      </div>
+      <div class="s6-math-arrow">→</div>
+      <div class="s6-math-item">
+        <div class="s6-math-val">2–4</div>
+        <div class="s6-math-lbl">сделки / 1% риска</div>
+      </div>
+    </div>
+  </div>
+
+  <p class="body-text">И здесь важно понять: чтобы заработать эти проценты, достаточно всего 2–4 сделок в месяц при риске 1% и соотношении риск/прибыль — 1:2.</p>
+
+  <p class="body-text">Зачем тогда находиться в рынке ежедневно, если можно открывать всего несколько сделок, поддерживать высокий уровень качества и при этом сохранять ментальный капитал?</p>
+
+  <div class="s6-personal">
+    <div class="s6-personal-label">МОЙ ОПЫТ</div>
+    <p>Свои первые полгода активной торговли я даже не допускала мысли, что могу не открывать позиции ежедневно. Примитивная логика твердила, что чем больше позиций, тем выше результат. Каждое утро, открывая графики, мне важно было найти подходящую ситуацию и обязательно её отработать.</p>
+    <p>Intraday-торговля при наличии чёткой системы дала мне первый результат, но вместе с тем — постоянное ощущение неэффективности. Череда прибыльных дней сменялась чередой убытков, и на дистанции я выходила в среднестатистический плюс. 15 сделок в месяц — это столько же торговых идей и принятых решений, большое количество инструментов, стресса и ежедневная аналитика для поиска подходящих ситуаций.</p>
+  </div>
+
+  <p class="body-text">Такая торговля отнимает много времени и дестабилизирует ментально. Выше риск ошибок и эмоциональных решений, выше вероятность попадания в лузстрик и потери депозита или аккаунта.</p>
+
+  <div class="s6-lq">
+    <div class="s6-lq-bar"></div>
+    <div class="s6-lq-body">
+      <p class="s6-lq-text">«Хорошие трейдеры — это те, кто могут большую часть месяца удерживать свои позиции и участвовать в той маленькой горстке сделок, которые проливаются денежным дождём. Настоящее умение состоит в том, чтобы не терять деньги!»</p>
+      <div class="s6-lq-author">
+        <div class="s6-lq-av"><img src="../linda.png" alt="Линда Рашке" /></div>
+        <div>
+          <div class="s6-lq-name">Линда Рашке</div>
+          <div class="s6-lq-title">Американский финансист, трейдер</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ЭКРАН 7 ══ -->
+<div class="wrap-blue">
+<div class="s-divider"><div class="s-divider-line"></div></div>
+<section class="s7-wrap">
+  <div class="s7-bg-glow"></div>
+  <div class="s7-inner">
+
+    <div class="s-label">СРАВНЕНИЕ ПОДХОДОВ</div>
+    <h2 class="s-heading">INTRADAY<br>VS SWING</h2>
+
+    <p class="body-text">Intraday-торговля ощущалась как ежедневная охота, от которой зависело состояние на весь день. А завтра — всё сначала…</p>
+    <p class="body-text">Я стремлюсь к эффективности во всём, что касается денег и ментального капитала. Я не люблю имитацию бурной деятельности и стараюсь избегать бесполезных действий. И в какой-то момент я поняла, что из моих 15 позиций 12 — бесполезная трата времени и ресурса, даже если формально бо́льшая часть из них приносила прибыль.</p>
+    <p class="body-text">И если бы я оставила только 3 позиции и удерживала их по несколько недель, вместо того чтобы закрывать внутри дня, мой месячный результат был бы значительно выше.</p>
+
+    <div class="s7-compare-label">СРАВНИТЕ РАЗНИЦУ ПОДХОДОВ <span class="s7-arrow">→</span></div>
+
+    <div class="s7-table-wrap"><div class="s7-table">
+      <div class="s7-thead">
+        <div class="s7-th s7-th-crit"></div>
+        <div class="s7-th s7-th-bad">INTRADAY<br><span>торговля внутри дня</span></div>
+        <div class="s7-th s7-th-good">SWING<br><span>среднесрочная торговля</span></div>
+      </div>
+      <div class="s7-row">
+        <div class="s7-crit">Частота сделок</div>
+        <div class="s7-bad">10–20+ в месяц</div>
+        <div class="s7-good">2–5 в месяц</div>
+      </div>
+      <div class="s7-row">
+        <div class="s7-crit">Время у графиков</div>
+        <div class="s7-bad">Ежедневно, по несколько часов</div>
+        <div class="s7-good">Раз в несколько дней</div>
+      </div>
+      <div class="s7-row">
+        <div class="s7-crit">Качество сделок</div>
+        <div class="s7-bad">Снижается из-за частоты и давления</div>
+        <div class="s7-good">Выше за счёт отбора и ожидания</div>
+      </div>
+      <div class="s7-row">
+        <div class="s7-crit">Эмоциональная нагрузка</div>
+        <div class="s7-bad">Высокая: стресс, риск лузстриков</div>
+        <div class="s7-good">Низкая: меньше решений и эмоциональных качелей</div>
+      </div>
+      <div class="s7-row">
+        <div class="s7-crit">Риск ошибок</div>
+        <div class="s7-bad">Повышенный: спешка, эмоции, желание «отыграться»</div>
+        <div class="s7-good">Ниже: больше времени на анализ</div>
+      </div>
+      <div class="s7-row">
+        <div class="s7-crit">Вероятность слива</div>
+        <div class="s7-bad">Выше: частые сделки + эмоциональные ошибки</div>
+        <div class="s7-good">Ниже: контроль рисков и реже входы</div>
+      </div>
+      <div class="s7-row">
+        <div class="s7-crit">Прибыльность</div>
+        <div class="s7-bad">Средняя, съедается убытками</div>
+        <div class="s7-good">Потенциально выше за счёт удержания тренда</div>
+      </div>
+      <div class="s7-row">
+        <div class="s7-crit">Эффективность</div>
+        <div class="s7-bad">Много действий → мало результата</div>
+        <div class="s7-good">Фокус на главных движениях рынка</div>
+      </div>
+    </div></div>
+
+    <div class="s7-conclusion">
+      <div class="s7-conc-text"><strong>Торговая стратегия swing — это основа моей методологии.</strong> Ниже я расскажу, как получить полный разбор методологии и инструментов, которые я использую.</div>
+    </div>
+
+  </div>
+</section>
+
+</div></div><!-- ══ КЕЙС — ОБЁРТКА НАЧАЛО ══ -->
+<div class="case-wrap">
+<div class="case-card">
+  <div class="case-wrap-header">
+    <div class="case-wrap-label">КЕЙС · РЕАЛЬНЫЙ ПРИМЕР</div>
+    <div class="case-wrap-title">ИЮЛЬ 2025</div>
+  </div>
+
+<!-- ══ ЭКРАН 8: КЕЙС — ВСТУПЛЕНИЕ ══ -->
+<div class="s-divider" style="max-width:1120px"><div class="s-divider-line" style="background:linear-gradient(90deg,transparent,rgba(255,255,255,0.06),transparent)"></div></div>
+<section class="s-text" style="max-width:760px">
+  <div class="s-label">SWING · МЕТОДОЛОГИЯ</div>
+  <h2 class="s-heading">ПРИМЕР ОТРАБОТКИ<br>SWING-ПОЗИЦИЙ<br>ЗА ИЮЛЬ 2025</h2>
+
+  <div class="case-callout">
+    <div class="case-callout-bar"></div>
+    <p>При swing-торговле мы фокусируемся на основном движении цены из точки А в точку B, игнорируя колебания на низких таймфреймах. Позиция удерживается от 2 до 30 дней. Такой подход позволяет не испытывать эмоциональных перегрузок и избегать убытков из-за незначительных коррекций.</p>
+  </div>
+
+  <p class="body-text">Логика доставки цены на недельном и дневном графике гораздо последовательнее, чем на часе, или, тем более, на 5m. Думаю, вы сами замечали такие закономерности: цена на 1W движется понятно, реагируя на ключевые неэффективности и уровни ликвидности, тогда как на низком таймфрейме ценообразование часто хаотично.</p>
+
+  <p class="body-text">Отсюда — вероятность отработки swing-позиций выше. Это означает более высокий winrate и защиту от убытков, а именно это и должно быть целью трейдера.</p>
+</section>
+
+<!-- ══ ЭКРАН 9: КЕЙС — GBPUSD ══ -->
+<div class="s-divider" style="max-width:1120px"><div class="s-divider-line" style="background:linear-gradient(90deg,transparent,rgba(255,255,255,0.06),transparent)"></div></div>
+<section class="s-text" style="max-width:760px">
+  <div class="s-label">GBPUSD · 3 ПОЗИЦИИ</div>
+  <h2 class="s-heading">РАЗБЕРЁМ ПРИМЕР<br>НА ПАРЕ GBPUSD<br>В ИЮЛЕ 2025</h2>
+
+  <p class="body-text">В начале месяца была сформирована идея и нарратив с помощью инструментов торговой системы — гипотеза о том, откуда и куда может пойти цена.</p>
+
+  <div class="case-chart"><img src="../gbp1.png" alt="GBPUSD · Нарратив" /></div>
+
+  <p class="body-text">В течение месяца, по мере появления подтверждений этой гипотезы, было открыто 3 позиции по направлению. Одновременный риск не превышал 1% — как только открывалась новая позиция, предыдущая переносилась в безубыток.</p>
+
+  <div class="case-charts-row">
+    <div class="case-chart"><img src="../gbp2.png" alt="GBPUSD · Позиция 1" /></div>
+    <div class="case-chart"><img src="../gbp3.png" alt="GBPUSD · Позиция 2" /></div>
+    <div class="case-chart"><img src="../gbp4.png" alt="GBPUSD · Позиция 3" /></div>
+  </div>
+
+  <div class="case-result">
+    <div class="coin-pair">
+      <div class="coin-glow-b"></div><div class="coin-glow-r"></div>
+      <svg width="32" height="32" viewBox="0 0 38 38" style="position:absolute;top:5px;left:0;z-index:2" xmlns="http://www.w3.org/2000/svg">
+        <defs><mask id="cr1"><circle cx="19" cy="19" r="18" fill="white"/></mask></defs>
+        <circle cx="19" cy="19" r="18" fill="#012169"/>
+        <g mask="url(#cr1)">
+          <line x1="0" y1="0" x2="38" y2="38" stroke="white" stroke-width="6"/><line x1="38" y1="0" x2="0" y2="38" stroke="white" stroke-width="6"/>
+          <line x1="0" y1="0" x2="38" y2="38" stroke="#C8102E" stroke-width="3"/><line x1="38" y1="0" x2="0" y2="38" stroke="#C8102E" stroke-width="3"/>
+          <rect x="16" y="0" width="6" height="38" fill="white"/><rect x="0" y="16" width="38" height="6" fill="white"/>
+          <rect x="17.5" y="0" width="3" height="38" fill="#C8102E"/><rect x="0" y="17.5" width="38" height="3" fill="#C8102E"/>
+        </g>
+      </svg>
+      <svg width="32" height="32" viewBox="0 0 38 38" style="position:absolute;top:0;left:18px;z-index:3" xmlns="http://www.w3.org/2000/svg">
+        <defs><mask id="cr2"><circle cx="19" cy="19" r="18" fill="white"/></mask></defs>
+        <g mask="url(#cr2)">
+          <rect x="0" y="0" width="38" height="38" fill="#B22234"/>
+          <rect x="0" y="3" width="38" height="4" fill="white"/><rect x="0" y="10" width="38" height="4" fill="white"/>
+          <rect x="0" y="17" width="38" height="4" fill="white"/><rect x="0" y="24" width="38" height="4" fill="white"/>
+          <rect x="0" y="31" width="38" height="4" fill="white"/>
+          <rect x="0" y="0" width="16" height="20" fill="#3C3B6E"/>
+          <circle cx="4" cy="4" r="1.5" fill="white"/><circle cx="8" cy="4" r="1.5" fill="white"/><circle cx="12" cy="4" r="1.5" fill="white"/>
+          <circle cx="4" cy="8" r="1.5" fill="white"/><circle cx="8" cy="8" r="1.5" fill="white"/><circle cx="12" cy="8" r="1.5" fill="white"/>
+          <circle cx="4" cy="12" r="1.5" fill="white"/><circle cx="8" cy="12" r="1.5" fill="white"/><circle cx="12" cy="12" r="1.5" fill="white"/>
+          <circle cx="4" cy="16" r="1.5" fill="white"/><circle cx="8" cy="16" r="1.5" fill="white"/><circle cx="12" cy="16" r="1.5" fill="white"/>
+        </g>
+      </svg>
+    </div>
+    <div class="case-result-info"><div class="case-result-val">+8.41%</div><div class="case-result-lbl">Общая прибыль с одной торговой идеи · GBPUSD</div></div>
+  </div>
+</section>
+
+<!-- ══ ЭКРАН 10: КЕЙС — EURUSD + ИТОГ ══ -->
+<div class="s-divider" style="max-width:1120px"><div class="s-divider-line" style="background:linear-gradient(90deg,transparent,rgba(255,255,255,0.06),transparent)"></div></div>
+<section class="s-text" style="max-width:760px">
+  <div class="s-label">EURUSD · 2 ПОЗИЦИИ</div>
+  <h2 class="s-heading">ТА ЖЕ ИДЕЯ<br>НА ПАРЕ EURUSD</h2>
+
+  <p class="body-text">Та же идея была отработана и на паре EURUSD, что дало ещё <strong>+7,28% с двух позиций.</strong></p>
+
+  <div class="case-chart"><img src="../eur1.png" alt="EURUSD · Результат" /></div>
+
+  <p class="body-text">Конечно, не стоит ожидать, что убытков не будет совсем, а рынок будет каждый месяц давать подобные возможности. Такой торговой стратегии не существует в принципе.</p>
+  <p class="body-text">Если же ваша цель — устойчивая торговля, стабильная прибыль и эффективное управление временем и состоянием, то swing-стратегия — самый логичный выбор.</p>
+
+  <div class="case-result">
+    <div class="coin-pair">
+      <div class="coin-glow-b" style="background:transparent;box-shadow:none;filter:none"></div><div class="coin-glow-r"></div>
+      <svg width="32" height="32" viewBox="0 0 38 38" style="position:absolute;top:5px;left:0;z-index:2" xmlns="http://www.w3.org/2000/svg">
+        <defs><mask id="cr3"><circle cx="19" cy="19" r="18" fill="white"/></mask></defs>
+        <g mask="url(#cr3)">
+          <rect x="0" y="0" width="38" height="38" fill="#003399"/>
+          <circle cx="19" cy="8" r="2" fill="#FFCC00"/><circle cx="25.5" cy="10.5" r="2" fill="#FFCC00"/>
+          <circle cx="30" cy="16" r="2" fill="#FFCC00"/><circle cx="30" cy="22" r="2" fill="#FFCC00"/>
+          <circle cx="25.5" cy="27.5" r="2" fill="#FFCC00"/><circle cx="19" cy="30" r="2" fill="#FFCC00"/>
+          <circle cx="12.5" cy="27.5" r="2" fill="#FFCC00"/><circle cx="8" cy="22" r="2" fill="#FFCC00"/>
+          <circle cx="8" cy="16" r="2" fill="#FFCC00"/><circle cx="12.5" cy="10.5" r="2" fill="#FFCC00"/>
+        </g>
+      </svg>
+      <svg width="32" height="32" viewBox="0 0 38 38" style="position:absolute;top:0;left:18px;z-index:3" xmlns="http://www.w3.org/2000/svg">
+        <defs><mask id="cr4"><circle cx="19" cy="19" r="18" fill="white"/></mask></defs>
+        <g mask="url(#cr4)">
+          <rect x="0" y="0" width="38" height="38" fill="#B22234"/>
+          <rect x="0" y="3" width="38" height="4" fill="white"/><rect x="0" y="10" width="38" height="4" fill="white"/>
+          <rect x="0" y="17" width="38" height="4" fill="white"/><rect x="0" y="24" width="38" height="4" fill="white"/>
+          <rect x="0" y="31" width="38" height="4" fill="white"/>
+          <rect x="0" y="0" width="16" height="20" fill="#3C3B6E"/>
+          <circle cx="4" cy="4" r="1.5" fill="white"/><circle cx="8" cy="4" r="1.5" fill="white"/><circle cx="12" cy="4" r="1.5" fill="white"/>
+          <circle cx="4" cy="8" r="1.5" fill="white"/><circle cx="8" cy="8" r="1.5" fill="white"/><circle cx="12" cy="8" r="1.5" fill="white"/>
+          <circle cx="4" cy="12" r="1.5" fill="white"/><circle cx="8" cy="12" r="1.5" fill="white"/><circle cx="12" cy="12" r="1.5" fill="white"/>
+          <circle cx="4" cy="16" r="1.5" fill="white"/><circle cx="8" cy="16" r="1.5" fill="white"/><circle cx="12" cy="16" r="1.5" fill="white"/>
+        </g>
+      </svg>
+    </div>
+    <div class="case-result-info"><div class="case-result-val">+7.28%</div><div class="case-result-lbl">Общая прибыль · EURUSD · 2 позиции</div></div>
+  </div>
+
+  <div class="case-total">
+    <div class="case-total-row">
+      <div class="case-total-item">
+        <div class="case-total-val">+15.7%</div>
+        <div class="case-total-lbl">итого за месяц</div>
+      </div>
+      <div class="case-total-sep"></div>
+      <div class="case-total-item">
+        <div class="case-total-val">5</div>
+        <div class="case-total-lbl">позиций</div>
+      </div>
+      <div class="case-total-sep"></div>
+      <div class="case-total-item">
+        <div class="case-total-val">1ч</div>
+        <div class="case-total-lbl">в день</div>
+      </div>
+    </div>
+    <p class="case-total-text"><strong>В сумме одна торговая идея на двух инструментах принесла 15,7% прибыли за месяц.</strong> И это всего 5 позиций, которые удерживались без постоянного сидения у графиков. На анализ и ведение уходило не больше 1 часа в день — без выматывающего наблюдения, сомнений и лишних убытков.</p>
+    <p class="case-total-text">Этот кейс — не разовая удача, а иллюстрация алгоритмичного метода, когда соединяются одна торговая идея, несколько позиций и грамотный риск-менеджмент.</p>
+  </div>
+</section>
+
+</div>
+</div>
+
+<div class="wrap-blue"><!-- ══ ПЕРЕХОД К ПРИНЦИПАМ ══ -->
+<section class="prin-transition">
+  <div class="prin-transition-inner">
+    <div class="prin-divider"><div class="prin-divider-line"></div><span>ДАЛЕЕ</span><div class="prin-divider-line"></div></div>
+    <div class="s-label" style="justify-content:center;margin-bottom:16px">МЕТОДОЛОГИЯ · СИСТЕМА</div>
+    <h2 class="s-heading" style="text-align:center;margin-bottom:40px">ОСНОВНЫЕ ПРИНЦИПЫ<br>ТОРГОВОЙ СТРАТЕГИИ SWING</h2>
+    <div class="prin-pills">
+      <div class="prin-pill">
+        <span class="prin-pill-n">01</span>
+        <span class="prin-pill-t">Нарратив</span>
+      </div>
+      <div class="prin-pill-arrow">→</div>
+      <div class="prin-pill">
+        <span class="prin-pill-n">02</span>
+        <span class="prin-pill-t">Инструменты</span>
+      </div>
+      <div class="prin-pill-arrow">→</div>
+      <div class="prin-pill">
+        <span class="prin-pill-n">03</span>
+        <span class="prin-pill-t">Stop-Loss</span>
+      </div>
+      <div class="prin-pill-arrow">→</div>
+      <div class="prin-pill prin-pill-accent">
+        <span class="prin-pill-n">04</span>
+        <span class="prin-pill-t">Position Adding</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ПРИНЦИП 01: НАРРАТИВ ══ -->
+<div class="s-divider"><div class="s-divider-line"></div></div>
+<section class="s-two">
+  <div class="s-left">
+    <div class="s-label">ПРИНЦИП 01 · НАРРАТИВ</div>
+    <h2 class="s-heading">ОПРЕДЕЛЕНИЕ<br>НАРРАТИВА —<br>ОСНОВА<br>ПРИБЫЛЬНОСТИ</h2>
+
+    <p class="body-text">Как мы уже обсуждали, главная ошибка трейдеров — фокус на локальных моделях входа, вместо определения нарратива.</p>
+
+    <p class="body-text">Сочетая эти инструменты, вы научитесь определять, где на графике может находиться точка А (старт движения) и точка Б (цель). Именно эта гипотеза и становится рабочим нарративом, а то, как именно вы откроете позицию и где, имеет второстепенное значение.</p>
+  </div>
+
+  <div class="s-right">
+    <div class="narr-vis">
+      <div class="narr-label">НАРРАТИВ · ДВИЖЕНИЕ ЦЕНЫ</div>
+      <div class="narr-chart">
+        <svg viewBox="0 0 320 210" xmlns="http://www.w3.org/2000/svg" class="narr-svg">
+          <defs>
+            <linearGradient id="narr-grad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1D48E5" stop-opacity="0.12"/>
+              <stop offset="100%" stop-color="#1D48E5" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <line x1="20" y1="50" x2="310" y2="50" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+          <line x1="20" y1="110" x2="310" y2="110" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+          <line x1="20" y1="165" x2="310" y2="165" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+          <path d="M 60,172 L 95,155 L 130,142 L 165,125 L 200,105 L 235,82 L 270,55 L 270,210 L 60,210 Z"
+            fill="url(#narr-grad)"/>
+          <polyline class="narr-path"
+            points="60,172 95,155 130,142 165,125 200,105 235,82 270,55"
+            fill="none" stroke="#1D48E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <line class="narr-arrow-line" x1="60" y1="172" x2="270" y2="55"
+            stroke="rgba(255,255,255,0.1)" stroke-width="1" stroke-dasharray="5,4"/>
+          <line x1="60" y1="178" x2="60" y2="161" stroke="#4a7ff5" stroke-width="1.2"/>
+          <rect x="56.5" y="164" width="7" height="10" rx="0.5" fill="#4a7ff5"/>
+          <line x1="95" y1="161" x2="95" y2="144" stroke="#8a9099" stroke-width="1.2"/>
+          <rect x="91.5" y="148" width="7" height="9" rx="0.5" fill="none" stroke="#8a9099" stroke-width="1"/>
+          <line x1="130" y1="148" x2="130" y2="131" stroke="#4a7ff5" stroke-width="1.2"/>
+          <rect x="126.5" y="134" width="7" height="10" rx="0.5" fill="#4a7ff5"/>
+          <line x1="165" y1="131" x2="165" y2="114" stroke="#4a7ff5" stroke-width="1.2"/>
+          <rect x="161.5" y="117" width="7" height="10" rx="0.5" fill="#4a7ff5"/>
+          <line x1="200" y1="111" x2="200" y2="94" stroke="#8a9099" stroke-width="1.2"/>
+          <rect x="196.5" y="98" width="7" height="9" rx="0.5" fill="none" stroke="#8a9099" stroke-width="1"/>
+          <line x1="235" y1="88" x2="235" y2="71" stroke="#4a7ff5" stroke-width="1.2"/>
+          <rect x="231.5" y="74" width="7" height="10" rx="0.5" fill="#4a7ff5"/>
+          <line x1="270" y1="61" x2="270" y2="44" stroke="#4a7ff5" stroke-width="1.2"/>
+          <rect x="266.5" y="47" width="7" height="10" rx="0.5" fill="#4a7ff5"/>
+          <g class="narr-point-a">
+            <circle cx="60" cy="172" r="5" fill="rgba(194,90,28,0.2)" stroke="#C25A1C" stroke-width="1.5"/>
+            <circle cx="60" cy="172" r="2.5" fill="#C25A1C"/>
+            <rect x="14" y="186" width="28" height="16" rx="6" fill="#C25A1C"/>
+            <text x="28" y="198" text-anchor="middle" font-family="IBM Plex Mono" font-size="8.5" font-weight="500" fill="white">A</text>
+            <line x1="42" y1="192" x2="58" y2="176" stroke="#C25A1C" stroke-width="1" opacity="0.5"/>
+          </g>
+          <g class="narr-point-b">
+            <circle cx="270" cy="55" r="5" fill="rgba(29,72,229,0.2)" stroke="#1D48E5" stroke-width="1.5"/>
+            <circle cx="270" cy="55" r="2.5" fill="#1D48E5"/>
+            <rect x="282" y="22" width="28" height="16" rx="6" fill="#1D48E5"/>
+            <text x="296" y="34" text-anchor="middle" font-family="IBM Plex Mono" font-size="8.5" font-weight="500" fill="white">Б</text>
+            <line x1="277" y1="49" x2="285" y2="36" stroke="#1D48E5" stroke-width="1" opacity="0.5"/>
+          </g>
+        </svg>
+      </div>
+      <div class="narr-footer">
+        <div class="narr-foot-item"><span class="narr-dot narr-dot-orange"></span>Точка А — старт движения</div>
+        <div class="narr-foot-item"><span class="narr-dot narr-dot-blue"></span>Точка Б — цель</div>
+      </div>
+    </div>
+    <div class="s-pq" style="margin-top:32px">
+      <p>Нарратив — это гипотеза о движении цены из точки А в точку Б. Задача трейдера — построить этот сценарий, опираясь не на догадки, а на инструменты и алгоритм анализа.</p>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ══ ПРИНЦИП 02: ИНСТРУМЕНТЫ ══ -->
+<div class="s-divider"><div class="s-divider-line"></div></div>
+<section class="s-text">
+  <div class="s-label">ПРИНЦИП 02 · ИНСТРУМЕНТЫ</div>
+  <h2 class="s-heading">ПОНЯТНЫЕ<br>ИНСТРУМЕНТЫ<br>И ЛОГИКА<br>СИСТЕМЫ</h2>
+
+  <p class="body-text">Чрезмерное количество инструментов перегружает стратегию и создаёт много переменных, из-за которых тяжело определить нарратив. Возникают сомнения: «Вроде лонг, а может, и шорт: здесь имбаланс, тут ордер-блок, там rejection, а здесь был рейд фрактала». Нет чёткого алгоритма для анализа графика и принятия торговых решений.</p>
+
+  <p class="body-text">Чем меньше инструментов и переменных, тем проще их применять. Особенно, если они выстроены в понятный алгоритм.</p>
+
+  <p class="body-text">В этом уроке я не буду подробно разбирать ценообразование и анализ графика, но прикреплю памятку своей методологии — какие именно инструменты и для каких целей я использую.</p>
+
+  <div class="tools-label"><span class="tools-label-icon">▶</span>ИНСТРУМЕНТЫ И ЛОГИКА</div>
+
+  <div class="tools-grid">
+    <div class="tool-card">
+      <div class="tool-card-left">
+        <div class="tool-name">FVG</div>
+        <div class="tool-tags">
+          <span class="tool-tag">POI</span><span class="tool-tag">VC</span><span class="tool-tag">Trigger</span>
+          <span class="tool-tag">Entry</span><span class="tool-tag">Target</span>
+        </div>
+      </div>
+      <div class="tool-card-right">
+        <img src="../fvg.png" class="tool-img" alt="FVG" />
+      </div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-card-left">
+        <div class="tool-name">iFVG</div>
+        <div class="tool-tags">
+          <span class="tool-tag">POI</span>
+        </div>
+      </div>
+      <div class="tool-card-right">
+        <img src="../ifvg.png" class="tool-img" alt="iFVG" />
+      </div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-card-left">
+        <div class="tool-name">SNR</div>
+        <div class="tool-tags">
+          <span class="tool-tag">POI</span><span class="tool-tag">VC</span><span class="tool-tag">Entry</span>
+        </div>
+      </div>
+      <div class="tool-card-right">
+        <img src="../snr.png" class="tool-img" alt="SNR" />
+      </div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-card-left">
+        <div class="tool-name">RB</div>
+        <div class="tool-tags">
+          <span class="tool-tag">POI</span><span class="tool-tag">VC</span><span class="tool-tag">Entry (idm)</span>
+        </div>
+      </div>
+      <div class="tool-card-right">
+        <img src="../rb.png" class="tool-img" alt="RB" />
+      </div>
+    </div>
+    <div class="tool-card tool-card-wide">
+      <div class="tool-card-left">
+        <div class="tool-name">Fractal High / Low</div>
+        <div class="tool-tags">
+          <span class="tool-tag">POI</span><span class="tool-tag">Trigger</span>
+          <span class="tool-tag">Entry</span><span class="tool-tag">Target</span>
+        </div>
+      </div>
+      <div class="tool-card-right">
+        <img src="../fractal.png" class="tool-img" alt="Fractal High/Low" />
+      </div>
+    </div>
+
+  </div>
+</section>
+</div>
+
+</div><!-- ══ ПРИНЦИП 03: СТОП-ЛОСС ══ -->
+<div class="wrap-blue">
+<div class="s-divider"><div class="s-divider-line"></div></div>
+<section class="s-text">
+  <div class="s-label">ПРИНЦИП 03 · СТОП-ЛОСС</div>
+  <h2 class="s-heading">СТОП-ЛОСС<br>ЗА ПОЛНУЮ<br>ОТМЕНУ ИДЕИ</h2>
+  <div class="sl-row">
+    <div class="sl-text">
+      <p class="body-text">Прибыльность стратегии во многом обеспечивается защищённостью позиций. Сделка, открытая по системе, полностью исключает переснятия и убытки из-за хаотичного колебания цены.</p>
+      <p class="body-text">С правильно установленным стопом неважно, пойдёт ли цена по направлению сразу или образует несколько локальных максимумов или минимумов.</p>
+    </div>
+    <div class="sl-card">
+      <div class="s-ict-label">ИЛЛЮСТРАЦИЯ · СТОП ЗА ОТМЕНУ ИДЕИ</div>
+      <img src="../stoploss.png" alt="Stop-Loss за отмену идеи" />
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ══ ПРИНЦИП 04: ДОБОР ПОЗИЦИЙ ══ -->
+<div class="wrap-blue">
+<div class="s-divider"><div class="s-divider-line"></div></div>
+<section class="s-text">
+  <div class="s-label">ПРИНЦИП 04 · POSITION ADDING</div>
+  <h2 class="s-heading">ДОБОР ПОЗИЦИЙ<br>ПОСЛЕ ПОДТВЕРЖДЕНИЯ<br>НАРРАТИВА</h2>
+
+  <p class="body-text">Position Adding, или добор позиций, — ключевой инструмент и главная причина высокой прибыльности при сохранении риска в 1–2%. Основная монетизация торговой идеи наступает, когда нарратив подтверждается и цена уже движется в нашу сторону.</p>
+
+  <p class="body-text">В подходящих рыночных условиях, используя инструменты стратегии, мы открываем дополнительные позиции по направлению, а предыдущие переносим в безубыток. Такой подход позволяет минимизировать риск и одновременно максимизировать прибыль.</p>
+
+  <div class="pos-charts">
+    <div class="case-chart"><img src="../pos1.png" alt="Position Adding — первая позиция" /></div>
+    <div class="case-chart"><img src="../pos2.png" alt="Position Adding — добор" /></div>
+  </div>
+</section>
+</div>
+
+<!-- ══ ФИНАЛ ══ -->
+<div class="wrap-blue">
+<div class="s-divider"><div class="s-divider-line"></div></div>
+<section class="s2-finale">
+
+  <div class="s2f-statement">
+    <div class="s-label">ИТОГ · СИСТЕМНЫЙ ПОДХОД</div>
+    <h2 class="s-heading">РАЗБОР ТОРГОВОЙ<br>МЕТОДОЛОГИИ:<br>ЛОГИКА И ИНСТРУМЕНТЫ</h2>
+    <p class="body-text">Торговая стратегия — это основа работы трейдера, но сама по себе она не сделает вас прибыльным. В следующем уроке разберём ещё 5 элементов системы, которые отличают стабильного трейдера, и построим понятный алгоритм выхода на прибыль.</p>
+  </div>
+
+  <div class="s2f-cards">
+    <div class="s2f-card s2f-card-blue">
+      <div class="fc-chip"><span class="fc-dot fc-dot-blue"></span>MENTORS COMMUNITY · DISCORD</div>
+      <div class="fc-title">Аналитика, разборы и методология</div>
+      <p class="fc-body">Закрытое сообщество, где я делюсь аналитикой, разбираю сделки и свою торговую методологию и публикую дополнительные инструкции и материалы. В следующем уроке расскажу, как бесплатно получить доступ к серверу и что внутри.</p>
+    </div>
+    <div class="s2f-card s2f-card-orange">
+      <div class="fc-chip"><span class="fc-dot fc-dot-orange"></span>MENTORSHIP · ЛИЧНАЯ РАБОТА</div>
+      <div class="fc-title">Для тех,<span class="fc-br"><br></span> кто хочет быстрее</div>
+      <p class="fc-body">Если вы хотите не просто изучать материалы, а выстроить свою систему быстрее и с обратной связью — у меня есть формат mentorship, где мы разбираем вашу торговлю, формируем навыки анализа, чёткие правила работы с рынком и доводим процесс до стабильных результатов.</p>
+    </div>
+  </div>
+
+  <div class="finale-hud">
+    <div class="fh-corner-tr"></div>
+    <div class="fh-corner-bl"></div>
+    <div class="fh-top">
+      <span class="chip chip-blue" style="font-size:10px"><span class="dot dot-blue"></span>MENTORS TRADING · PLANS</span>
+      <div class="nl-badge"><span class="nl-lock">🔓</span><span class="nl-time">Доступен в боте</span></div>
+    </div>
+    <div class="fh-title">6 элементов торговой системы и рутины, которые отличают стабильного трейдера: алгоритм выхода на прибыль</div>
+    <p class="fh-sub">Урок автоматически придёт вам в боте.</p>
+    <div class="fh-progress-label"><span>ПРОГРЕСС КУРСА</span><span class="fh-pct">2 / 3</span></div>
+    <div class="fh-track">
+      <div class="fh-seg fh-seg-done"><span class="fh-seg-lbl">УРОК 1</span></div>
+      <div class="fh-seg fh-seg-done"><span class="fh-seg-lbl">УРОК 2</span></div>
+      <div class="fh-seg fh-seg-next"><span class="fh-seg-lbl">УРОК 3</span></div>
+    </div>
+  </div>
+
+</section>
+</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-logo">mentors</div>
+    <div class="footer-center">
+      <div class="footer-tagline">MONEY TALKS. WE TRANSLATE.</div>
+      <div class="footer-cta">Следите за новыми материалами в боте</div>
+      <div class="footer-copy">© 2026 mentors Trading · Все материалы защищены</div>
+    </div>
+    <div class="footer-right">
+      <div class="footer-badge"><span class="footer-dot"></span>TRADING · SYSTEM</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  function init() {
+    var css = document.createElement('style');
+    css.textContent = [
+      '.rv{opacity:0;transform:translateY(20px);transition:opacity .48s ease,transform .48s ease}',
+      '.rv.in{opacity:1;transform:none}',
+      '.hud-card,.stats-card,.s-ict,.narr-vis,.s6-math,.s6-lq,.tool-card,.case-result,.case-total,.s2f-card,.finale-hud{transition:transform .22s ease,box-shadow .22s ease}',
+      '.hud-card:hover,.stats-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,0.5)}',
+      '.s-ict:hover,.narr-vis:hover,.s6-math:hover,.tool-card:hover{transform:translateY(-3px)}',
+      '.case-result:hover,.case-total:hover,.s2f-card:hover,.finale-hud:hover{transform:translateY(-3px)}',
+      '.chip:hover,.nl-badge:hover{opacity:.75;transition:opacity .15s ease}',
+      '.s7-row{transition:background .15s ease}',
+      '.s7-row:hover{background:rgba(255,255,255,0.03)}',
+      '.fh-seg-done:hover,.fh-seg-next:hover{filter:brightness(1.12);transition:filter .2s ease}'
+    ].join('');
+    document.head.appendChild(css);
+
+    var sel = [
+      '.hero .headline-group','.hero .offer-line','.hero .steps-list','.hud-card','.stats-card',
+      '.editorial-open','.s-heading','.s-pq','.s-ict','.yt-block',
+      '.s4-chaos','.s4-analogy','.s4-conclusion',
+      '.s5-formula',
+      '.s6-math','.s6-personal','.s6-lq',
+      '.s7-table','.s7-conclusion',
+      '.case-wrap-header','.case-callout','.case-chart','.case-result','.case-total',
+      '.prin-pills','.narr-vis','.tool-card',
+      '.sl-inner','.pos-charts',
+      '.s2f-cards','.finale-hud',
+      '.site-footer'
+    ].join(',');
+
+    var targets = document.querySelectorAll(sel);
+    targets.forEach(function (el) { el.classList.add('rv'); });
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var el = e.target;
+        var delay = 0;
+        var parent = el.parentElement;
+        if (parent) {
+          var pending = Array.prototype.filter.call(parent.children, function (c) {
+            return c.classList.contains('rv') && !c.classList.contains('in');
+          });
+          delay = Math.min(pending.indexOf(el), 4) * 60;
+        }
+        setTimeout(function () { el.classList.add('in'); }, delay);
+        io.unobserve(el);
+      });
+    }, { threshold: 0.06, rootMargin: '0px 0px -24px 0px' });
+
+    targets.forEach(function (el) { io.observe(el); });
+
+    if (!window.matchMedia('(pointer:coarse)').matches) {
+      var glow = document.createElement('div');
+      glow.style.cssText = 'position:fixed;pointer-events:none;z-index:9998;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(29,72,229,0.06) 0%,transparent 70%);transform:translate(-50%,-50%);transition:left .1s ease,top .1s ease;left:-999px;top:-999px';
+      document.body.appendChild(glow);
+      document.addEventListener('mousemove', function (e) {
+        glow.style.left = e.clientX + 'px';
+        glow.style.top  = e.clientY + 'px';
+      }, { passive: true });
+    }
+  }
+
+  document.readyState === 'loading'
+    ? document.addEventListener('DOMContentLoaded', init)
+    : init();
+})();
+</script>
+
+</body>
+</html>
