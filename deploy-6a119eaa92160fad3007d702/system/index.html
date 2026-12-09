@@ -725,8 +725,10 @@
     @media (max-width:600px) {
       .discord-case-wrap { padding:0 0 48px; }
       .discord-case-card { border-radius:0; border-left:none; border-right:none; box-shadow:none; background:url('../case-bg.png') center/cover no-repeat #08090A; }
-      .discord-case-card { border-radius:0; border-left:none; border-right:none; box-shadow:none; background:url('../case-bg.png') center/cover no-repeat #08090A; }
       .discord-case-card::before { background: rgba(8,9,10,0.55); }
+      /* мобильная шапка mentorship — по той же схеме, что и community */
+      .discord-case-header { padding:52px 24px 20px; flex-direction:column; align-items:flex-start; justify-content:flex-start; gap:10px; }
+      .discord-case-header .chip { align-self:flex-start; display:inline-flex; width:auto; }
       .partner-cards { grid-template-columns:1fr; }
       .dc-cta-card { flex-direction:column; align-items:flex-start; }
       .dc-cta-card .cta-btn-blue-ghost { margin-top:8px; }
